@@ -121,6 +121,9 @@ public class ModSpawnEggs {
     public static final RegistryObject<ModSpawnEggItem> ZOMBIE_VINDICATOR_SPAWN_EGG = ITEMS.register("zombie_vindicator_spawn_egg",
             () -> new ModSpawnEggItem(ModEntityType.ZOMBIE_VINDICATOR, 0x2f2f2b, 7969893, egg()));
 
+    public static final RegistryObject<ModSpawnEggItem> ZOMBIE_MOUNTAINEER_SPAWN_EGG = ITEMS.register("zombie_mountaineer_spawn_egg",
+            () -> new ModSpawnEggItem(ModEntityType.ZOMBIE_MOUNTAINEER, 0x5c4633, 7969893, egg()));
+
     public static final RegistryObject<ModSpawnEggItem> SKELETON_PILLAGER_SPAWN_EGG = ITEMS.register("skeleton_pillager_spawn_egg",
             () -> new ModSpawnEggItem(ModEntityType.SKELETON_PILLAGER, 5451574, 4802889, egg()));
 

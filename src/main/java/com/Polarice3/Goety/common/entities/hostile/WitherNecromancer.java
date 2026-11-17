@@ -4,9 +4,14 @@ import com.Polarice3.Goety.common.blocks.ModBlocks;
 import com.Polarice3.Goety.common.entities.neutral.AbstractNecromancer;
 import com.Polarice3.Goety.common.entities.neutral.AbstractWitherNecromancer;
 import com.Polarice3.Goety.common.network.ModServerBossInfo;
+import com.Polarice3.Goety.compat.iron.IronLoaded;
 import com.Polarice3.Goety.config.MainConfig;
+import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MiscCapHelper;
+import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ModLootTables;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -14,27 +19,30 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 
 public class WitherNecromancer extends AbstractWitherNecromancer implements Enemy {
     private final ModServerBossInfo bossInfo;
+    private int callAllyCooldown = 100;
 
     public WitherNecromancer(EntityType<? extends AbstractNecromancer> type, Level level) {
         super(type, level);
@@ -86,6 +94,112 @@ public class WitherNecromancer extends AbstractWitherNecromancer implements Enem
         }
         this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
         MiscCapHelper.updateMobTarget(this);
+        if (this.level instanceof ServerLevel serverLevel) {
+            int cooldown = MathHelper.secondsToTicks(30);
+            if (this.level.getDifficulty() == Difficulty.NORMAL) {
+                cooldown = MathHelper.secondsToTicks(10);
+            } else if (this.level.getDifficulty() == Difficulty.HARD) {
+                cooldown = MathHelper.secondsToTicks(5);
+            }
+            if (this.callAllyCooldown > 0) {
+                --this.callAllyCooldown;
+            } else {
+                this.callAllyCooldown = this.tryCallAlly(serverLevel) ? cooldown : 40;
+            }
+        }
+    }
+
+    private boolean tryCallAlly(ServerLevel serverLevel) {
+        LivingEntity target = this.getTarget();
+        if (target == null
+                || !target.isAlive()
+                || target instanceof WitherSkeleton
+                || target instanceof AbstractWitherNecromancer
+                || !EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(target)
+                || !this.hasLineOfSight(target)) {
+            return false;
+        }
+
+        boolean blazesUseful = !target.fireImmune()
+                && !target.hasEffect(MobEffects.FIRE_RESISTANCE)
+                && !(target instanceof Player && IronLoaded.IRON_SPELLBOOKS.hasFirewardRing(target));
+
+        double xz = 48.0D;
+        AABB searchBox = this.getBoundingBox().inflate(xz, 16.0D, xz);
+        Mob ally = null;
+        double closest = Double.MAX_VALUE;
+        for (Mob mob : serverLevel.getEntitiesOfClass(Mob.class, searchBox, this::isCallableType)) {
+            if (!(mob instanceof Blaze) || blazesUseful) {
+                double distance = mob.distanceToSqr(this);
+                if (distance < closest
+                        && !MobUtil.areAllies(mob, target)
+                        && mob.canAttack(target)) {
+                    closest = distance;
+                    ally = mob;
+                }
+            }
+        }
+        if (ally == null) {
+            return false;
+        }
+
+        ally.setTarget(target);
+        if (closest > 64.0D || !this.hasLineOfSight(ally)) {
+            BlockPos blockPos = this.findCallPosition(serverLevel, ally);
+            if (blockPos != null) {
+                ally.teleportTo(blockPos.getX() + 0.5D, blockPos.getY(), blockPos.getZ() + 0.5D);
+                ally.getNavigation().stop();
+                ally.resetFallDistance();
+                this.callParticles(serverLevel, ally);
+            }
+        }
+        return true;
+    }
+
+    private boolean isCallableType(Mob mob) {
+        return (mob instanceof WitherSkeleton || mob instanceof Skeleton || mob instanceof Blaze)
+                && mob.isAlive()
+                && mob.getTarget() == null
+                && !mob.isNoAi()
+                && !mob.isPassenger();
+    }
+
+    @Nullable
+    private BlockPos findCallPosition(ServerLevel serverLevel, Mob mob) {
+        EntityDimensions dimensions = mob.getDimensions(mob.getPose());
+        BlockPos origin = this.blockPosition();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int range = 4;
+        for (int i = 0; i < 8; ++i) {
+            int x = origin.getX() + this.random.nextIntBetweenInclusive(-range, range);
+            int z = origin.getZ() + this.random.nextIntBetweenInclusive(-range, range);
+            pos.set(x, origin.getY() + 1, z);
+            if (serverLevel.isLoaded(pos)) {
+                int floorLimit = Math.max(serverLevel.getMinBuildHeight(), origin.getY() - 4);
+                while (pos.getY() > floorLimit && serverLevel.getBlockState(pos.below()).getCollisionShape(serverLevel, pos.below()).isEmpty()) {
+                    pos.move(Direction.DOWN);
+                }
+                AABB box = dimensions.makeBoundingBox(Vec3.atBottomCenterOf(pos));
+                if (serverLevel.noCollision(mob, box) && !serverLevel.containsAnyLiquid(box)) {
+                    return pos.immutable();
+                }
+            }
+        }
+        return null;
+    }
+
+    private void callParticles(ServerLevel serverLevel, Mob mob) {
+        float f = 1.5F;
+        float f5 = (float) Math.PI * f * f;
+        for (int j1 = 0; j1 < 4; ++j1) {
+            for (int k1 = 0; (float) k1 < f5; ++k1) {
+                float f6 = this.random.nextFloat() * ((float) Math.PI * 2F);
+                float f7 = Mth.sqrt(this.random.nextFloat()) * f;
+                float f8 = Mth.cos(f6) * f7;
+                float f9 = Mth.sin(f6) * f7;
+                serverLevel.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX() + (double) f8, mob.getY(), mob.getZ() + (double) f9, 0, 0, 0.5D, 0, 0.5F);
+            }
+        }
     }
 
     @Override
@@ -112,28 +226,11 @@ public class WitherNecromancer extends AbstractWitherNecromancer implements Enem
         }
     }
 
-    public boolean hurt(DamageSource pSource, float pAmount) {
-        if (pSource.getEntity() != null){
-            if (pSource.getEntity() instanceof LivingEntity livingEntity){
-                if (!(livingEntity instanceof WitherSkeleton) && !livingEntity.isAlliedTo(this)){
-                    for (WitherSkeleton witherSkeleton : this.level.getEntitiesOfClass(WitherSkeleton.class, this.getBoundingBox().inflate(10))){
-                        if (witherSkeleton.getTarget() != livingEntity) {
-                            if (witherSkeleton.canAttack(livingEntity)) {
-                                witherSkeleton.setTarget(livingEntity);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return super.hurt(pSource, pAmount);
-    }
-
     @Override
     public boolean isAlliedTo(Entity pEntity) {
         if (super.isAlliedTo(pEntity)) {
             return true;
-        } else if (pEntity instanceof WitherSkeleton || pEntity instanceof Blaze) {
+        } else if (pEntity instanceof WitherSkeleton || pEntity instanceof Skeleton || pEntity instanceof Blaze) {
             return this.getTeam() == null && pEntity.getTeam() == null;
         } else {
             return false;

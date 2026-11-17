@@ -30,6 +30,7 @@ public class PatchouliIntegration implements ICompatable {
         PatchouliAPI.get().registerMultiblock(Goety.location("redstone_golem_revive"), REDSTONE_GOLEM_REVIVE.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("grave_golem"), GRAVE_GOLEM.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("grave_golem_revive"), GRAVE_GOLEM_REVIVE.get());
+        PatchouliAPI.get().registerMultiblock(Goety.location("grave_cube"), GRAVE_CUBE.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("redstone_monstrosity"), REDSTONE_MONSTROSITY.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("redstone_monstrosity_revive"), REDSTONE_MONSTROSITY_REVIVE.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("grave_monstrosity"), GRAVE_MONSTROSITY.get());
@@ -306,7 +307,7 @@ public class PatchouliIntegration implements ICompatable {
 
     public static final Supplier<IMultiblock> GRAVE_GOLEM_REVIVE = Suppliers.memoize(() -> {
         IStateMatcher shadeStone = PatchouliAPI.get().predicateMatcher(ModBlocks.SHADE_STONE_BLOCK.get(),
-                state -> state.is(ModBlocks.SHADE_STONE_BLOCK.get()));
+                state -> state.is(ModTags.Blocks.SHADE_STONE));
         IStateMatcher graveSoil = PatchouliAPI.get().predicateMatcher(ModBlocks.GRAVE_SOIL.get(),
                 state -> state.is(ModBlocks.GRAVE_SOIL.get()));
         IStateMatcher skullPile = PatchouliAPI.get().predicateMatcher(ModBlocks.SKULL_PILE.get(),
@@ -334,6 +335,27 @@ public class PatchouliIntegration implements ICompatable {
                 'B', boneBlock,
                 'D', skullPile,
                 '0', skullPile
+        );
+    });
+
+    public static final Supplier<IMultiblock> GRAVE_CUBE = Suppliers.memoize(() -> {
+        IStateMatcher shadeStone = PatchouliAPI.get().predicateMatcher(ModBlocks.SHADE_STONE_BLOCK.get(),
+                state -> state.is(ModTags.Blocks.SHADE_STONE));
+        IStateMatcher graveSoil = PatchouliAPI.get().predicateMatcher(ModBlocks.GRAVE_SOIL.get(),
+                state -> state.is(ModBlocks.GRAVE_SOIL.get()));
+        IStateMatcher boneBlock = PatchouliAPI.get().predicateMatcher(Blocks.BONE_BLOCK,
+                state -> state.is(Blocks.BONE_BLOCK));
+        return PatchouliAPI.get().makeMultiblock(
+                new String[][] {
+                        {
+                                "#G#",
+                                "G0G",
+                                "#G#"
+                        }
+                },
+                '#', shadeStone,
+                'G', graveSoil,
+                '0', boneBlock
         );
     });
 

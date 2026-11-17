@@ -9,8 +9,6 @@ import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.common.items.WaystoneItem;
-import com.Polarice3.Goety.common.network.ModNetwork;
-import com.Polarice3.Goety.common.network.client.CPrisonerMinePacket;
 import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.init.ModTags;
@@ -409,7 +407,6 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
                 if (this.toMineTick == 26) {
                     this.playSound(ModSounds.VILLAGER_CHOP.get());
                     this.level.playLocalSound(this.getX(), this.getY(), this.getZ(), ModSounds.VILLAGER_CHOP.get(), this.getSoundSource(), 1.0F, 1.0F, false);
-                    ModNetwork.sendToServer(new CPrisonerMinePacket(this.getId()));
                 }
                 if (this.toMineTick >= 55) {
                     this.toMineTick = 0;
@@ -419,6 +416,18 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
             }
         }
         if (!this.level.isClientSide) {
+            if (this.isMining()) {
+                ++this.toMineTick;
+                if (this.toMineTick == 26) {
+                    ItemHelper.hurtAndBreak(this.getMainHandItem(), MobsConfig.PrisonerMiningDurability.get(), this);
+                    ++this.mineTimes;
+                }
+                if (this.toMineTick >= 55) {
+                    this.toMineTick = 0;
+                }
+            } else {
+                this.toMineTick = 0;
+            }
             if (this.isFollowing()) {
                 this.level.broadcastEntityEvent(this, (byte) 4);
             } else {

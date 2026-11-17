@@ -80,6 +80,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.Mth;
@@ -101,6 +102,9 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.monster.hoglin.HoglinBase;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.monster.warden.AngerLevel;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.npc.*;
@@ -541,6 +545,20 @@ public class ModEvents {
                     if (event.getSpawnType() == MobSpawnType.NATURAL || event.getSpawnType() == MobSpawnType.CHUNK_GENERATION) {
                         event.setSpawnCancelled(true);
                     }
+                }
+            }
+        }
+        if (event.getEntity() instanceof AbstractPiglin piglin) {
+            if (event.getSpawnType() == MobSpawnType.NATURAL || event.getSpawnType() == MobSpawnType.CHUNK_GENERATION) {
+                if (!event.getLevel().dimensionType().piglinSafe() && event.getLevel().getBiome(piglin.blockPosition()).is(BiomeTags.IS_NETHER)) {
+                    piglin.setImmuneToZombification(true);
+                }
+            }
+        }
+        if (event.getEntity() instanceof Hoglin hoglin) {
+            if (event.getSpawnType() == MobSpawnType.NATURAL || event.getSpawnType() == MobSpawnType.CHUNK_GENERATION) {
+                if (!event.getLevel().dimensionType().piglinSafe() && event.getLevel().getBiome(hoglin.blockPosition()).is(BiomeTags.IS_NETHER)) {
+                    hoglin.setImmuneToZombification(true);
                 }
             }
         }

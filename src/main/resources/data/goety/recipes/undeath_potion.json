@@ -7,7 +7,7 @@
   "craftType": "necroturgy",
   "research": "forbidden",
   "entity_to_sacrifice": {
-    "tag": "goety:villagers",
+    "tag": "goety:lich_sacrifice",
     "display_name": "entity.minecraft.villager"
   },
   "soulCost": 1000,

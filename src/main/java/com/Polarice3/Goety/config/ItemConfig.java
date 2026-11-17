@@ -86,6 +86,7 @@ public class ItemConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> PhilosophersMaceDurability;
     public static final ForgeConfigSpec.ConfigValue<Integer> PhilosophersMaceEnchantability;
     public static final ForgeConfigSpec.ConfigValue<Boolean> PhilosophersMacePersist;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PhilosophersMaceFortuneScrap;
 
     public static final ForgeConfigSpec.ConfigValue<Double> BladeOfEnderDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> BladeOfEnderAttackSpeed;
@@ -431,6 +432,8 @@ public class ItemConfig {
                     .defineInRange("philosophersMaceEnchantability", 20, 1, Integer.MAX_VALUE);
             PhilosophersMacePersist = BUILDER.comment("Whether tools don't break but no longer benefits, Default: true")
                     .define("philosophersMacePersist", true);
+            PhilosophersMaceFortuneScrap = BUILDER.comment("Whether the Philosopher's Mace causes Ancient Debris to drop Netherite Scrap directly and be affected by Fortune, Default: true")
+                    .define("philosophersMaceFortuneScrap", true);
             BUILDER.pop();
             BUILDER.push("Blade of Ender");
             BladeOfEnderDamage = BUILDER.comment("How much damage Blade of Ender deals, Default: 9.0")

@@ -593,6 +593,7 @@ public class Goety {
         event.put(ModEntityType.FRAYED.get(), Frayed.setCustomAttributes().build());
         event.put(ModEntityType.RATTLED.get(), Rattled.setCustomAttributes().build());
         event.put(ModEntityType.ZOMBIE_VINDICATOR.get(), HostileZombieVindicator.setCustomAttributes().build());
+        event.put(ModEntityType.ZOMBIE_MOUNTAINEER.get(), HostileZombieMountaineer.setCustomAttributes().build());
         event.put(ModEntityType.SKELETON_PILLAGER.get(), HostileSkeletonPillager.setCustomAttributes().build());
         event.put(ModEntityType.REAPER.get(), Reaper.setCustomAttributes().build());
         event.put(ModEntityType.WRAITH.get(), Wraith.setCustomAttributes().build());
@@ -643,7 +644,9 @@ public class Goety {
         event.put(ModEntityType.SKELETON_PILLAGER_SERVANT.get(), SkeletonPillagerServant.setCustomAttributes().build());
         event.put(ModEntityType.ROGUEGUARD_SERVANT.get(), RogueguardServant.setCustomAttributes().build());
         event.put(ModEntityType.ZOMBIE_VINDICATOR_SERVANT.get(), ZombieVindicatorServant.setCustomAttributes().build());
+        event.put(ModEntityType.ZOMBIE_MOUNTAINEER_SERVANT.get(), ZombieMountaineerServant.setCustomAttributes().build());
         event.put(ModEntityType.BOUND_EVOKER.get(), BoundEvoker.setCustomAttributes().build());
+        event.put(ModEntityType.BOUND_ENCHANTER.get(), BoundEnchanter.setCustomAttributes().build());
         event.put(ModEntityType.BOUND_GEOMANCER.get(), BoundGeomancer.setCustomAttributes().build());
         event.put(ModEntityType.BOUND_ICEOLOGER.get(), BoundIceologer.setCustomAttributes().build());
         event.put(ModEntityType.BOUND_CRYOLOGER.get(), BoundCryologer.setCustomAttributes().build());
@@ -780,6 +783,7 @@ public class Goety {
         event.register(ModEntityType.FRAYED.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Frayed::checkFrayedSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
         event.register(ModEntityType.RATTLED.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Rattled::checkRattledSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
         event.register(ModEntityType.ZOMBIE_VINDICATOR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Owned::checkHostileSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
+        event.register(ModEntityType.ZOMBIE_MOUNTAINEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Owned::checkHostileSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
         event.register(ModEntityType.SKELETON_PILLAGER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Owned::checkHostileSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
         event.register(ModEntityType.REAPER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Owned::checkHostileSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);
         event.register(ModEntityType.WRAITH.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Owned::checkHostileSpawnRules, SpawnPlacementRegisterEvent.Operation.AND);

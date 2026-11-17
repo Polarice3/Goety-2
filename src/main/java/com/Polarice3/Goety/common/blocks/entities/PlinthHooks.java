@@ -7,6 +7,7 @@ import com.Polarice3.Goety.common.blocks.PlinthBlock;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.neutral.AbstractHauntedArmor;
 import com.Polarice3.Goety.common.items.WaystoneItem;
+import com.Polarice3.Goety.init.ModTags;
 import com.Polarice3.Goety.mixin.LivingEntityAccessor;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
@@ -52,7 +53,7 @@ public final class PlinthHooks {
     }
 
     public static boolean canRest(Entity entity) {
-        return entity instanceof IGolem || entity instanceof AbstractHauntedArmor;
+        return entity instanceof IGolem || entity instanceof AbstractHauntedArmor || entity.getType().is(ModTags.EntityTypes.PLINTHABLE);
     }
 
     public static int footprint(Mob mob) {

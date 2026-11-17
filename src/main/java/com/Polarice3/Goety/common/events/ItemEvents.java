@@ -71,6 +71,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.*;
@@ -321,15 +322,18 @@ public class ItemEvents {
                         }
                     }
                 }
-            }
-        }
-        if (victim instanceof Player player) {
-            if (CuriosFinder.hasCurio(victim, ModItems.SPITEFUL_BELT.get())) {
-                int a = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.THORNS, CuriosFinder.findCurio(victim, ModItems.SPITEFUL_BELT.get()));
-                if (SEHelper.getSoulsAmount(player, ItemConfig.SpitefulBeltUseAmount.get() * (a + 1))) {
-                    if (!event.getSource().is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS) && !event.getSource().is(DamageTypes.THORNS) && event.getSource().getEntity() instanceof LivingEntity livingentity && livingentity != victim) {
-                        livingentity.hurt(livingentity.damageSources().thorns(victim), 2.0F + a);
-                        SEHelper.decreaseSouls(player, ItemConfig.SpitefulBeltUseAmount.get() * (a + 1));
+                if (victim instanceof Player player) {
+                    if (CuriosFinder.hasCurio(victim, ModItems.SPITEFUL_BELT.get())) {
+                        if (directEntity == event.getSource().getEntity()) {
+                            int a = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.THORNS, CuriosFinder.findCurio(victim, ModItems.SPITEFUL_BELT.get()));
+                            if (SEHelper.getSoulsAmount(player, ItemConfig.SpitefulBeltUseAmount.get() * (a + 1))) {
+                                if (!event.getSource().is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS) && !event.getSource().is(DamageTypes.THORNS) && event.getSource().getEntity() instanceof LivingEntity livingentity && livingentity != victim) {
+                                    if (livingentity.hurt(livingentity.damageSources().thorns(victim), 2.0F + a)) {
+                                        SEHelper.decreaseSouls(player, ItemConfig.SpitefulBeltUseAmount.get() * (a + 1));
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -395,6 +399,18 @@ public class ItemEvents {
                     player.level.setBlockAndUpdate(event.getPos(), Blocks.AIR.defaultBlockState());
                     ItemHelper.hurtAndBreak(tool, 1, player);
                     event.setCanceled(true);
+                }
+            } else if (blockState.is(Tags.Blocks.ORES_NETHERITE_SCRAP)) {
+                if (!EnchantmentHelper.hasSilkTouch(tool) && ItemConfig.PhilosophersMaceFortuneScrap.get()) {
+                    if (!player.level.isClientSide) {
+                        int i = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
+                        int count = 1 + RandomUtil.nextInt(player.level.getRandom(), i);
+                        Block.popResource(player.level, event.getPos(), new ItemStack(Items.NETHERITE_SCRAP, count));
+                        block.playerWillDestroy(player.level, event.getPos(), blockState, player);
+                        player.level.setBlockAndUpdate(event.getPos(), Blocks.AIR.defaultBlockState());
+                        ItemHelper.hurtAndBreak(tool, 1, player);
+                        event.setCanceled(true);
+                    }
                 }
             }
         }

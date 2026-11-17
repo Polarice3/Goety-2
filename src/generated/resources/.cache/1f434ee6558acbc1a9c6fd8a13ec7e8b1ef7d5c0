@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-06T10:15:21.6085942	Block States: goety
+// 1.20.1	2026-11-14T10:26:57.8854561	Block States: goety
 92a547327e71f54fb7e9d59c8b81d2e518a332b2 assets/goety/blockstates/big_end_stone_bricks.json
 82b39d96011dec7bfc2719744242e26b70c038fb assets/goety/blockstates/blooming_chorus_wood.json
 0868546e099bb6609c1b9df7cd57e1e80292eae2 assets/goety/blockstates/blossoming_chorus_wood.json
@@ -219,6 +219,7 @@ b950ff3448213fd07aa42e5ed9d3438e691da4e4 assets/goety/blockstates/plushie_13.jso
 4422bbe7b0baf6caf5d7718b069e409d2048cd3c assets/goety/blockstates/plushie_14.json
 1f46ab9c26896847334df549417204f2b072d799 assets/goety/blockstates/plushie_15.json
 e3c6afeef75502ad68a320683c4c8cbf6fcfbebd assets/goety/blockstates/plushie_16.json
+7d92cd47de9d486126e6db3bf3f696f04de95691 assets/goety/blockstates/plushie_17.json
 aeaabfea84222785471c3faa9c88dccfeb447e03 assets/goety/blockstates/plushie_2.json
 203decfdca4011fd9490db9763b647e6dadf27df assets/goety/blockstates/plushie_3.json
 13fe6f4edda6659d093c5c6b1c5122e346bc60d2 assets/goety/blockstates/plushie_4.json
@@ -263,6 +264,7 @@ c1122eb34a1f2e7a2903a10f8c1bdfa97bbf5327 assets/goety/blockstates/sculptured_sta
 6437a6738083cd6a076f01e0ac29359871c84a08 assets/goety/blockstates/sculptured_statue_6.json
 45ae869f7f300b0bb8878f73cbae1000ac436a77 assets/goety/blockstates/sculptured_statue_7.json
 29f4a45e387e11f508a5cd9a80f32ef2846019e3 assets/goety/blockstates/sculptured_statue_8.json
+9466a9983cf3712aa72374094b8eeaf22547c14b assets/goety/blockstates/sculptured_statue_9.json
 2e56ff6483c9970cc675df6eabdf19d9dbcb4b18 assets/goety/blockstates/shade_sarcophagus.json
 ef03f58978f72f42e0a3f83a5a99fbfb7ddb7a40 assets/goety/blockstates/sienna_fern.json
 f80f6880baf9b7c55b1727312d2b5d2125bbf661 assets/goety/blockstates/sienna_grass.json
@@ -827,6 +829,7 @@ e0951856f2ef17b5983e5e4c2f63b3cb20e44f40 assets/goety/models/block/pine_trapdoor
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_14.json
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_15.json
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_16.json
+6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_17.json
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_2.json
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_3.json
 6d572e6f960820cab6a9d9c4ebc0f69ebf41c113 assets/goety/models/block/plushie_4.json
@@ -917,6 +920,7 @@ cd979e467c52177954a673086cb179d254e9f0ce assets/goety/models/block/rotten_trapdo
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/block/sculptured_statue_6.json
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/block/sculptured_statue_7.json
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/block/sculptured_statue_8.json
+4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/block/sculptured_statue_9.json
 933b6e2d31b6701e6e81682a8690c382e8ccd7db assets/goety/models/block/shade_sarcophagus.json
 4671df57fd68367fa8ff146e884c6257378e8969 assets/goety/models/block/sienna_fern.json
 befaaeaee098b0126f10d83fb0fc5cd4d54db2b8 assets/goety/models/block/sienna_grass.json
@@ -1371,6 +1375,7 @@ ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_13.jso
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_14.json
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_15.json
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_16.json
+ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_17.json
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_2.json
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_3.json
 ef9d31f03f80545333126146f42ae974aed08cf6 assets/goety/models/item/plushie_4.json
@@ -1411,6 +1416,7 @@ c84df57e9c075156d5da25c85276ddbaa8f7fb4c assets/goety/models/item/rotten_stairs.
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/item/sculptured_statue_6.json
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/item/sculptured_statue_7.json
 4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/item/sculptured_statue_8.json
+4114c582596dbd7f41d08e6bcf45af53b0e885b7 assets/goety/models/item/sculptured_statue_9.json
 6df13dd6daf23f2c9198b24b1c57032149a6f790 assets/goety/models/item/shade_sarcophagus.json
 fb5749638bcb89e5456304ce92fd055d17686fcb assets/goety/models/item/sienna_fern.json
 bf5036b383a463b06f816023051f75b5e436ee59 assets/goety/models/item/sienna_grass.json

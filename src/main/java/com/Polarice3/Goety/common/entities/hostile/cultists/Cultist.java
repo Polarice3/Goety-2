@@ -38,8 +38,6 @@ public class Cultist extends Raider implements ICustomAttributes {
 
     protected Cultist(EntityType<? extends Cultist> type, Level worldIn) {
         super(type, worldIn);
-        this.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1.0F);
         this.getNavigation().setCanFloat(true);
     }
 

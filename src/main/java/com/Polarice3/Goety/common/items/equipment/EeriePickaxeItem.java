@@ -57,8 +57,18 @@ public class EeriePickaxeItem extends PickaxeItem {
                     } else if (worldIn.getRandom().nextFloat() <= 0.25F){
                         soundEvent = SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD.get();
                         if (worldIn.getRandom().nextBoolean()) {
-                            if (!worldIn.dimensionType().hasSkyLight() || player.getY() >= worldIn.getSeaLevel() && worldIn.canSeeSky(blockpos)) {
+                            if (!worldIn.dimensionType().hasSkyLight() || (player.getY() >= worldIn.getSeaLevel() && worldIn.canSeeSky(blockpos))) {
                                 soundEvent = SoundEvents.PHANTOM_FLAP;
+                            } else {
+                                if (!worldIn.getBlockState(blockPos).isAir()) {
+                                    if (worldIn.getRandom().nextBoolean()) {
+                                        soundEvent = worldIn.getBlockState(blockPos).getSoundType().getBreakSound();
+                                    } else {
+                                        soundEvent = worldIn.getBlockState(blockPos).getSoundType().getStepSound();
+                                    }
+                                } else {
+                                    soundEvent = SoundEvents.ARROW_SHOOT;
+                                }
                             }
                         }
                     }

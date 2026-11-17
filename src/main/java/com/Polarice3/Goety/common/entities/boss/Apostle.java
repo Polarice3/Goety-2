@@ -1099,11 +1099,15 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
                 if (this.level.getDifficulty() == Difficulty.HARD || this.isInNether()){
                     FireBlastTrap fireBlastTrap = new FireBlastTrap(this.level, this.prevX, this.prevY + 0.25D, this.prevZ);
                     fireBlastTrap.setOwner(this);
+                    int extra = this.getRandom().nextInt(1, 10);
+                    fireBlastTrap.setExtraDamage(extra);
                     fireBlastTrap.setAreaOfEffect(3.0F);
                     this.level.addFreshEntity(fireBlastTrap);
                 } else {
                     FireBlastTrap fireBlastTrap = new FireBlastTrap(this.level, this.prevX, this.prevY + 0.25D, this.prevZ);
                     fireBlastTrap.setOwner(this);
+                    int extra = this.getRandom().nextInt(1, 10);
+                    fireBlastTrap.setExtraDamage(extra);
                     fireBlastTrap.setAreaOfEffect(1.5F);
                     this.level.addFreshEntity(fireBlastTrap);
                 }
@@ -1360,6 +1364,8 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
                     if (this.getTarget().isVisuallyCrawling() && !this.getSensing().hasLineOfSight(this.getTarget())){
                         FireBlastTrap fireBlastTrap = new FireBlastTrap(this.level, this.getTarget().getX(), this.getTarget().getY() + 0.25D, this.getTarget().getZ());
                         fireBlastTrap.setOwner(this);
+                        int extra = this.getRandom().nextInt(1, 10);
+                        fireBlastTrap.setExtraDamage(extra);
                         fireBlastTrap.setAreaOfEffect(2.0F);
                         this.level.addFreshEntity(fireBlastTrap);
                     }
@@ -2308,6 +2314,8 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
                 if (this.spellWarmup == 10) {
                     FireBlastTrap fireBlastTrap = new FireBlastTrap(apostle.level, apostle.getX(), apostle.getY() + 0.25D, apostle.getZ());
                     fireBlastTrap.setOwner(apostle);
+                    int extra = apostle.getRandom().nextInt(1, 10);
+                    fireBlastTrap.setExtraDamage(extra);
                     if (apostle.getHealth() < apostle.getMaxHealth() / 2) {
                         fireBlastTrap.setAreaOfEffect(6.0F);
                     } else if (apostle.getHealth() < apostle.getMaxHealth() / 4) {

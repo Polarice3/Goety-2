@@ -152,7 +152,9 @@ public class InfernalTome extends Item {
                     if (count % 10 == 0) {
                         HellChant hellChant = ModEntityType.HELL_CHANT.get().create(worldIn);
                         if (hellChant != null) {
-                            hellChant.setExtraDamage(stack.getEnchantmentLevel(ModEnchantments.POTENCY.get()));
+                            int potency = stack.getEnchantmentLevel(ModEnchantments.POTENCY.get()) + 1;
+                            int extra = livingEntityIn.getRandom().nextInt(potency, 10 + potency);
+                            hellChant.setExtraDamage(extra);
                             hellChant.setBurning(stack.getEnchantmentLevel(ModEnchantments.BURNING.get()));
                             hellChant.chant(livingEntityIn);
                             worldIn.addFreshEntity(hellChant);

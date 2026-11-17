@@ -4,6 +4,7 @@ import com.Polarice3.Goety.api.entities.IEnchanter;
 import com.Polarice3.Goety.client.render.animation.EnchanterAnimations;
 import com.Polarice3.Goety.client.render.layer.HierarchicalArmor;
 import com.Polarice3.Goety.common.entities.ally.illager.EnchanterServant;
+import com.Polarice3.Goety.common.entities.ally.undead.bound.BoundEnchanter;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HierarchicalModel;
@@ -135,6 +136,11 @@ public class EnchanterModel<T extends Mob & IEnchanter> extends HierarchicalMode
 			this.animateWalk(EnchanterAnimations.WALK, limbSwing, limbSwingAmount, 2.5F, 20.0F);
 		}
 		if (entity instanceof EnchanterServant servant) {
+			this.animate(servant.idleAnimationState, EnchanterAnimations.IDLE, ageInTicks);
+			this.animate(servant.attackAnimationState, EnchanterAnimations.ATTACK, ageInTicks);
+			this.animate(servant.enchantAnimationState, EnchanterAnimations.ENCHANT, ageInTicks);
+			this.animate(servant.noveltyAnimationState, EnchanterAnimations.NOVELTY, ageInTicks);
+		} else if (entity instanceof BoundEnchanter servant) {
 			this.animate(servant.idleAnimationState, EnchanterAnimations.IDLE, ageInTicks);
 			this.animate(servant.attackAnimationState, EnchanterAnimations.ATTACK, ageInTicks);
 			this.animate(servant.enchantAnimationState, EnchanterAnimations.ENCHANT, ageInTicks);

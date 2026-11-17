@@ -4,6 +4,7 @@ import com.Polarice3.Goety.Goety;
 import com.Polarice3.Goety.client.render.model.VillagerArmorModel;
 import com.Polarice3.Goety.client.render.model.VillagerServantModel;
 import com.Polarice3.Goety.common.entities.neutral.AbstractZombieVindicator;
+import com.Polarice3.Goety.config.MobsConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
@@ -31,7 +32,7 @@ public class ZombieVindicatorRenderer extends HumanoidMobRenderer<AbstractZombie
     }
 
     public ResourceLocation getTextureLocation(AbstractZombieVindicator entity) {
-        if (entity.isHostile()) {
+        if (entity.isHostile() || !MobsConfig.VindicatorServantTexture.get()) {
             return HOSTILE;
         }
         return TEXTURE;

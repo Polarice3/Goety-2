@@ -3953,5 +3953,18 @@
   "block.goety.sealer": "封印器",
   "info.goety.plinth.bind": "%s将在诅咒底座休眠",
   "info.goety.plinth.too_small": "这处诅咒底座对%s太小了：它需要%s格宽的方形诅咒底座阵列",
-  "info.goety.sealer.sealed": "这个箱子已被封印"
+  "info.goety.sealer.sealed": "这个箱子已被封印",
+  "entity.goety.hostile_zombie_mountaineer": "Zombie Mountaineer",
+  "entity.goety.zombie_mountaineer_servant": "Zombie Mountaineer Servant",
+  "entity.goety.bound_enchanter": "Bound Enchanter",
+  "item.goety.zombie_mountaineer_spawn_egg": "Zombie Mountaineer Spawn Egg",
+  "item.goety.zombie_mountaineer_servant_spawn_egg": "Zombie Mountaineer Servant Spawn Egg",
+  "item.goety.bound_enchanter_spawn_egg": "Bound Enchanter Spawn Egg",
+  "block.goety.plushie_16": "§6Pantman687 §rPlushie",
+  "block.goety.plushie_17": "§aAlexander P. §rPlushie",
+  "block.goety.sculptured_statue_9": "Statue of §aAlexander P.",
+  "subtitle.goety.zombie_mountaineer_ambient": "Zombie Mountaineer moans",
+  "subtitle.goety.zombie_mountaineer_hurt": "Zombie Mountaineer hurts",
+  "subtitle.goety.zombie_mountaineer_attack": "Zombie Mountaineer attacks",
+  "subtitle.goety.zombie_mountaineer_death": "Zombie Mountaineer dies"
 }

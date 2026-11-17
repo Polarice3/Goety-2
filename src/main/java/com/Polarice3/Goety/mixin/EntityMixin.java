@@ -2,6 +2,7 @@ package com.Polarice3.Goety.mixin;
 
 import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
+import com.Polarice3.Goety.common.entities.hostile.WitherNecromancer;
 import com.Polarice3.Goety.common.entities.neutral.AbstractVine;
 import com.Polarice3.Goety.config.MainConfig;
 import com.Polarice3.Goety.config.MobsConfig;
@@ -12,6 +13,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.PowderSnowBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -76,7 +80,11 @@ public abstract class EntityMixin {
                 }
             }
         }
-
+        if (entity instanceof WitherNecromancer) {
+            if (thisEntity instanceof WitherSkeleton || thisEntity instanceof Skeleton || thisEntity instanceof Blaze) {
+                cir.setReturnValue(true);
+            }
+        }
     }
 
     @Inject(

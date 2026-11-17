@@ -620,7 +620,7 @@ public class GraveMonstrosity extends AbstractGolemServant implements IAnimated,
     }
 
     public boolean clientStopMoving(){
-        if (this.isSitting() || this.isCurrentAnimation(TO_SIT) || this.isCurrentAnimation(TO_STAND)) {
+        if (this.isSeated()) {
             return true;
         }
         if (this.level.isClientSide) {
@@ -641,6 +641,20 @@ public class GraveMonstrosity extends AbstractGolemServant implements IAnimated,
     @Override
     protected @NotNull BodyRotationControl createBodyControl() {
         return new MonstrosityBodyRotControl(this);
+    }
+
+    public boolean isSeated() {
+        return this.isSitting() || this.isCurrentAnimation(TO_SIT) || this.isCurrentAnimation(TO_STAND);
+    }
+
+    @Override
+    protected float tickHeadTurn(float yRot, float animStep) {
+        if (this.isSeated() && this.isAlive()) {
+            this.yBodyRot = this.getYRot();
+            this.yHeadRot = this.getYRot();
+            return animStep;
+        }
+        return super.tickHeadTurn(yRot, animStep);
     }
 
     @Override

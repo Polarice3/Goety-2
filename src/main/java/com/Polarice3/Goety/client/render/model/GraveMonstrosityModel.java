@@ -188,7 +188,7 @@ public class GraveMonstrosityModel<T extends GraveMonstrosity> extends Hierarchi
 		AnimationState animationState = new AnimationState();
 		animationState.start(entity.tickCount);
 		this.animate(animationState, SCALE, ageInTicks);
-		if (entity.isCurrentAnimation(GraveMonstrosity.IDLE) && !entity.isDeadOrDying()) {
+		if (entity.isCurrentAnimation(GraveMonstrosity.IDLE) && !entity.isSitting() && !entity.isDeadOrDying()) {
 			this.animateHeadLookTarget(netHeadYaw, headPitch);
 		}
 		if (entity.canAnimateMove()) {

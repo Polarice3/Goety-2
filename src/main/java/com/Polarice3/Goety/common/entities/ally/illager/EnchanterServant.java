@@ -1,6 +1,7 @@
 package com.Polarice3.Goety.common.entities.ally.illager;
 
 import com.Polarice3.Goety.api.entities.IEnchanter;
+import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ai.AvoidTargetGoal;
 import com.Polarice3.Goety.common.entities.ai.enchanter.EnchanterEnchantGoal;
 import com.Polarice3.Goety.common.entities.ai.enchanter.EnchanterFleeToAllyGoal;
@@ -18,6 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -99,6 +101,12 @@ public class EnchanterServant extends SpellcasterIllagerServant implements IEnch
     @Override
     public int xpReward() {
         return 10;
+    }
+
+    @Override
+    @Nullable
+    public EntityType<? extends Mob> getNecroConvert() {
+        return ModEntityType.BOUND_ENCHANTER.get();
     }
 
     public void setAnimationState(int id) {

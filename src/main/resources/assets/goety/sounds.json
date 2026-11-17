@@ -2395,6 +2395,71 @@
     ],
     "subtitle": "subtitle.goety.frayed_death"
   },
+  "zombie_mountaineer_ambient": {
+    "sounds": [
+      {
+        "name": "goety:zombie_mountaineer/idle1"
+      },
+      {
+        "name": "goety:zombie_mountaineer/idle2"
+      },
+      {
+        "name": "goety:zombie_mountaineer/idle3"
+      },
+      {
+        "name": "goety:zombie_mountaineer/idle4"
+      }
+    ],
+    "subtitle": "subtitle.goety.zombie_mountaineer_ambient"
+  },
+  "zombie_mountaineer_hurt": {
+    "sounds": [
+      {
+        "name": "goety:zombie_mountaineer/hurt1"
+      },
+      {
+        "name": "goety:zombie_mountaineer/hurt2"
+      },
+      {
+        "name": "goety:zombie_mountaineer/hurt3"
+      },
+      {
+        "name": "goety:zombie_mountaineer/hurt4"
+      }
+    ],
+    "subtitle": "subtitle.goety.zombie_mountaineer_hurt"
+  },
+  "zombie_mountaineer_attack": {
+    "sounds": [
+      {
+        "name": "goety:zombie_mountaineer/attack1"
+      },
+      {
+        "name": "goety:zombie_mountaineer/attack2"
+      },
+      {
+        "name": "goety:zombie_mountaineer/attack3"
+      },
+      {
+        "name": "goety:zombie_mountaineer/attack4"
+      }
+    ],
+    "subtitle": "subtitle.goety.zombie_mountaineer_attack"
+  },
+  "zombie_mountaineer_death": {
+    "sounds": [
+      {
+        "name": "goety:zombie_mountaineer/death1"
+      },
+      {
+        "name": "goety:zombie_mountaineer/death2"
+      },
+      {
+        "name": "goety:zombie_mountaineer/death3"
+      }
+    ],
+    "subtitle": "subtitle.goety.zombie_mountaineer_death"
+  },
   "blackguard_pre_attack": {
     "sounds": [
       {

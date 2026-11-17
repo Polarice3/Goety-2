@@ -1,0 +1,25 @@
+{
+  "name": "Grave Cube",
+  "icon": "goety:grave_soil",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Using an $(l:crafts/cores)Animation Core$() on this pile of blocks will create 9 necromantic cubes that will headbutt any foes it detects and explode into a necrotic gas upon death."
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:grave_cube",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:grave_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Foes killed by these cubes will drop Grave Dust upon death."
+    }
+  ]
+}

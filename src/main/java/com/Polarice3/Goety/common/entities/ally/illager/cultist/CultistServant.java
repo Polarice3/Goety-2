@@ -12,8 +12,6 @@ public abstract class CultistServant extends RaiderServant {
 
     public CultistServant(EntityType<? extends Owned> type, Level worldIn) {
         super(type, worldIn);
-        this.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, -1.0F);
         this.getNavigation().setCanFloat(true);
     }
 

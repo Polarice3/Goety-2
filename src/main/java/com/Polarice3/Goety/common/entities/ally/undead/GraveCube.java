@@ -9,6 +9,7 @@ import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.golem.AbstractGolemServant;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.entities.projectiles.NecroticPool;
+import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.init.ModTags;
@@ -37,6 +38,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -135,6 +137,17 @@ public class GraveCube extends AbstractGolemServant {
         }
 
         return super.doHurtTarget(entityIn);
+    }
+
+    @Override
+    public void uncreditedKill(LivingEntity target) {
+        if (this.getTrueOwner() instanceof Player) {
+            if (!MobUtil.areAllies(this, target) && this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if (target.getMobType() == MobType.UNDEAD || (target.getBoundingBox().getSize() > this.getBoundingBox().getSize() && this.getRandom().nextBoolean()) || this.getRandom().nextFloat() <= 0.05F) {
+                    target.spawnAtLocation(new ItemStack(ModItems.GRAVE_DUST.get(), this.getRandom().nextIntBetweenInclusive(1, 3)));
+                }
+            }
+        }
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.Polarice3.Goety.common.entities.ally.illager;
 
 import com.Polarice3.Goety.api.items.magic.IWand;
+import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ai.ModMeleeAttackGoal;
 import com.Polarice3.Goety.common.entities.ai.path.ModClimberNavigation;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
@@ -128,6 +129,12 @@ public class MountaineerServant extends AbstractIllagerServant {
     @Override
     public SoundEvent getCelebrateSound() {
         return ModSounds.MOUNTAINEER_CELEBRATE.get();
+    }
+
+    @Override
+    @Nullable
+    public EntityType<? extends Mob> getNecroConvert() {
+        return ModEntityType.ZOMBIE_MOUNTAINEER_SERVANT.get();
     }
 
     /*@Override

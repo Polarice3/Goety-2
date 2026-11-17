@@ -620,6 +620,7 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.FRAYED.get(), FrayedRenderer::new);
         event.registerEntityRenderer(ModEntityType.RATTLED.get(), RattledRenderer::new);
         event.registerEntityRenderer(ModEntityType.ZOMBIE_VINDICATOR.get(), ZombieVindicatorRenderer::new);
+        event.registerEntityRenderer(ModEntityType.ZOMBIE_MOUNTAINEER.get(), ZombieMountaineerRenderer::new);
         event.registerEntityRenderer(ModEntityType.SKELETON_PILLAGER.get(), SkeletonPillagerRenderer::new);
         event.registerEntityRenderer(ModEntityType.REAPER.get(), ReaperRenderer::new);
         event.registerEntityRenderer(ModEntityType.WRAITH.get(), WraithRenderer::new);
@@ -670,7 +671,9 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.SKELETON_PILLAGER_SERVANT.get(), SkeletonPillagerRenderer::new);
         event.registerEntityRenderer(ModEntityType.ROGUEGUARD_SERVANT.get(), RogueguardRenderer::new);
         event.registerEntityRenderer(ModEntityType.ZOMBIE_VINDICATOR_SERVANT.get(), ZombieVindicatorRenderer::new);
+        event.registerEntityRenderer(ModEntityType.ZOMBIE_MOUNTAINEER_SERVANT.get(), ZombieMountaineerRenderer::new);
         event.registerEntityRenderer(ModEntityType.BOUND_EVOKER.get(), BoundEvokerRenderer::new);
+        event.registerEntityRenderer(ModEntityType.BOUND_ENCHANTER.get(), BoundEnchanterRenderer::new);
         event.registerEntityRenderer(ModEntityType.BOUND_GEOMANCER.get(), BoundGeomancerRenderer::new);
         event.registerEntityRenderer(ModEntityType.BOUND_ICEOLOGER.get(), BoundIceologerRenderer::new);
         event.registerEntityRenderer(ModEntityType.BOUND_CRYOLOGER.get(), BoundCryologerRenderer::new);

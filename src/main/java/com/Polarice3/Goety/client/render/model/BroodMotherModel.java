@@ -247,6 +247,8 @@ public class BroodMotherModel<T extends Entity> extends HierarchicalModel<T> {
 		PartDefinition right_mouth = mouth_thingies.addOrReplaceChild("right_mouth", CubeListBuilder.create().texOffs(38, 0).addBox(-3.0F, -1.5F, -3.5F, 5.0F, 10.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-3.0F, 0.5F, 0.5F));
 
 		PartDefinition eyes = head.addOrReplaceChild("eyes", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -1.5F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(6, 0).addBox(-5.5F, -1.5F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(6, 0).addBox(4.5F, -1.5F, -0.5F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 0).addBox(1.0F, -1.5F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 0).addBox(5.0F, 0.5F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 0).addBox(-7.0F, 0.5F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))

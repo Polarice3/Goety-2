@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "__comment": "entities used to be sacrificed for making Potion of Transformation",
+  "values": [
+    "#goety:villagers",
+    {
+      "id": "ribbits:ribbit",
+      "required": false
+    }
+  ]
+}

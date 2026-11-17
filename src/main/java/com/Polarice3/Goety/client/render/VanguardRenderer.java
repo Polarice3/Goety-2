@@ -23,7 +23,7 @@ public class VanguardRenderer<T extends VanguardServant> extends MobRenderer<T, 
    }
 
    public ResourceLocation getTextureLocation(T p_116410_) {
-      if (!MobsConfig.VanguardServantTexture.get()){
+      if (p_116410_.isHostile() || !MobsConfig.VanguardServantTexture.get()){
          return TEXTURE_2;
       }
       return TEXTURE;

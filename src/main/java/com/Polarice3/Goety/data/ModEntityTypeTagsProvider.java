@@ -103,6 +103,7 @@ public class ModEntityTypeTagsProvider extends IntrinsicHolderTagsProvider<Entit
                 ModEntityType.PHANTOM_SERVANT.get(),
                 ModEntityType.WIND_CALLER_SERVANT.get(),
                 ModEntityType.BOUND_EVOKER.get(),
+                ModEntityType.BOUND_ENCHANTER.get(),
                 ModEntityType.BOUND_GEOMANCER.get(),
                 ModEntityType.BOUND_ICEOLOGER.get(),
                 ModEntityType.BOUND_CRYOLOGER.get(),

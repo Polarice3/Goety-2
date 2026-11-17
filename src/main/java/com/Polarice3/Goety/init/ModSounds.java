@@ -199,6 +199,11 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> FRAYED_STEP = create("frayed_step");
     public static final RegistryObject<SoundEvent> FRAYED_DEATH = create("frayed_death");
 
+    public static final RegistryObject<SoundEvent> ZOMBIE_MOUNTAINEER_AMBIENT = create("zombie_mountaineer_ambient");
+    public static final RegistryObject<SoundEvent> ZOMBIE_MOUNTAINEER_HURT = create("zombie_mountaineer_hurt");
+    public static final RegistryObject<SoundEvent> ZOMBIE_MOUNTAINEER_ATTACK = create("zombie_mountaineer_attack");
+    public static final RegistryObject<SoundEvent> ZOMBIE_MOUNTAINEER_DEATH = create("zombie_mountaineer_death");
+
     public static final RegistryObject<SoundEvent> BLACKGUARD_PRE_ATTACK = create("blackguard_pre_attack");
     public static final RegistryObject<SoundEvent> BLACKGUARD_SMASH = create("blackguard_smash");
     public static final RegistryObject<SoundEvent> BLACKGUARD_STEP = create("blackguard_step");

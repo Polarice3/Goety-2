@@ -715,6 +715,11 @@ public class ModEntityType {
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(8));
 
+    public static final RegistryObject<EntityType<HostileZombieMountaineer>> ZOMBIE_MOUNTAINEER = register("hostile_zombie_mountaineer",
+            EntityType.Builder.of(HostileZombieMountaineer::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8));
+
     public static final RegistryObject<EntityType<HostileSkeletonPillager>> SKELETON_PILLAGER = register("hostile_skeleton_pillager",
             EntityType.Builder.of(HostileSkeletonPillager::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.99F)
@@ -836,6 +841,11 @@ public class ModEntityType {
 
     public static final RegistryObject<EntityType<ZombieVindicatorServant>> ZOMBIE_VINDICATOR_SERVANT = register("zombie_vindicator",
             EntityType.Builder.of(ZombieVindicatorServant::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8));
+
+    public static final RegistryObject<EntityType<ZombieMountaineerServant>> ZOMBIE_MOUNTAINEER_SERVANT = register("zombie_mountaineer_servant",
+            EntityType.Builder.of(ZombieMountaineerServant::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(8));
 
@@ -975,6 +985,11 @@ public class ModEntityType {
 
     public static final RegistryObject<EntityType<BoundEvoker>> BOUND_EVOKER = register("bound_evoker",
             EntityType.Builder.of(BoundEvoker::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8));
+
+    public static final RegistryObject<EntityType<BoundEnchanter>> BOUND_ENCHANTER = register("bound_enchanter",
+            EntityType.Builder.of(BoundEnchanter::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(8));
 

@@ -2,6 +2,7 @@ package com.Polarice3.Goety.client.render.model;
 
 import com.Polarice3.Goety.client.render.layer.HierarchicalArmor;
 import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
+import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieServant;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -173,6 +174,16 @@ public class IllagerServantModel<T extends LivingEntity> extends HierarchicalMod
                 this.useItemLeft(InteractionHand.MAIN_HAND, entityIn);
                 this.useItemRight(InteractionHand.OFF_HAND, entityIn);
             }
+        } else if (entityIn instanceof ZombieServant servant) {
+            AnimationUtils.animateZombieArms(this.LeftArm, this.RightArm, servant.isAggressive(), this.attackTime, ageInTicks);
+            if (entityIn.getMainArm() == HumanoidArm.RIGHT) {
+                this.useItemRight(InteractionHand.MAIN_HAND, entityIn);
+                this.useItemLeft(InteractionHand.OFF_HAND, entityIn);
+            } else if (entityIn.getMainArm() == HumanoidArm.LEFT) {
+                this.useItemLeft(InteractionHand.MAIN_HAND, entityIn);
+                this.useItemRight(InteractionHand.OFF_HAND, entityIn);
+            }
+            this.arms.visible = false;
         }
         boolean flag2 = entityIn.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem
                 || entityIn.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof ArmorItem;

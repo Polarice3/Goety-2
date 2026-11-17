@@ -509,7 +509,8 @@ public class Crone extends Cultist implements RangedAttackMob {
         if (pSource.getEntity() instanceof LivingEntity livingentity && livingentity != this){
             this.toHealTime = MathHelper.secondsToTicks(15);
             if (MobsConfig.CroneThornDefense.get()) {
-                if (!pSource.is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS) && !pSource.is(DamageTypes.THORNS)) {
+                Entity entity = pSource.getDirectEntity();
+                if (entity == livingentity && !pSource.is(DamageTypeTags.AVOIDS_GUARDIAN_THORNS) && !pSource.is(DamageTypes.THORNS)) {
                     float thorn = 2.0F;
                     if (this.level.getDifficulty() == Difficulty.HARD) {
                         thorn *= 2.0F;

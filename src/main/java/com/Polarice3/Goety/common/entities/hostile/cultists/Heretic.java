@@ -3,26 +3,18 @@ package com.Polarice3.Goety.common.entities.hostile.cultists;
 import com.Polarice3.Goety.api.entities.IHeretic;
 import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.client.particles.ModParticleTypes;
-import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ai.AvoidTargetGoal;
 import com.Polarice3.Goety.common.entities.ai.WitchBarterGoal;
-import com.Polarice3.Goety.common.entities.ally.Hellhound;
-import com.Polarice3.Goety.common.entities.ally.MagmaCubeServant;
-import com.Polarice3.Goety.common.entities.ally.Summoned;
+import com.Polarice3.Goety.common.entities.ai.heretic.HereticCastingGoal;
+import com.Polarice3.Goety.common.entities.ai.heretic.HereticChantGoal;
+import com.Polarice3.Goety.common.entities.ai.heretic.HereticPrayingGoal;
 import com.Polarice3.Goety.common.entities.hostile.servants.ObsidianMonolith;
 import com.Polarice3.Goety.common.entities.neutral.AbstractObsidianMonolith;
-import com.Polarice3.Goety.common.entities.neutral.BlazeServant;
-import com.Polarice3.Goety.common.entities.neutral.ZPiglinServant;
-import com.Polarice3.Goety.common.entities.projectiles.HellChant;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.ColorUtil;
-import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MobUtil;
-import com.Polarice3.Goety.utils.ServerParticleUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -32,12 +24,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableWitchTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
@@ -47,7 +40,8 @@ import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public class Heretic extends Cultist implements IHeretic {
@@ -365,284 +359,109 @@ public class Heretic extends Cultist implements IHeretic {
         }
     }
 
-    public static class ChantAtTargetGoal extends Goal {
-        public Heretic heretic;
-        public int chantTime;
-
+    public static class ChantAtTargetGoal extends HereticChantGoal<Heretic> {
         public ChantAtTargetGoal(Heretic heretic){
-            this.heretic = heretic;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+            super(heretic);
         }
 
         @Override
         public boolean canUse() {
-            if (this.heretic.getChantCoolDown() > 0){
-                return false;
-            }
-            LivingEntity target = this.heretic.getTarget();
-            return target != null && target.isAlive() && this.heretic.distanceTo(target) <= this.heretic.getAttributeValue(Attributes.FOLLOW_RANGE) && this.heretic.hasLineOfSight(target);
+            return super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.chantTime < 60;
+            return super.canContinueToUse();
         }
 
         @Override
         public boolean requiresUpdateEveryTick() {
-            return true;
+            return super.requiresUpdateEveryTick();
         }
 
         @Override
         public void start() {
             super.start();
-            this.chantTime = 0;
-            this.heretic.getNavigation().stop();
-            this.heretic.setChanting(true);
-            this.heretic.level.broadcastEntityEvent(this.heretic, (byte) 4);
-            this.heretic.setChantTimes(0);
-            this.heretic.playSound(ModSounds.HERETIC_CHANT.get(), 2.0F, 0.5F);
         }
 
         @Override
         public void stop() {
             super.stop();
-            this.heretic.setChanting(false);
-            this.heretic.level.broadcastEntityEvent(this.heretic, (byte) 5);
-            this.heretic.setChantCoolDown(100);
-            this.heretic.setChantTimes(0);
         }
 
         @Override
         public void tick() {
-            ++this.chantTime;
-            this.heretic.getNavigation().stop();
-            this.heretic.getMoveControl().strafe(0.0F, 0.0F);
-            if (this.heretic.getTarget() != null) {
-                LivingEntity target = this.heretic.getTarget();
-                MobUtil.instaLook(this.heretic, target.getEyePosition());
-            }
-            if (this.chantTime % 10 == 0) {
-                HellChant hellChant = ModEntityType.HELL_CHANT.get().create(this.heretic.level);
-                if (hellChant != null) {
-                    if (this.heretic.level.getDifficulty() == Difficulty.HARD){
-                        hellChant.setBurning(1);
-                    }
-                    hellChant.chant(this.heretic);
-                    this.heretic.level.addFreshEntity(hellChant);
-                }
-            }
             super.tick();
         }
     }
 
-    public static class CastingGoal extends Goal {
-        public Heretic heretic;
-        public int movingTime;
-        public int castingTime;
-        public Vec3 targetPos = null;
-        public static int TOTAL_CAST_TIME = 30;
+    public static class CastingGoal extends HereticCastingGoal<Heretic> {
 
         public CastingGoal(Heretic heretic){
-            this.heretic = heretic;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+            super(heretic);
         }
 
         @Override
         public boolean canUse() {
-            LivingEntity target = this.heretic.getTarget();
-            return target != null && target.isAlive() && !this.heretic.getConvokePos().isEmpty() && this.heretic.getCastCoolDown() <= 0;
+            return super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return super.canContinueToUse() && this.movingTime <= 100 && this.castingTime <= TOTAL_CAST_TIME;
+            return super.canContinueToUse();
         }
 
         @Override
         public boolean requiresUpdateEveryTick() {
-            return true;
+            return super.requiresUpdateEveryTick();
         }
 
         @Override
         public void start() {
             super.start();
-            this.movingTime = 0;
-            this.castingTime = 0;
-            this.findTargetPos();
         }
 
         @Override
         public void stop() {
             super.stop();
-            this.heretic.setCasting(false);
-            this.heretic.level.broadcastEntityEvent(this.heretic, (byte) 7);
         }
 
         public void findTargetPos(){
-            double hitDist = 0.0D;
-            if (!this.heretic.getConvokePos().isEmpty()) {
-                for (Vec3 vec31 : this.heretic.getConvokePos()) {
-                    if (this.heretic.getNavigation().isStableDestination(BlockPos.containing(vec31))) {
-                        Optional<Vec3> interceptPos = this.heretic.getBoundingBox().clip(vec31, vec31.add(1.0D, 1.0D, 1.0D));
-                        if (this.heretic.getBoundingBox().inflate(this.heretic.getAttributeValue(Attributes.FOLLOW_RANGE)).contains(vec31)) {
-                            if (0.0D <= hitDist) {
-                                this.targetPos = vec31;
-                                hitDist = 0.0D;
-                            }
-                        } else if (interceptPos.isPresent()) {
-                            double possibleDist = vec31.distanceTo(interceptPos.get());
-
-                            if (possibleDist < hitDist || hitDist == 0.0D) {
-                                this.targetPos = vec31;
-                                hitDist = possibleDist;
-                            }
-                        }
-                    }
-                }
-                try {
-                    if (this.targetPos != null) {
-                        try {
-                            for (LivingEntity livingEntity : this.heretic.level.getEntitiesOfClass(LivingEntity.class, this.heretic.getBoundingBox().inflate(this.heretic.getAttributeValue(Attributes.FOLLOW_RANGE)), livingEntity -> livingEntity instanceof IHeretic)){
-                                if (livingEntity instanceof IHeretic heretic1) {
-                                    if (heretic1 != this.heretic) {
-                                        if (!heretic1.getConvokePos().isEmpty()) {
-                                            heretic1.getConvokePos().remove(this.targetPos);
-                                        }
-                                    }
-                                }
-                            }
-                        } catch (ConcurrentModificationException ignored) {
-                        }
-                    }
-                } catch (NullPointerException ignored) {
-                }
-            } else {
-                this.targetPos = null;
-            }
+            super.findTargetPos();
         }
 
         @Override
         public void tick() {
-            if (this.targetPos != null) {
-                if (this.heretic.level instanceof ServerLevel serverLevel) {
-                    ColorUtil colorUtil = new ColorUtil(ChatFormatting.DARK_PURPLE);
-                    ServerParticleUtil.circularParticles(serverLevel, ModParticleTypes.RISING_ENCHANT.get(), this.targetPos.x, this.targetPos.y, this.targetPos.z, colorUtil.red, colorUtil.green, colorUtil.blue, 1.0F);
-                }
-                if (this.heretic.distanceToSqr(this.targetPos) > Mth.square(4.0D)){
-                    ++this.movingTime;
-                    this.heretic.getNavigation().moveTo(this.targetPos.x, this.targetPos.y, this.targetPos.z, 1.0F);
-                } else {
-                    MobUtil.instaLook(this.heretic, this.targetPos);
-                    ++this.castingTime;
-                    if (!this.heretic.isCasting()){
-                        this.heretic.setCasting(true);
-                        this.heretic.level.broadcastEntityEvent(this.heretic, (byte) 6);
-                    }
-                    if (this.castingTime == TOTAL_CAST_TIME){
-                        Summoned summon = new ZPiglinServant(ModEntityType.ZPIGLIN_SERVANT.get(), this.heretic.level);
-                        if (this.heretic.getRandom().nextFloat() <= 0.5F){
-                            summon = new Hellhound(ModEntityType.HELLHOUND.get(), this.heretic.level);
-                        } else if (this.heretic.getRandom().nextFloat() <= 0.25F){
-                            summon = new MagmaCubeServant(ModEntityType.MAGMA_CUBE_SERVANT.get(), this.heretic.level);
-                        } else if (this.heretic.getRandom().nextFloat() <= 0.05F){
-                            summon = new BlazeServant(ModEntityType.BLAZE_SERVANT.get(), this.heretic.level);
-                        }
-                        summon.moveTo(this.targetPos);
-                        summon.setTrueOwner(this.heretic);
-                        if (this.heretic.level instanceof ServerLevel serverLevel) {
-                            summon.finalizeSpawn(serverLevel, this.heretic.level.getCurrentDifficultyAt(BlockPos.containing(this.targetPos)), MobSpawnType.MOB_SUMMONED, null, null);
-                            ServerParticleUtil.addParticlesAroundMiddleSelf(serverLevel, ParticleTypes.FLAME, summon);
-                        }
-                        if (summon instanceof MagmaCubeServant cube){
-                            cube.setSize(2, true);
-                        }
-                        if (this.heretic.getTarget() != null) {
-                            summon.setTarget(this.heretic.getTarget());
-                        }
-                        summon.setLimitedLife(MathHelper.minecraftDayToTicks(5));
-                        if (this.heretic.level.addFreshEntity(summon)){
-                            summon.playSound(ModSounds.SUMMON_SPELL_FIERY.get(), 1.0F, 1.0F);
-                            this.heretic.getConvokePos().remove(this.targetPos);
-                            this.heretic.setCastCoolDown(100);
-                        }
-                    }
-                }
-            } else {
-                this.findTargetPos();
-            }
             super.tick();
         }
     }
 
-    public static class PrayToMonolithGoal extends Goal{
-        public Heretic heretic;
-
+    public static class PrayToMonolithGoal extends HereticPrayingGoal<Heretic> {
         public PrayToMonolithGoal(Heretic heretic){
-            this.heretic = heretic;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+            super(heretic);
         }
 
         @Override
         public boolean canUse() {
-            return this.heretic.getMonolith() != null && this.heretic.getMonolith().isAlive() && this.heretic.getHealth() == this.heretic.getMaxHealth();
+            return super.canUse();
         }
 
         @Override
         public boolean requiresUpdateEveryTick() {
-            return true;
+            return super.requiresUpdateEveryTick();
         }
 
         @Override
         public void stop() {
             super.stop();
-            if (this.heretic.isCasting()){
-                this.heretic.setCasting(false);
-            }
         }
 
         @Override
         public void tick() {
-            if (this.heretic.getMonolith() != null) {
-                if (this.heretic.distanceTo(this.heretic.getMonolith()) <= 8.0D && this.heretic.hasLineOfSight(this.heretic.getMonolith())) {
-                    this.heretic.setTarget(null);
-                    if (!this.heretic.isCasting()){
-                        this.heretic.setCasting(true);
-                    }
-                    MobUtil.instaLook(this.heretic, this.heretic.getMonolith());
-                    this.drawParticleBeam(this.heretic, this.heretic.getMonolith());
-                    if (this.heretic.tickCount % 20 == 0){
-                        this.heretic.getMonolith().heal(1.0F);
-                    }
-                    this.heretic.getMonolith().empowered = 10;
-                    this.heretic.getNavigation().stop();
-                    this.heretic.noActionTime = 0;
-                } else {
-                    if (this.heretic.isCasting()){
-                        this.heretic.setCasting(false);
-                    }
-                    Vec3 vec3 = this.heretic.getMonolith().position();
-                    this.heretic.getNavigation().moveTo(vec3.x, vec3.y, vec3.z, 1.0D);
-                }
-            }
+            super.tick();
         }
 
         private void drawParticleBeam(LivingEntity pSource, LivingEntity pTarget) {
-            double d0 = pTarget.getX() - pSource.getX();
-            double d1 = (pTarget.getY() + (double) pTarget.getBbHeight() * 0.5F) - (pSource.getY() + (double) pSource.getBbHeight() * 0.5D);
-            double d2 = pTarget.getZ() - pSource.getZ();
-            double d3 = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
-            d0 = d0 / d3;
-            d1 = d1 / d3;
-            d2 = d2 / d3;
-            double d4 = pSource.level.random.nextDouble();
-            if (!pSource.level.isClientSide) {
-                ServerLevel serverWorld = (ServerLevel) pSource.level;
-                while (d4 < d3) {
-                    d4 += 0.5D;
-                    serverWorld.sendParticles(ModParticleTypes.CHANT.get(), pSource.getX() + d0 * d4, pSource.getY() + d1 * d4 + (double) pSource.getEyeHeight(), pSource.getZ() + d2 * d4, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-                }
-            }
         }
     }
 }

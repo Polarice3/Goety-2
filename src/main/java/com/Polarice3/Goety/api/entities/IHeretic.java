@@ -9,8 +9,18 @@ import java.util.List;
 
 public interface IHeretic {
 
+    default void setChanting(boolean chanting) {
+    }
+
     default boolean isChanting() {
         return false;
+    }
+
+    default int getChantCoolDown() {
+        return 0;
+    }
+
+    default void setChantCoolDown(int chantCoolDown) {
     }
 
     default int getChantTimes() {
@@ -33,6 +43,13 @@ public interface IHeretic {
 
     default boolean isCasting() {
         return false;
+    }
+
+    default int getCastCoolDown() {
+        return 0;
+    }
+
+    default void setCastCoolDown(int castCoolDown) {
     }
 
     default float getCast(float p_268054_) {

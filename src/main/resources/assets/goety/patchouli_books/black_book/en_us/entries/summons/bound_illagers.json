@@ -22,6 +22,18 @@
     },
     {
       "type": "patchouli:entity",
+      "entity": "goety:bound_enchanter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Bound as the books they hold, their enchantments still holds strong even in death."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_bound_enchanter"
+    },
+    {
+      "type": "patchouli:entity",
       "entity": "goety:bound_geomancer"
     },
     {

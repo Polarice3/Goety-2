@@ -38,62 +38,99 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
 
 		PartDefinition helmet = head.addOrReplaceChild("helmet", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0F, -9.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 32).addBox(-1.0F, -12.0F, -6.0F, 2.0F, 8.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-
-		PartDefinition helmet2 = helmet.addOrReplaceChild("helmet2", CubeListBuilder.create().texOffs(58, 0).addBox(-1.0F, -10.0F, -6.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(58, 0).addBox(-1.0F, -10.0F, 5.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 32).addBox(-1.0F, -10.0F, -6.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 32).addBox(-1.0F, -10.0F, 5.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(40, 0).addBox(-1.0F, -10.0F, -5.0F, 2.0F, 1.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition armor = body.addOrReplaceChild("armor", CubeListBuilder.create().texOffs(0, 50).addBox(-5.0F, 0.0F, -3.0F, 10.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
-				.texOffs(36, 119).addBox(-4.0F, 9.0F, -2.5F, 8.0F, 3.0F, 6.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, -10.0F, 0.0F));
+		PartDefinition armor = body.addOrReplaceChild("armor", CubeListBuilder.create().texOffs(0, 50).addBox(-5.0F, 0.0F, -3.0F, 10.0F, 6.0F, 6.0F, new CubeDeformation(0.1F))
+				.texOffs(36, 119).addBox(-4.0F, 9.0F, -2.5F, 8.0F, 3.0F, 6.0F, new CubeDeformation(0.25F))
+				.texOffs(8, 119).addBox(-4.0F, 9.0F, -2.5F, 8.0F, 3.0F, 6.0F, new CubeDeformation(0.5F))
+				.texOffs(56, 109).addBox(-2.0F, 12.0F, -2.5F, 4.0F, 8.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
 
-		PartDefinition right_arm = body.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -8.0F, 0.0F));
+		PartDefinition right_arm = body.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(48, 15).addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -8.0F, 0.0F));
 
 		PartDefinition shield = right_arm.addOrReplaceChild("shield", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition cube_r1 = shield.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(32, 66).addBox(-1.0F, 13.0F, 12.0F, 16.0F, 21.0F, 0.0F, new CubeDeformation(0.0F))
 				.texOffs(32, 87).addBox(-1.0F, 13.0F, 13.0F, 16.0F, 21.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-7.0F, 23.0F, -22.0F, 1.5708F, 0.0F, 0.0F));
 
-		PartDefinition ridge = shield.addOrReplaceChild("ridge", CubeListBuilder.create().texOffs(0, 60).addBox(-5.0F, -0.5F, 3.625F, 0.0F, 1.0F, 10.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(-8.0F, -0.5F, 3.625F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 65).addBox(-8.0F, -0.5F, -1.375F, 0.0F, 1.0F, 5.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(-8.0F, -0.5F, -1.375F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 66).addBox(-6.0F, -0.5F, -5.375F, 0.0F, 1.0F, 4.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(-6.0F, -0.5F, -5.375F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 68).addBox(-3.0F, -0.5F, -7.375F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(-3.0F, -0.5F, -7.375F, 6.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 68).addBox(3.0F, -0.5F, -7.375F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(3.0F, -0.5F, -5.375F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 66).addBox(6.0F, -0.5F, -5.375F, 0.0F, 1.0F, 4.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(5.0F, -0.5F, -1.375F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 65).addBox(8.0F, -0.5F, -1.375F, 0.0F, 1.0F, 5.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(5.0F, -0.5F, 3.625F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 60).addBox(5.0F, -0.5F, 3.625F, 0.0F, 1.0F, 10.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 70).addBox(-5.0F, -0.5F, 13.625F, 10.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 10.5F, -1.625F));
+		PartDefinition ridge = shield.addOrReplaceChild("ridge", CubeListBuilder.create(), PartPose.offset(0.0F, 10.5F, -1.625F));
 
-		PartDefinition ridge2 = shield.addOrReplaceChild("ridge2", CubeListBuilder.create().texOffs(2, 75).addBox(-6.0F, -0.5F, 5.625F, 0.0F, 1.0F, 8.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 83).addBox(-7.0F, -0.5F, 5.625F, 1.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 72).addBox(-7.0F, -0.5F, -5.375F, 0.0F, 1.0F, 11.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 72).addBox(7.0F, -0.5F, -5.375F, 0.0F, 1.0F, 11.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 83).addBox(6.0F, -0.5F, 5.625F, 1.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(2, 75).addBox(6.0F, -0.5F, 5.625F, 0.0F, 1.0F, 8.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 83).addBox(-6.0F, -0.5F, 13.625F, 12.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 10.5F, -1.625F));
+		PartDefinition new_shield = ridge.addOrReplaceChild("new_shield", CubeListBuilder.create().texOffs(2, 67).addBox(-6.0F, -0.5F, -8.0F, 0.0F, 1.0F, 8.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 75).addBox(-7.0F, -0.5F, -8.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 64).addBox(-7.0F, -0.5F, -19.0F, 0.0F, 1.0F, 11.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 64).addBox(7.0F, -0.5F, -19.0F, 0.0F, 1.0F, 11.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 75).addBox(6.0F, -0.5F, -8.0F, 1.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(2, 67).addBox(6.0F, -0.5F, -8.0F, 0.0F, 1.0F, 8.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 75).addBox(-6.0F, -0.5F, 0.0F, 12.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 0.0F, 13.625F));
 
-		PartDefinition top = ridge2.addOrReplaceChild("top", CubeListBuilder.create().texOffs(0, 83).addBox(-11.5F, -0.5F, 0.0F, 4.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 81).addBox(-7.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 83).addBox(-7.5F, -0.5F, -2.0F, 6.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 81).addBox(-1.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
-				.texOffs(0, 83).addBox(-1.5F, -0.5F, 0.0F, 4.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(4.5F, 0.0F, -5.375F));
+		PartDefinition old_shield = ridge.addOrReplaceChild("old_shield", CubeListBuilder.create().texOffs(42, 108).addBox(-5.0F, -0.5F, 3.625F, 0.0F, 1.0F, 10.0F, new CubeDeformation(-0.01F))
+				.texOffs(40, 118).addBox(-8.0F, -0.5F, 3.625F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(41, 118).addBox(-8.0F, -0.5F, -1.375F, 2.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(41, 118).addBox(6.0F, -0.5F, -1.375F, 2.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(48, 113).addBox(-8.0F, -0.5F, -1.375F, 0.0F, 1.0F, 5.0F, new CubeDeformation(-0.01F))
+				.texOffs(49, 114).addBox(-6.0F, -0.5F, -5.375F, 0.0F, 1.0F, 4.0F, new CubeDeformation(-0.01F))
+				.texOffs(49, 114).addBox(6.0F, -0.5F, -5.375F, 0.0F, 1.0F, 4.0F, new CubeDeformation(-0.01F))
+				.texOffs(48, 113).addBox(8.0F, -0.5F, -1.375F, 0.0F, 1.0F, 5.0F, new CubeDeformation(-0.01F))
+				.texOffs(40, 118).addBox(5.0F, -0.5F, 3.625F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(42, 108).addBox(5.0F, -0.5F, 3.625F, 0.0F, 1.0F, 10.0F, new CubeDeformation(-0.01F))
+				.texOffs(44, 118).addBox(-5.0F, -0.5F, 13.625F, 10.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition left_arm = body.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.0F, -8.0F, 0.0F));
+		PartDefinition top = ridge.addOrReplaceChild("top", CubeListBuilder.create(), PartPose.offset(4.5F, 0.0F, -5.375F));
+
+		PartDefinition new_shield_top = top.addOrReplaceChild("new_shield_top", CubeListBuilder.create().texOffs(0, 75).addBox(-11.5F, -0.5F, 0.0F, 4.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 73).addBox(-7.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 75).addBox(-7.5F, -0.5F, -2.0F, 6.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 73).addBox(-1.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
+				.texOffs(0, 75).addBox(-1.5F, -0.5F, 0.0F, 4.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition old_shield_top = top.addOrReplaceChild("old_shield_top", CubeListBuilder.create().texOffs(41, 118).addBox(-10.5F, -0.5F, 0.0F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(40, 116).addBox(-7.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
+				.texOffs(40, 118).addBox(-7.5F, -0.5F, -2.0F, 6.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F))
+				.texOffs(40, 116).addBox(-1.5F, -0.5F, -2.0F, 0.0F, 1.0F, 2.0F, new CubeDeformation(-0.01F))
+				.texOffs(41, 118).addBox(-1.5F, -0.5F, 0.0F, 3.0F, 1.0F, 0.0F, new CubeDeformation(-0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition shield_front = ridge.addOrReplaceChild("shield_front", CubeListBuilder.create().texOffs(0, 64).addBox(-4.0F, -2.0F, -8.0F, 8.0F, 1.0F, 5.0F, new CubeDeformation(0.0F))
+				.texOffs(3, 70).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.5F, 5.6F));
+
+		PartDefinition left_arm = body.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(48, 15).mirror().addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.0F, -8.0F, 0.0F));
 
 		PartDefinition glaive = left_arm.addOrReplaceChild("glaive", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, 9.0F, -3.0F, 0.7854F, 0.0F, 0.0F));
 
 		PartDefinition bits = glaive.addOrReplaceChild("bits", CubeListBuilder.create().texOffs(0, 91).addBox(0.0F, -16.0F, -15.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -16.0F, -16.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -17.0F, -15.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -17.0F, -16.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -16.0F, -14.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -15.0F, -13.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -14.0F, -12.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -13.0F, -11.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -12.0F, -10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -11.0F, -9.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -10.0F, -8.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -9.0F, -7.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -8.0F, -6.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 82).addBox(0.0F, -7.0F, -5.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, -6.0F, -4.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -12.0F, -15.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -11.0F, -14.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -10.0F, -13.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -9.0F, -12.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -8.0F, -11.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -7.0F, -10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -5.0F, -8.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -6.0F, -9.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 79).addBox(0.0F, -4.0F, -7.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 81).addBox(0.0F, -3.0F, -8.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(8, 82).addBox(0.0F, -2.0F, -8.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, -2.0F, -7.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, -3.0F, -5.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(4, 91).addBox(0.0F, -15.0F, -14.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 91).addBox(0.0F, -14.0F, -13.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 91).addBox(0.0F, -13.0F, -12.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(8, 91).addBox(0.0F, -12.0F, -11.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(8, 96).addBox(0.0F, -14.0F, -13.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(8, 96).addBox(0.0F, -13.0F, -12.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(12, 96).addBox(0.0F, -12.0F, -11.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(8, 91).addBox(0.0F, -11.0F, -10.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(12, 91).addBox(0.0F, -10.0F, -9.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(12, 91).addBox(0.0F, -9.0F, -8.0F, 1.0F, 4.0F, 1.0F, new CubeDeformation(0.0F))
@@ -101,6 +138,22 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 				.texOffs(20, 90).addBox(0.0F, -7.0F, -6.0F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 89).addBox(0.0F, -3.0F, -7.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(24, 92).addBox(0.0F, -6.0F, -5.0F, 1.0F, 3.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, -5.0F, -4.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, -1.0F, 0.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 1.0F, 2.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 2.0F, 3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 7.0F, 8.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 8.0F, 9.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 9.0F, 10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 82).addBox(0.0F, 10.0F, 11.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, -4.0F, -3.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, -3.0F, -2.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, -2.0F, -1.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, 3.0F, 4.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, 4.0F, 5.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, 5.0F, 6.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(13, 80).addBox(0.0F, 6.0F, 7.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(24, 89).addBox(0.0F, -4.0F, -4.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(3, 88).addBox(0.0F, -3.0F, -3.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(3, 88).addBox(0.0F, -2.0F, -2.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
@@ -109,7 +162,7 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 				.texOffs(7, 88).addBox(0.0F, 1.0F, 1.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(7, 88).addBox(0.0F, 2.0F, 2.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(11, 88).addBox(0.0F, 3.0F, 3.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(15, 88).addBox(0.0F, 4.0F, 4.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(17, 83).addBox(0.0F, 4.0F, 4.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(15, 88).addBox(0.0F, 5.0F, 5.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(15, 88).addBox(0.0F, 6.0F, 6.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(7, 88).addBox(0.0F, 7.0F, 7.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
@@ -117,15 +170,25 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 				.texOffs(7, 88).addBox(0.0F, 9.0F, 9.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(7, 88).addBox(0.0F, 10.0F, 10.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 84).addBox(0.0F, 11.0F, 11.0F, 1.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(6, 86).addBox(0.0F, 13.0F, 13.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+				.texOffs(7, 82).addBox(0.0F, 10.0F, 12.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(1, 82).addBox(0.0F, 12.0F, 10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, 11.0F, 13.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 80).addBox(0.0F, 13.0F, 11.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(8, 81).addBox(0.0F, 14.0F, 13.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(7, 81).addBox(0.0F, 13.0F, 14.0F, 1.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(6, 86).addBox(0.0F, 13.0F, 13.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(-0.5F, -4.0F, -4.0F));
 
 		PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(-2.0F, 12.0F, 0.0F));
 
-		PartDefinition leg_armor_R = right_leg.addOrReplaceChild("leg_armor_R", CubeListBuilder.create().texOffs(42, 49).addBox(-2.5F, -3.0F, -2.5F, 5.0F, 9.0F, 6.0F, new CubeDeformation(-0.49F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition leg_armor_R = right_leg.addOrReplaceChild("leg_armor_R", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition RightLeg_r1 = leg_armor_R.addOrReplaceChild("RightLeg_r1", CubeListBuilder.create().texOffs(42, 49).addBox(-2.5F, -1.0F, -3.0F, 5.0F, 10.0F, 6.0F, new CubeDeformation(-0.49F)), PartPose.offsetAndRotation(0.5F, -1.0F, 0.5F, 0.0F, 0.0F, 0.2182F));
 
 		PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-1.0F, 0.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(2.0F, 12.0F, 0.0F));
 
-		PartDefinition leg_armor_L = left_leg.addOrReplaceChild("leg_armor_L", CubeListBuilder.create().texOffs(42, 31).addBox(-2.5F, -3.0F, -2.5F, 5.0F, 9.0F, 6.0F, new CubeDeformation(-0.49F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition leg_armor_L = left_leg.addOrReplaceChild("leg_armor_L", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+		PartDefinition LeftLeg_r1 = leg_armor_L.addOrReplaceChild("LeftLeg_r1", CubeListBuilder.create().texOffs(42, 31).addBox(-2.5F, -1.0F, -3.0F, 5.0F, 10.0F, 6.0F, new CubeDeformation(-0.49F)), PartPose.offsetAndRotation(-0.5F, -1.0F, 0.5F, 0.0F, 0.0F, -0.2182F));
 
 		return LayerDefinition.create(meshdefinition, 64, 128);
 	}

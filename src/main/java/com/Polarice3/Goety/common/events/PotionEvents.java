@@ -9,9 +9,11 @@ import com.Polarice3.Goety.client.particles.ShockwaveParticleOption;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.effects.brew.BrewEffectInstance;
 import com.Polarice3.Goety.common.entities.ModEntityType;
+import com.Polarice3.Goety.common.entities.ally.illager.MountaineerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.PillagerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.VindicatorServant;
 import com.Polarice3.Goety.common.entities.hostile.HostileSkeletonPillager;
+import com.Polarice3.Goety.common.entities.hostile.HostileZombieMountaineer;
 import com.Polarice3.Goety.common.entities.hostile.HostileZombieVindicator;
 import com.Polarice3.Goety.common.entities.util.DragonBreathCloud;
 import com.Polarice3.Goety.common.events.spell.CastMagicEvent;
@@ -664,6 +666,19 @@ public class PotionEvents {
                             ForgeEventFactory.onLivingConvert(mob, zombieVindicator);
                             if (!zombieVindicator.isSilent()) {
                                 serverLevel.levelEvent((Player) null, 1026, zombieVindicator.blockPosition(), 0);
+                            }
+                        }
+                    }
+                }
+            } else if (mob instanceof MountaineerServant) {
+                if (mob.hasEffect(GoetyEffects.NECROSIS.get())) {
+                    if (mob.level instanceof ServerLevel serverLevel) {
+                        HostileZombieMountaineer mountaineer = mob.convertTo(ModEntityType.ZOMBIE_MOUNTAINEER.get(), false);
+                        if (mountaineer != null) {
+                            mountaineer.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(mountaineer.blockPosition()), MobSpawnType.CONVERSION, new Zombie.ZombieGroupData(false, true), (CompoundTag) null);
+                            ForgeEventFactory.onLivingConvert(mob, mountaineer);
+                            if (!mountaineer.isSilent()) {
+                                serverLevel.levelEvent((Player) null, 1026, mountaineer.blockPosition(), 0);
                             }
                         }
                     }

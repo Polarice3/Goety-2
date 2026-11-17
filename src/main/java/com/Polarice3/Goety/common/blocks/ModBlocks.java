@@ -1418,6 +1418,7 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_14 = curioIsterRegister("plushie_14", () -> new PlushieBlock(14));
     public static final RegistryObject<PlushieBlock> PLUSHIE_15 = curioIsterRegister("plushie_15", () -> new PlushieBlock(15));
     public static final RegistryObject<PlushieBlock> PLUSHIE_16 = curioIsterRegister("plushie_16", () -> new PlushieBlock(16));
+    public static final RegistryObject<PlushieBlock> PLUSHIE_17 = curioIsterRegister("plushie_17", () -> new PlushieBlock(17));
 
     public static final RegistryObject<SculpturedStatueBlock> SCULPTURED_STATUE = isterRegister("sculptured_statue", SculpturedStatueBlock::new);
     public static final RegistryObject<SculpturedStatueBlock> STATUE_1 = isterRegister("sculptured_statue_1", () -> new SculpturedStatueBlock(1));
@@ -1428,6 +1429,7 @@ public class ModBlocks {
     public static final RegistryObject<SculpturedStatueBlock> STATUE_6 = isterRegister("sculptured_statue_6", () -> new SculpturedStatueBlock(6, true));
     public static final RegistryObject<SculpturedStatueBlock> STATUE_7 = isterRegister("sculptured_statue_7", () -> new SculpturedStatueBlock(7, true));
     public static final RegistryObject<SculpturedStatueBlock> STATUE_8 = isterRegister("sculptured_statue_8", () -> new SculpturedStatueBlock(8, true));
+    public static final RegistryObject<SculpturedStatueBlock> STATUE_9 = isterRegister("sculptured_statue_9", () -> new SculpturedStatueBlock(9));
 
     //Custom Items
     public static final RegistryObject<Item> SNAP_WARTS_ITEM = ModItems.ITEMS.register("snap_warts",

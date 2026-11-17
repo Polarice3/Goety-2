@@ -40,6 +40,9 @@ public class ServantSpawnEggs {
     public static final RegistryObject<ServantSpawnEggItem> ZOMBIE_VINDICATOR_SERVANT_SPAWN_EGG = ITEMS.register("zombie_vindicator_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.ZOMBIE_VINDICATOR_SERVANT, 0x8aa2a2, 0x4c6240, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> ZOMBIE_MOUNTAINEER_SERVANT_SPAWN_EGG = ITEMS.register("zombie_mountaineer_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.ZOMBIE_MOUNTAINEER_SERVANT, 0x413124, 0x4c6240, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> BLACKGUARD_SERVANT_SPAWN_EGG = ITEMS.register("blackguard_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.BLACKGUARD_SERVANT, 0x400000, 0xD9F2F2, egg()));
 
@@ -105,6 +108,9 @@ public class ServantSpawnEggs {
 
     public static final RegistryObject<ServantSpawnEggItem> BOUND_EVOKER_SPAWN_EGG = ITEMS.register("bound_evoker_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.BOUND_EVOKER, 0x5a6363, 0x363636, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BOUND_ENCHANTER_SPAWN_EGG = ITEMS.register("bound_enchanter_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.BOUND_ENCHANTER, 0x4f3e43, 0x363636, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> BOUND_GEOMANCER_SPAWN_EGG = ITEMS.register("bound_geomancer_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.BOUND_GEOMANCER, 0x45394c, 0x363636, egg()));

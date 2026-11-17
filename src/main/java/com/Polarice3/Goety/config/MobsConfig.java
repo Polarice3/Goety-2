@@ -244,6 +244,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> RedstoneGolemHostileConvert;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RedstoneMonstrosityHostileConvert;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ZombieVindicatorHostileConvert;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> ZombieMountaineerHostileConvert;
     public static final ForgeConfigSpec.ConfigValue<Boolean> SkeletonPillagerHostileConvert;
 
     public static final ForgeConfigSpec.ConfigValue<Boolean> VillagerHate;
@@ -573,6 +574,8 @@ public class MobsConfig {
                     .defineInRange("zombieServantChickenJockeyChance", 0.05, 0.0, 1.0D);
             ZombieVindicatorHostileConvert = BUILDER.comment("Whether Zombie Vindicators, when summoned as hostile and without owner, will convert into their hostile counterpart, Default: true")
                     .define("zombieVindicatorHostileConvert", true);
+            ZombieMountaineerHostileConvert = BUILDER.comment("Whether Zombie Mountaineers, when summoned as hostile and without owner, will convert into their hostile counterpart, Default: true")
+                    .define("zombieMountaineerHostileConvert", true);
             SkeletonPillagerHostileConvert = BUILDER.comment("Whether Skeleton Pillagers, when summoned as hostile and without owner, will convert into their hostile counterpart, Default: true")
                     .define("skeletonPillagerHostileConvert", true);
             BUILDER.pop();
