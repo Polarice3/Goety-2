@@ -68,6 +68,7 @@ public abstract class AbstractObsidianMonolith extends AbstractMonolith {
     public int spawnMiniBossCool;
     public double cloudHeight = 16.0D;
     public boolean shouldSpawnHeretics;
+    private int relocateCool;
     @Nullable
     private UUID heresiarchUUID;
     private final NetherSpreaderUtil netherSpreaderUtil = NetherSpreaderUtil.createLevelSpreader();
@@ -415,8 +416,12 @@ public abstract class AbstractObsidianMonolith extends AbstractMonolith {
                 if (apostle.isDeadOrDying()){
                     this.silentDie(this.damageSources().starve());
                 }
-                if (!this.hasLineOfSight(apostle)){
+                if (this.relocateCool > 0) {
+                    --this.relocateCool;
+                } else if (!this.hasLineOfSight(apostle)){
                     this.teleportTowards(apostle);
+                } else if (this.tickCount % 20 == 0 && this.isInWater() && !apostle.isInWater()){
+                    this.moveToDryGround(apostle);
                 }
                 apostle.obsidianInvul = 10;
                 if (MobsConfig.ApocalypseMode.get()){
@@ -475,14 +480,39 @@ public abstract class AbstractObsidianMonolith extends AbstractMonolith {
                     break;
                 }
                 if (i == 127) {
-                    Vec3 vec3 = entity.position().add(this.getRandom().nextIntBetweenInclusive(-2, 2), 0, this.getRandom().nextIntBetweenInclusive(-2, 2));
-                    this.teleportTo(vec3.x, vec3.y, vec3.z);
-                    this.teleportHits();
+                    if (entity instanceof Apostle apostle) {
+                        BlockPos safe = apostle.findMonolithPosition(this, this.getRandom());
+                        if (safe != null) {
+                            this.teleportTo(safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D);
+                            this.teleportHits();
+                        } else {
+                            this.relocateCool = 20;
+                        }
+                    } else {
+                        Vec3 vec3 = entity.position().add(this.getRandom().nextIntBetweenInclusive(-2, 2), 0, this.getRandom().nextIntBetweenInclusive(-2, 2));
+                        this.teleportTo(vec3.x, vec3.y, vec3.z);
+                        this.teleportHits();
+                    }
                     break;
                 } else if (this.ownedTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ())) {
                     this.teleportHits();
                     break;
                 }
+            }
+        }
+    }
+
+    public void moveToDryGround(Apostle apostle) {
+        if (!this.level.isClientSide() && this.isAlive()) {
+            BlockPos safe = apostle.findMonolithPosition(this, this.getRandom());
+            if (safe == null) {
+                this.relocateCool = 100;
+                return;
+            }
+            net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(this, safe.getX() + 0.5D, safe.getY(), safe.getZ() + 0.5D);
+            if (!event.isCanceled()) {
+                this.teleportTo(event.getTargetX(), event.getTargetY(), event.getTargetZ());
+                this.teleportHits();
             }
         }
     }

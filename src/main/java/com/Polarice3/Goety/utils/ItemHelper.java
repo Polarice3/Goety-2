@@ -279,7 +279,7 @@ public class ItemHelper {
                 victim.addEffect(new MobEffectInstance(GoetyEffects.BUSTED.get(), MathHelper.secondsToTicks(5)));
             }
             if (weapon == ModItems.FROZEN_BLADE.get()) {
-                victim.addEffect(new MobEffectInstance(GoetyEffects.FREEZING.get(), MathHelper.secondsToTicks(2)));
+                victim.addEffect(new MobEffectInstance(GoetyEffects.FREEZING.get(), MathHelper.secondsToTicks(5)));
             }
         } else if (stack.getItem() instanceof PhilosophersMaceItem){
             int i2 = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.MOB_LOOTING, stack);

@@ -1,0 +1,25 @@
+{
+  "name": "Cubo do Túmulo",
+  "icon": "goety:grave_soil",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Usar um $(l:crafts/cores)Núcleo de Animação$() nesta pilha de blocos criará 9 cubos necromânticos que darão cabeçadas em qualquer inimigo que detectarem e explodirão em um gás necrótico ao morrer."
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:grave_cube",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:grave_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Inimigos mortos por estes cubos soltarão Pó Sombrio ao morrer."
+    }
+  ]
+}

@@ -184,7 +184,9 @@ public class SingleStackItem extends Item implements ICurioItem {
                 tooltip.add(Component.translatable("info.goety.void_robe_discount", ItemConfig.VoidRobeDiscount.get()).withStyle(secondary));
             }
             if (stack.getItem() instanceof WitchRobeItem) {
-                tooltip.add(Component.translatable("info.goety.witch_robe_brew", ModKeybindings.keyBindings[3].getTranslatedKeyMessage().getString()).withStyle(main));
+                if (ModKeybindings.witchRobes() != null) {
+                    tooltip.add(Component.translatable("info.goety.witch_robe_brew", ModKeybindings.witchRobes().getTranslatedKeyMessage().getString()).withStyle(main));
+                }
                 if (ItemConfig.WitchRobeResistance.get() > 0) {
                     tooltip.add(Component.translatable("info.goety.witch_robe", ItemConfig.WitchRobeResistance.get()).withStyle(secondary));
                 }
@@ -242,13 +244,17 @@ public class SingleStackItem extends Item implements ICurioItem {
                 tooltip.add(Component.translatable("info.goety.alarming_charm").withStyle(secondary));
             }
             if (stack.is(ModItems.OMINOUS_CHARM.get())) {
-                tooltip.add(Component.translatable("info.goety.ominous_charm", ModKeybindings.keyBindings[14].getTranslatedKeyMessage().getString()).withStyle(secondary));
+                if (ModKeybindings.useCurios() != null) {
+                    tooltip.add(Component.translatable("info.goety.ominous_charm", ModKeybindings.useCurios().getTranslatedKeyMessage().getString()).withStyle(secondary));
+                }
                 tooltip.add(Component.translatable("info.goety.ominous_charm.level").withStyle(ChatFormatting.DARK_AQUA).append(Component.literal(" " + OminousCharmItem.getOmenAmount(stack))));
             }
             if (stack.is(ModItems.TARGETING_MONOCLE.get())) {
                 tooltip.add(Component.translatable("info.goety.targeting_monocle").withStyle(main));
-                tooltip.add(Component.translatable("info.goety.targeting_monocle.activate", ModKeybindings.keyBindings[14].getTranslatedKeyMessage().getString()).withStyle(secondary));
-                tooltip.add(Component.translatable("info.goety.targeting_monocle.deactivate", ModKeybindings.keyBindings[14].getTranslatedKeyMessage().getString()).withStyle(secondary));
+                if (ModKeybindings.useCurios() != null) {
+                    tooltip.add(Component.translatable("info.goety.targeting_monocle.activate", ModKeybindings.useCurios().getTranslatedKeyMessage().getString()).withStyle(secondary));
+                    tooltip.add(Component.translatable("info.goety.targeting_monocle.deactivate", ModKeybindings.useCurios().getTranslatedKeyMessage().getString()).withStyle(secondary));
+                }
             }
         }
     }

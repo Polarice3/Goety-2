@@ -14,11 +14,23 @@
     },
     {
       "type": "patchouli:text",
-      "text": "他の2体とは異なり、縛られたエヴォーカーは浮遊することができ、重力の影響を受けません。壁を透過することはできず、従来の武器でダメージを与えることができます。"
+      "text": "縛られたイリジャーは浮遊することができ、重力の影響を受けません。壁を透過することはできず、従来の武器でダメージを与えることができます。"
     },
     {
       "type": "goety:ritual",
       "recipe": "goety:thrall/summon_bound_evoker"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:bound_enchanter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手に抱く書物と運命を分かち、その魔法は死してなお、強く息づいている。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_bound_enchanter"
     },
     {
       "type": "patchouli:entity",

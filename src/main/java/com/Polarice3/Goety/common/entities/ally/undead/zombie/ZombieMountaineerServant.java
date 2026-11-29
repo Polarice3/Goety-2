@@ -1,7 +1,6 @@
 package com.Polarice3.Goety.common.entities.ally.undead.zombie;
 
 import com.Polarice3.Goety.common.entities.neutral.AbstractZombieMountaineer;
-import com.Polarice3.Goety.common.entities.neutral.AbstractZombieVindicator;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;

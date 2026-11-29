@@ -216,4 +216,9 @@ public class ViciousTooth extends Entity implements ISpellEntity {
     public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
+
+    @Override
+    public boolean isInWall() {
+        return SpellEntity.isInsideSolidBlock(this);
+    }
 }

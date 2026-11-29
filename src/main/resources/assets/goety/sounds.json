@@ -3259,6 +3259,48 @@
     ],
     "subtitle": "subtitle.goety.zombie_ravager_death"
   },
+  "skeleton_trampler_ambient": {
+    "sounds": [
+      {
+        "name": "goety:skeleton_trampler/idle1"
+      },
+      {
+        "name": "goety:skeleton_trampler/idle2"
+      },
+      {
+        "name": "goety:skeleton_trampler/idle3"
+      }
+    ],
+    "subtitle": "subtitle.goety.skeleton_trampler_ambient"
+  },
+  "skeleton_trampler_hurt": {
+    "sounds": [
+      {
+        "name": "goety:skeleton_trampler/hurt1"
+      },
+      {
+        "name": "goety:skeleton_trampler/hurt2"
+      },
+      {
+        "name": "goety:skeleton_trampler/hurt3"
+      },
+      {
+        "name": "goety:skeleton_trampler/hurt4"
+      }
+    ],
+    "subtitle": "subtitle.goety.skeleton_trampler_hurt"
+  },
+  "skeleton_trampler_death": {
+    "sounds": [
+      {
+        "name": "goety:skeleton_trampler/death1"
+      },
+      {
+        "name": "goety:skeleton_trampler/death2"
+      }
+    ],
+    "subtitle": "subtitle.goety.skeleton_trampler_death"
+  },
   "ravaged_ambient": {
     "sounds": [
       {
@@ -10153,7 +10195,7 @@
   "heresiarch_theme_disc": {
     "sounds": [
       {
-        "name": "goety:music/heresiarch_theme_mono",
+        "name": "goety:music/heresiarch_theme_disc",
         "stream": true
       }
     ]
@@ -10185,7 +10227,31 @@
   "wither_necromancer_theme_disc": {
     "sounds": [
       {
-        "name": "goety:music/wither_necromancer_theme_mono",
+        "name": "goety:music/wither_necromancer_theme_disc",
+        "stream": true
+      }
+    ]
+  },
+  "brood_mother_theme": {
+    "sounds": [
+      {
+        "name": "goety:music/brood_mother_theme",
+        "stream": true
+      }
+    ]
+  },
+  "brood_mother_theme_post": {
+    "sounds": [
+      {
+        "name": "goety:music/brood_mother_theme_post",
+        "stream": true
+      }
+    ]
+  },
+  "brood_mother_theme_disc": {
+    "sounds": [
+      {
+        "name": "goety:music/brood_mother_theme_disc",
         "stream": true
       }
     ]

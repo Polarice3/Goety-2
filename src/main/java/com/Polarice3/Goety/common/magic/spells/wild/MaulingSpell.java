@@ -116,14 +116,14 @@ public class MaulingSpell extends SummonSpell {
                 if (caster.isUnderWater()){
                     blockPos = BlockFinder.SummonWaterRadius(caster, worldIn);
                 }
-                if (worldIn.isWaterAt(blockPos) || typeStaff(staff, SpellType.ABYSS)){
+                if (typeStaff(staff, SpellType.NETHER) || worldIn.dimension() == Level.NETHER){
+                    summonedentity = new HoglinServant(ModEntityType.HOGLIN_SERVANT.get(), worldIn);
+                } else if (worldIn.isWaterAt(blockPos) || typeStaff(staff, SpellType.ABYSS)){
                     summonedentity = new Gnasher(ModEntityType.GNASHER.get(), worldIn);
                 } else if (typeStaff(staff, SpellType.FROST) || worldIn.getBiome(blockPos).is(Tags.Biomes.IS_COLD_OVERWORLD)) {
                     summonedentity = new BearServant(ModEntityType.POLAR_BEAR_SERVANT.get(), worldIn);
                 } else if (blockPos.getY() <= 64 && !worldIn.canSeeSky(blockPos) && summonedentity instanceof BearServant bearServant){
                     bearServant.setBearCave();
-                } else if (typeStaff(staff, SpellType.NETHER) || worldIn.dimension() == Level.NETHER){
-                    summonedentity = new HoglinServant(ModEntityType.HOGLIN_SERVANT.get(), worldIn);
                 }
                 summonedentity.setTrueOwner(caster);
                 summonedentity.moveTo(blockPos, 0.0F, 0.0F);

@@ -33,6 +33,7 @@ import com.Polarice3.Goety.common.entities.ally.illager.WindCallerServant;
 import com.Polarice3.Goety.common.entities.boss.Apostle;
 import com.Polarice3.Goety.common.entities.boss.EnderKeeper;
 import com.Polarice3.Goety.common.entities.boss.Vizier;
+import com.Polarice3.Goety.common.entities.hostile.BroodMother;
 import com.Polarice3.Goety.common.entities.hostile.SkullLord;
 import com.Polarice3.Goety.common.entities.hostile.Wight;
 import com.Polarice3.Goety.common.entities.hostile.WitherNecromancer;
@@ -326,6 +327,9 @@ public class ClientEvents {
                         }
                         if (entity instanceof WitherNecromancer necromancer && !necromancer.isNoAi()) {
                             playBossMusic(ModSounds.WITHER_NECROMANCER_THEME.get(), ModSounds.ARENA_END.get(), necromancer, 0.75F, 1.0F);
+                        }
+                        if (entity instanceof BroodMother broodMother && !broodMother.isNoAi()) {
+                            playBossMusic(ModSounds.BROOD_MOTHER_THEME.get(), ModSounds.BROOD_MOTHER_THEME_POST.get(), broodMother, 0.75F, 1.0F);
                         }
                     }
                 }
@@ -1466,23 +1470,19 @@ public class ClientEvents {
                 }
             }
         }
-
-        if (ModKeybindings.keyBindings[0].isDown() && MINECRAFT.isWindowActive()){
-            ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CWandKeyPacket());
-        }
-        if (ModKeybindings.keyBindings[2].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.focusBag() != null && ModKeybindings.focusBag().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CBagKeyPacket());
         }
-        if (ModKeybindings.keyBindings[3].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.witchRobes() != null && ModKeybindings.witchRobes().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CWitchRobePacket());
         }
-        if (ModKeybindings.keyBindings[4].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.ceaseFire() != null && ModKeybindings.ceaseFire().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CStopAttackPacket());
         }
-        if (ModKeybindings.keyBindings[5].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.lichMagnet() != null && ModKeybindings.lichMagnet().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CMagnetPacket());
         }
-        if (ModKeybindings.keyBindings[6].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.lichNightVision() != null && ModKeybindings.lichNightVision().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CSetLichNightVisionMode());
             if (MINECRAFT.player != null && MainConfig.LichNightVision.get()){
                 if (LichdomHelper.isLich(MINECRAFT.player)){
@@ -1490,19 +1490,19 @@ public class ClientEvents {
                 }
             }
         }
-        if (ModKeybindings.keyBindings[7].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.extractPotion() != null && ModKeybindings.extractPotion().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CExtractPotionKeyPacket());
         }
-        if (ModKeybindings.keyBindings[8].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.brewBag() != null && ModKeybindings.brewBag().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CBrewBagKeyPacket());
         }
-        if (ModKeybindings.keyBindings[10].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.ravagerRoar() != null && ModKeybindings.ravagerRoar().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CRavagerRoarPacket());
         }
-        if (ModKeybindings.keyBindings[11].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.autonomous() != null && ModKeybindings.autonomous().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CAutoRideablePacket());
         }
-        if (ModKeybindings.keyBindings[12].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.lichForm() != null && ModKeybindings.lichForm().isDown() && MINECRAFT.isWindowActive()){
             if (MINECRAFT.player != null){
                 if (LichdomHelper.isLich(MINECRAFT.player)){
                     LichdomHelper.setLichMode(MINECRAFT.player, !LichdomHelper.isInLichMode(MINECRAFT.player));
@@ -1523,7 +1523,7 @@ public class ClientEvents {
                 }
             }
         }
-        if (ModKeybindings.keyBindings[13].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.lichLaugh() != null && ModKeybindings.lichLaugh().isDown() && MINECRAFT.isWindowActive()){
             if (MINECRAFT.player != null) {
                 if (LichdomHelper.isLich(MINECRAFT.player)) {
                     if (LichdomHelper.isInLichMode(MINECRAFT.player)){
@@ -1532,10 +1532,10 @@ public class ClientEvents {
                 }
             }
         }
-        if (ModKeybindings.keyBindings[14].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.useCurios() != null && ModKeybindings.useCurios().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CActivateCurioKeyPacket());
         }
-        if (ModKeybindings.keyBindings[15].isDown() && MINECRAFT.isWindowActive()){
+        if (ModKeybindings.dismissTempServants() != null && ModKeybindings.dismissTempServants().isDown() && MINECRAFT.isWindowActive()){
             ModNetwork.INSTANCE.send(PacketDistributor.SERVER.noArg(), new CDismissServantsPacket());
         }
     }

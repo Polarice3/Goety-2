@@ -1,16 +1,15 @@
 package com.Polarice3.Goety.client.gui.screen.inventory;
 
 import com.Polarice3.Goety.Goety;
-import com.Polarice3.Goety.api.items.magic.IFocus;
 import com.Polarice3.Goety.client.events.ClientEvents;
 import com.Polarice3.Goety.client.gui.radial.*;
 import com.Polarice3.Goety.common.items.handler.FocusBagItemHandler;
+import com.Polarice3.Goety.common.items.handler.SoulUsingItemHandler;
 import com.Polarice3.Goety.common.network.ModNetwork;
-import com.Polarice3.Goety.common.network.client.focus.CAddFocusToBagPacket;
-import com.Polarice3.Goety.common.network.client.focus.CAddFocusToInventoryPacket;
 import com.Polarice3.Goety.common.network.client.focus.CSwapFocusPacket;
 import com.Polarice3.Goety.common.network.client.focus.CSwapFocusTwoPacket;
 import com.Polarice3.Goety.init.ModKeybindings;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.TotemFinder;
 import com.Polarice3.Goety.utils.WandUtil;
 import com.google.common.collect.Lists;
@@ -24,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.items.IItemHandler;
@@ -35,19 +35,20 @@ import java.util.List;
 @Mod.EventBusSubscriber(Dist.CLIENT)
 public class FocusRadialMenuScreen extends Screen {
     private ItemStack stackEquipped;
-    private IItemHandler focusBagHandler;
-
+    private ItemStack bagEquipped;
     private boolean needsRecheckStacks = true;
     private final List<ItemStackRadialMenuItem> cachedMenuItems = Lists.newArrayList();
-    private final TextRadialMenuItem insertMenuItem;
-    private final TextRadialMenuItem extractMenuItem;
     private final GenericRadialMenu menu;
+    private IItemHandler focusBagHandler;
+    private TextRadialMenuItem insertMenuItem;
+    private TextRadialMenuItem extractMenuItem;
 
     public FocusRadialMenuScreen() {
         super(Component.literal("FOCUS RADIAL MENU"));
 
         this.stackEquipped = TotemFinder.findBag(Minecraft.getInstance().player);
         this.focusBagHandler = this.stackEquipped.getCount() > 0 ? FocusBagItemHandler.get(this.stackEquipped) : null;
+        this.bagEquipped = TotemFinder.findBag(Minecraft.getInstance().player);
         this.menu = new GenericRadialMenu(Minecraft.getInstance(), Goety.location("textures/gui/focus_wheel.png"), new IRadialMenuHost() {
             @Override
             public void renderTooltip(GuiGraphics matrixStack, ItemStack stack, int mouseX, int mouseY) {
@@ -70,18 +71,10 @@ public class FocusRadialMenuScreen extends Screen {
                 close();
             }
         };
-        this.insertMenuItem = new TextRadialMenuItem(menu, Component.translatable("tooltip.goety.focusBag.bag")) {
-            @Override
-            public boolean onClick() {
-                return FocusRadialMenuScreen.this.tryAddFocus();
-            }
-        };
-        this.extractMenuItem = new TextRadialMenuItem(menu, Component.translatable("tooltip.goety.focusBag.extract")) {
-            @Override
-            public boolean onClick() {
-                return FocusRadialMenuScreen.this.tryExtractFocus();
-            }
-        };
+        this.insertMenuItem = new TextRadialMenuItem(this.menu, Component.empty());
+        this.extractMenuItem = new TextRadialMenuItem(this.menu, Component.empty());
+        this.insertMenuItem.setVisible(false);
+        this.extractMenuItem.setVisible(false);
     }
 
     @SubscribeEvent
@@ -100,6 +93,19 @@ public class FocusRadialMenuScreen extends Screen {
         ClientEvents.wipeOpen();
     }
 
+    private static boolean hasNoFocus(Player player) {
+        return FocusReservation.collectFocuses(player).isEmpty() && WandUtil.findFocus(player).isEmpty() && !hasSocketedItem(player);
+    }
+
+    private static boolean hasSocketedItem(Player player) {
+        ItemStack wand = WandUtil.findWand(player);
+        if (wand.isEmpty()) {
+            return false;
+        }
+        IItemHandler handler = wand.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+        return handler instanceof SoulUsingItemHandler soulHandler && !soulHandler.getStackInSlot(0).isEmpty();
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -108,30 +114,20 @@ public class FocusRadialMenuScreen extends Screen {
 
         Player player = Minecraft.getInstance().player;
         if (player != null && player.isAlive()) {
-            boolean hasFocusInInv = WandUtil.hasFocusInInv(player);
-            boolean hasFocusInBag = this.focusBagHandler != null && TotemFinder.hasFocusInBag(player);
-            boolean noFocusInBag = this.focusBagHandler == null || !hasFocusInBag;
+            boolean noFocus = hasNoFocus(player);
 
-            if (this.menu.isClosed() || (noFocusInBag && !hasFocusInInv && WandUtil.findFocus(player).isEmpty())) {
+            if (this.menu.isClosed() || noFocus) {
                 Minecraft.getInstance().setScreen(null);
                 ClientEvents.wipeOpen();
             }
 
-            if (!this.menu.isReady() || (noFocusInBag && !hasFocusInInv && WandUtil.findFocus(player).isEmpty())) {
+            if (!this.menu.isReady() || noFocus) {
                 return;
             }
 
-            ItemStack stack = TotemFinder.findBag(player);
-            if (stack.getCount() <= 0) {
-                this.focusBagHandler = null;
-                if (hasFocusInInv) {
-                    this.stackEquipped = WandUtil.findFocusInInv(player);
-                } else {
-                    this.stackEquipped = null;
-                }
-            } else if (this.stackEquipped != stack) {
-                this.stackEquipped = stack;
-                this.focusBagHandler = FocusBagItemHandler.get(stack);
+            ItemStack bag = TotemFinder.findBag(player);
+            if (this.bagEquipped != bag) {
+                this.bagEquipped = bag;
                 this.needsRecheckStacks = true;
             }
 
@@ -165,106 +161,73 @@ public class FocusRadialMenuScreen extends Screen {
         Player player = Minecraft.getInstance().player;
 
         if (player != null && player.isAlive()) {
-            boolean hasFocusInInv = WandUtil.hasFocusInInv(player);
-            boolean hasFocusInBag = this.focusBagHandler != null && TotemFinder.hasFocusInBag(player);
-
-            if ((this.focusBagHandler == null || !hasFocusInBag) && !hasFocusInInv && WandUtil.findFocus(player).isEmpty()) {
+            if (hasNoFocus(player)) {
                 return;
             }
 
-            ItemStack inHand = WandUtil.findWand(player);
+            ItemStack wand = WandUtil.findWand(player);
 
             if (needsRecheckStacks) {
                 this.cachedMenuItems.clear();
-                if (this.focusBagHandler != null) {
-                    for (int i = 1; i < this.focusBagHandler.getSlots(); i++) {
-                        ItemStack inSlot = this.focusBagHandler.getStackInSlot(i);
-                        ItemStackRadialMenuItem item = new ItemStackRadialMenuItem(menu, i, inSlot, Component.translatable("tooltip.goety.focusBag.empty")) {
-                            @Override
-                            public boolean onClick() {
-                                return FocusRadialMenuScreen.this.trySwap(getSlot(), getStack());
+                for (FocusReservation.FocusSlot focusSlot : FocusReservation.collectFocuses(player)) {
+                    ItemStack inSlot = focusSlot.source() == FocusReservation.Source.INVENTORY ? player.getInventory().getItem(focusSlot.slot()) : focusSlot.stack();
+                    boolean locked = FocusReservation.isLockedForWand(player, inSlot, wand);
+                    ItemStackRadialMenuItem item = new ItemStackRadialMenuItem(menu, focusSlot.slot(), inSlot, Component.translatable("tooltip.goety.focusBag.empty")) {
+                        @Override
+                        public boolean onClick() {
+                            return FocusRadialMenuScreen.this.trySelect(focusSlot.source(), getSlot(), locked);
+                        }
+
+                        @Override
+                        public void draw(DrawingContext context) {
+                            FocusReservation.renderUndimmed = !locked;
+                            try {
+                                super.draw(context);
+                            } finally {
+                                FocusReservation.renderUndimmed = true;
                             }
-                        };
-                        item.setVisible(inSlot.getCount() > 0);
-                        this.cachedMenuItems.add(item);
-                    }
-                }
-                for (int i = 0; i < player.getInventory().items.size(); i++) {
-                    ItemStack inSlot = player.getInventory().getItem(i);
-                    if (inSlot.getItem() instanceof IFocus) {
-                        ItemStackRadialMenuItem item = new ItemStackRadialMenuItem(menu, i, inSlot, Component.translatable("tooltip.goety.focusBag.empty")) {
-                            @Override
-                            public boolean onClick() {
-                                return FocusRadialMenuScreen.this.trySwapInv(getSlot(), getStack());
-                            }
-                        };
-                        item.setVisible(inSlot.getCount() > 0);
-                        this.cachedMenuItems.add(item);
-                    }
+                        }
+                    };
+                    item.setHighlighted(FocusReservation.isReservedBy(inSlot, wand));
+                    item.setUnselectable(locked);
+                    item.setVisible(inSlot.getCount() > 0);
+                    this.cachedMenuItems.add(item);
                 }
 
                 this.menu.clear();
                 this.menu.addAll(this.cachedMenuItems);
-                this.menu.add(this.insertMenuItem);
-                this.menu.add(this.extractMenuItem);
 
                 this.needsRecheckStacks = false;
             }
 
-            boolean hasAddButton = !this.cachedMenuItems.stream().allMatch(RadialMenuItem::isVisible) && inHand.getCount() > 0;
-            this.insertMenuItem.setVisible(hasAddButton && this.focusBagHandler != null && TotemFinder.hasEmptyBagSpace(player) && !WandUtil.findFocus(player).isEmpty());
-            this.extractMenuItem.setVisible(!WandUtil.findFocus(player).isEmpty() && player.getInventory().getFreeSlot() != -1);
+            ItemStack focus = WandUtil.findFocus(player);
+            this.menu.setCentralItem(focus.isEmpty() ? ItemStack.EMPTY : focus);
 
-            if (!WandUtil.findFocus(player).isEmpty()) {
-                this.menu.setCentralItem(WandUtil.findFocus(player));
-            } else {
-                this.menu.setCentralItem(ItemStack.EMPTY);
+            FocusReservation.renderUndimmed = true;
+            try {
+                this.menu.draw(matrixStack, partialTicks, mouseX, mouseY);
+            } finally {
+                FocusReservation.renderUndimmed = false;
             }
-
-            this.menu.draw(matrixStack, partialTicks, mouseX, mouseY);
         } else {
             this.menu.close();
         }
     }
 
-    private boolean trySwap(int slotNumber, ItemStack itemMouseOver) {
-        ItemStack inHand = WandUtil.findWand(Minecraft.getInstance().player);
+    private boolean trySelect(FocusReservation.Source source, int slotNumber, boolean locked) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null) {
+            ItemStack inHand = WandUtil.findWand(player);
 
-        if (inHand.getCount() > 0 || itemMouseOver.getCount() > 0) {
-            ModNetwork.sendToServer(new CSwapFocusPacket(slotNumber));
-        }
-
-        this.menu.close();
-        return true;
-    }
-
-    private boolean trySwapInv(int slotNumber, ItemStack itemMouseOver) {
-        ItemStack inHand = WandUtil.findWand(Minecraft.getInstance().player);
-
-        if (inHand.getCount() > 0 || itemMouseOver.getCount() > 0) {
-            ModNetwork.sendToServer(new CSwapFocusTwoPacket(slotNumber));
-        }
-
-        this.menu.close();
-        return true;
-    }
-
-    private boolean tryAddFocus() {
-        ItemStack inHand = WandUtil.findWand(Minecraft.getInstance().player);
-
-        if (inHand.getCount() > 0) {
-            ModNetwork.sendToServer(new CAddFocusToBagPacket());
-        }
-
-        this.menu.close();
-        return true;
-    }
-
-    private boolean tryExtractFocus() {
-        ItemStack inHand = WandUtil.findFocus(Minecraft.getInstance().player);
-
-        if (inHand.getCount() > 0) {
-            ModNetwork.sendToServer(new CAddFocusToInventoryPacket());
+            if (locked) {
+                player.displayClientMessage(Component.translatable("info.goety.focus.reserved_other"), true);
+            } else if (inHand.getCount() > 0) {
+                if (source == FocusReservation.Source.BAG) {
+                    ModNetwork.sendToServer(new CSwapFocusPacket(slotNumber));
+                } else {
+                    ModNetwork.sendToServer(new CSwapFocusTwoPacket(slotNumber));
+                }
+            }
         }
 
         this.menu.close();

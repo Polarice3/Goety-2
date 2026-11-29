@@ -1017,8 +1017,8 @@ public class AttributesConfig {
                         .defineInRange("boneSpiderServantRangeDamage", 0.0, 0.0, Double.MAX_VALUE);
                 BUILDER.pop();
                 BUILDER.push("Brood Mother");
-                BroodMotherHealth = BUILDER.comment("How much Max Health Brood Mothers have, Default: 96.0")
-                        .defineInRange("broodMotherHealth", 96.0, 1.0, Double.MAX_VALUE);
+                BroodMotherHealth = BUILDER.comment("How much Max Health Brood Mothers have, Default: 128.0")
+                        .defineInRange("broodMotherHealth", 128.0, 1.0, Double.MAX_VALUE);
                 BroodMotherArmor = BUILDER.comment("How much natural Armor Brood Mothers have, Default: 0.0")
                         .defineInRange("broodMotherArmor", 0.0, 0.0, Double.MAX_VALUE);
                 BroodMotherDamage = BUILDER.comment("How much damage Brood Mothers melee attack deals, Default: 6.0")

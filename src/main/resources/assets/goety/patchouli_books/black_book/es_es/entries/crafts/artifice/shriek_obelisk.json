@@ -1,0 +1,27 @@
+{
+  "name": "Obelisco chillón",
+  "icon": "goety:shriek_obelisk",
+  "category": "goety:crafts/artifice",
+  "advancement": "goety:goety/get_sculk_catalyst",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los illagers son persistentes a la hora de cazar a aquellos que practicán las artes oscuras. Con un par de sus calaveras y un chillido de la oscuridad, lograste hacerlos recordar su lugar"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:shriek_obelisk"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "El obelisco chillón emite un chillido tenebroso el cual espanta a cualquier illager que intente asaltarte. Requiere al menos una calavera larga, colocada como los bloques alrededor de un faro, aunque solo en los bordes, para activarse."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cuantas mas calaveras largas son colocadas, mayor sera el radio del efecto."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:shriek_obelisk": 1
+  }
+}

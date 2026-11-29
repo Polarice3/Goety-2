@@ -12,6 +12,7 @@ import com.Polarice3.Goety.common.blocks.entities.ArcaBlockEntity;
 import com.Polarice3.Goety.common.blocks.entities.BrewCauldronBlockEntity;
 import com.Polarice3.Goety.common.entities.neutral.AbstractVine;
 import com.Polarice3.Goety.common.events.spell.GoetyEventFactory;
+import com.Polarice3.Goety.common.items.handler.SoulUsingItemHandler;
 import com.Polarice3.Goety.common.network.ModNetwork;
 import com.Polarice3.Goety.common.network.server.SPlayEntitySoundPacket;
 import com.Polarice3.Goety.common.network.server.SPlayPlayerSoundPacket;
@@ -114,6 +115,13 @@ public class DarkWand extends Item implements IWand {
     @Override
     public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
         if (entityIn instanceof LivingEntity livingEntity) {
+            if (livingEntity instanceof Player player) {
+                FocusReservation.migrateLegacyFocus(player, stack);
+            }
+            ItemStack focus = IWand.resolveFocus(stack, livingEntity);
+            if (!worldIn.isClientSide && livingEntity instanceof Player) {
+                FocusReservation.updateDisplayFocus(stack, focus);
+            }
             CompoundTag compound = stack.getOrCreateTag();
             if (!stack.hasTag() || !compound.contains(SOULUSE)) {
                 compound.putInt(SOULUSE, SoulUse(livingEntity, stack));
@@ -140,7 +148,7 @@ public class DarkWand extends Item implements IWand {
                 this.setSpellConditions(null, stack, livingEntity);
             }
 
-            if (IWand.getFocus(stack).getItem() instanceof IFocus) {
+            if (IWand.getFocus(stack).getItem() instanceof IFocus && SoulUsingItemHandler.get(stack).isResolvedInBag()) {
                 IWand.getFocus(stack).inventoryTick(worldIn, entityIn, itemSlot, isSelected);
             }
         }
@@ -168,6 +176,7 @@ public class DarkWand extends Item implements IWand {
     }
 
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+        IWand.resolveFocus(stack, player);
         boolean flag = false;
         if (entity instanceof LivingEntity target && target instanceof IOwned owned && (owned.getTrueOwner() == player || (owned.getTrueOwner() instanceof IOwned owned1 && owned1.getTrueOwner() == player))) {
             if (!player.level.isClientSide) {
@@ -242,6 +251,7 @@ public class DarkWand extends Item implements IWand {
     @Nonnull
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand){
+        IWand.resolveFocus(stack, player);
         if (IWand.getFocus(stack).getItem() instanceof CommandFocus) {
             if (CommandFocus.getServant(IWand.getFocus(stack)) instanceof IServant summoned && summoned != target){
                 if (summoned.getTrueOwner() == player && target.distanceTo(player) <= 64){
@@ -319,6 +329,7 @@ public class DarkWand extends Item implements IWand {
         ItemStack stack = pContext.getItemInHand();
         BlockState blockState = level.getBlockState(blockpos);
         if (player != null) {
+            IWand.resolveFocus(stack, player);
             if (IWand.getFocus(stack).getItem() instanceof RecallFocus recallFocus){
                 CompoundTag compoundTag = IWand.getFocus(stack).getOrCreateTag();
                 if (!RecallFocus.hasRecall(IWand.getFocus(stack))){
@@ -447,6 +458,7 @@ public class DarkWand extends Item implements IWand {
     }
 
     public void onUseTick(Level worldIn, LivingEntity livingEntityIn, ItemStack stack, int count) {
+        IWand.resolveFocus(stack, livingEntityIn);
         ISpell iSpell = GoetyEventFactory.onStartSpell(livingEntityIn, stack, this.getSpell(stack));
         if (worldIn instanceof ServerLevel && this.cannotCast(livingEntityIn, stack, iSpell)){
             livingEntityIn.stopUsingItem();
@@ -504,6 +516,7 @@ public class DarkWand extends Item implements IWand {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int useTimeRemaining) {
+        IWand.resolveFocus(stack, livingEntity);
         if (level instanceof ServerLevel serverLevel) {
             int CastTime = stack.getUseDuration() - useTimeRemaining;
             ISpell spell = GoetyEventFactory.onStopSpell(livingEntity, stack, this.getSpell(stack), CastTime, useTimeRemaining);
@@ -547,6 +560,7 @@ public class DarkWand extends Item implements IWand {
 
     @Nonnull
     public ItemStack finishUsingItem(ItemStack stack, Level worldIn, LivingEntity entityLiving) {
+        IWand.resolveFocus(stack, entityLiving);
         super.finishUsingItem(stack, worldIn, entityLiving);
         ISpell iSpell = GoetyEventFactory.onCastSpell(entityLiving, this.getSpell(stack));
         if (iSpell != null) {
@@ -570,7 +584,7 @@ public class DarkWand extends Item implements IWand {
     @Nonnull
     public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
         ItemStack itemstack = playerIn.getItemInHand(handIn);
-        ItemStack focus = IWand.getFocus(itemstack);
+        ItemStack focus = IWand.resolveFocus(itemstack, playerIn);
         if (focus.getItem() instanceof CommandFocus && playerIn.isCrouching()){
             if (CommandFocus.hasServant(focus) && focus.getTag() != null){
                 focus.getTag().remove(CommandFocus.TAG_ENTITY);
@@ -872,9 +886,6 @@ public class DarkWand extends Item implements IWand {
             ItemHelper.addOnShift(tooltip, () -> addInformationAfterShift(IWand.getFocus(stack).getItem(), tooltip));
         } else {
             tooltip.add(Component.translatable("info.goety.wand.focus", Component.translatable("info.goety.wand.empty")));
-            if (ModKeybindings.wandSlot() != null) {
-                tooltip.add(Component.translatable("info.goety.wand.open", ModKeybindings.wandSlot().getTranslatedKeyMessage()).withStyle(ChatFormatting.BLUE));
-            }
         }
         if (ModKeybindings.wandCircle() != null) {
             tooltip.add(Component.translatable("info.goety.wand.switch", ModKeybindings.wandCircle().getTranslatedKeyMessage()).withStyle(ChatFormatting.BLUE));

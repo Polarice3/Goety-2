@@ -609,6 +609,7 @@ public interface IServant extends IOwned, IChunkLoader {
                 if (owned.getNavigation().isStableDestination(this.getCommandPos()) || this.getCommandPosEntity() != null){
                     this.setCommandTick(this.getCommandTick() - 1);
                     if (this.getCommandPosEntity() != null){
+                        owned.getLookControl().setLookAt(this.getCommandPosEntity());
                         owned.getNavigation().moveTo(this.getCommandPosEntity(), this.getCommandSpeed());
                     } else {
                         owned.getNavigation().moveTo(this.getCommandPos().getX() + 0.5D, this.getCommandPos().getY(), this.getCommandPos().getZ() + 0.5D, this.getCommandSpeed());

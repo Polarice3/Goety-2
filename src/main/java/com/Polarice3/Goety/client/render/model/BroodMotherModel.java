@@ -495,17 +495,23 @@ public class BroodMotherModel<T extends Entity> extends HierarchicalModel<T> {
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
+		boolean canMoveHead = true;
 		if (entity instanceof AbstractBroodMother abstractBroodMother) {
 			this.animate(abstractBroodMother.attackAnimationState, BroodMotherAnimations.ATTACK, ageInTicks);
 			this.animate(abstractBroodMother.shootAnimationState, BroodMotherAnimations.SHOOT, ageInTicks);
 			this.animate(abstractBroodMother.layEggsAnimationState, BroodMotherAnimations.LAY_EGGS, ageInTicks);
 			this.animate(abstractBroodMother.chargeAnimationState, BroodMotherAnimations.CHARGE, ageInTicks);
 			this.animate(abstractBroodMother.backOffAnimationState, BroodMotherAnimations.BACK_OFF, ageInTicks);
+			this.animate(abstractBroodMother.callAnimationState, BroodMotherAnimations.CALL, ageInTicks);
+			this.animate(abstractBroodMother.eatAnimationState, BroodMotherAnimations.EAT, ageInTicks);
 			this.animate(abstractBroodMother.jumpAnimationState, BroodMotherAnimations.JUMP, ageInTicks);
 			this.animate(abstractBroodMother.deathAnimationState, BroodMotherAnimations.DEATH, ageInTicks);
+			canMoveHead = !abstractBroodMother.isCurrentAnimation(AbstractBroodMother.CALL) && !abstractBroodMother.isCurrentAnimation(AbstractBroodMother.EAT);
 		}
-		this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
-		this.head.xRot = headPitch * ((float)Math.PI / 180F);
+		if (canMoveHead) {
+			this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
+			this.head.xRot = headPitch * ((float) Math.PI / 180F);
+		}
 		float f = 0.01F * (float)(entity.getId() % 10);
 		this.rightMouth.xRot = Mth.sin((float)entity.tickCount * f) * 4.5F * ((float)Math.PI / 180F);
 		this.rightMouth.yRot = 0.0F;

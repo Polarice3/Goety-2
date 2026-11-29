@@ -5,6 +5,7 @@ import com.Polarice3.Goety.common.blocks.entities.DarkAltarBlockEntity;
 import com.Polarice3.Goety.common.crafting.RitualRecipe;
 import com.Polarice3.Goety.common.items.handler.SoulUsingItemHandler;
 import com.Polarice3.Goety.config.MainConfig;
+import com.Polarice3.Goety.utils.FocusReservation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.items.IItemHandler;
 
 import java.util.Map;
+import java.util.UUID;
 
 public class CraftItemRitual extends Ritual{
 
@@ -32,7 +34,15 @@ public class CraftItemRitual extends Ritual{
             SoulUsingItemHandler initWand = SoulUsingItemHandler.get(activationItem);
             SoulUsingItemHandler resultWand = SoulUsingItemHandler.get(result);
 
-            resultWand.insertItem(initWand.getStackInSlot(0));
+            resultWand.setStackInSlot(0, initWand.getStackInSlot(0));
+            UUID wandId = FocusReservation.getWandId(activationItem);
+            if (wandId != null) {
+                result.getOrCreateTag().putUUID(FocusReservation.WAND_ID, wandId);
+                UUID token = FocusReservation.getBindToken(activationItem);
+                if (token != null) {
+                    result.getOrCreateTag().putUUID(FocusReservation.BIND_TOKEN, token);
+                }
+            }
         }
         if (MainConfig.RitualCraftEnchant.get()) {
             if (activationItem.isEnchanted()) {

@@ -19,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -58,8 +59,10 @@ public class GraverobberShovelItem extends ShovelItem {
                 double d1 = (double) (pLevel.getRandom().nextFloat() * 0.5F) + 0.25D;
                 double d2 = (double) (pLevel.getRandom().nextFloat() * 0.5F) + 0.25D;
                 LootTable loottable = pLevel.getServer().getLootData().getLootTable(EntityType.SKELETON.getDefaultLootTable());
+                int fortune = pStack.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
+                float chance = fortune * 0.005F;
                 if ((pState.is(BlockTags.DIRT) || pState.is(BlockTags.SAND))){
-                    if (pLevel.getRandom().nextFloat() <= 0.1F){
+                    if (pLevel.getRandom().nextFloat() <= 0.1F + chance){
                         if (pLevel.getRandom().nextBoolean()){
                             loottable = pLevel.getServer().getLootData().getLootTable(EntityType.ZOMBIE.getDefaultLootTable());
                         }
@@ -76,7 +79,7 @@ public class GraverobberShovelItem extends ShovelItem {
                         });
                     }
                 } else if (pState.is(BlockTags.WITHER_SUMMON_BASE_BLOCKS)){
-                    if (pLevel.getRandom().nextFloat() <= 0.1F){
+                    if (pLevel.getRandom().nextFloat() <= 0.1F + chance){
                         LootParams.Builder lootcontext$builder = MobUtil.createLootContext(pLevel.damageSources().generic(), pEntityLiving);
                         LootParams ctx = lootcontext$builder.create(LootContextParamSets.ENTITY);
                         loottable.getRandomItems(ctx).forEach((loot) -> {
@@ -85,7 +88,7 @@ public class GraverobberShovelItem extends ShovelItem {
                         });
                     }
                 }
-                if (pLevel.getRandom().nextFloat() <= 0.0025F){
+                if (pLevel.getRandom().nextFloat() <= 0.0025F + chance){
                     ItemEntity itemEntity = new ItemEntity(pLevel, pPos.getX() + d0, pPos.getY() + d1, pPos.getZ() + d2, new ItemStack(ModItems.GRAVE_DUST.get()));
                     pLevel.addFreshEntity(itemEntity);
                 }

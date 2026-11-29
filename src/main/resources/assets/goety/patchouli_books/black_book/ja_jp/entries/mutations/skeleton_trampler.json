@@ -1,0 +1,22 @@
+{
+  "name": "スケルトントランプラー",
+  "icon": "minecraft:bone",
+  "category": "goety:mutations",
+  "advancement": "goety:goety/read_ravaging_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "肉をすべて失いながらも、なお踏み荒らし歩くことのできるトランプラー。他のアンデッドと同様に日光を浴びると燃えてしまうが、スケルトンホースのように水中で騎乗することが可能である。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:convert_skeletonize_trampler"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:skeleton_trampler_servant",
+      "scale": 0.5
+    }
+  ]
+}

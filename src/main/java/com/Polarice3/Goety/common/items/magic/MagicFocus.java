@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.items.magic;
 
 import com.Polarice3.Goety.api.items.magic.IFocus;
 import com.Polarice3.Goety.api.magic.ISpell;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.ItemHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -61,6 +62,9 @@ public class MagicFocus extends Item implements IFocus {
             tooltip.add(Component.translatable("info.goety.focus.cost", 0));
         }
         tooltip.add(Component.translatable("info.goety.focus.spellType", spell.getSpellType().getName()));
+        if (FocusReservation.isReserved(stack)) {
+            tooltip.add(Component.translatable("info.goety.focus.reserved").withStyle(ChatFormatting.GOLD));
+        }
         tooltip.add(Component.translatable("item.goety.focus.info").withStyle(ChatFormatting.BLUE).withStyle(ChatFormatting.UNDERLINE));
         ItemHelper.addOnShift(tooltip, () -> addInformationAfterShift(tooltip));
     }

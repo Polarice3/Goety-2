@@ -4,6 +4,8 @@ public abstract class RadialMenuItem {
     private final GenericRadialMenu owner;
     private boolean visible;
     private boolean hovered;
+    private boolean highlighted;
+    private boolean unselectable;
 
     protected RadialMenuItem(GenericRadialMenu owner)
     {
@@ -11,22 +13,36 @@ public abstract class RadialMenuItem {
     }
 
     public boolean isVisible() {
-        return visible;
+        return this.visible;
     }
 
     public void setVisible(boolean newVisible) {
-        visible = newVisible;
-        owner.visibilityChanged(this);
+        this.visible = newVisible;
+        this.owner.visibilityChanged(this);
     }
 
-    public boolean isHovered()
-    {
-        return hovered;
+    public boolean isHovered() {
+        return this.hovered;
     }
 
-    public void setHovered(boolean hovered)
-    {
+    public void setHovered(boolean hovered) {
         this.hovered = hovered;
+    }
+
+    public boolean isHighlighted() {
+        return this.highlighted;
+    }
+
+    public void setHighlighted(boolean highlighted) {
+        this.highlighted = highlighted;
+    }
+
+    public boolean isUnselectable() {
+        return this.unselectable;
+    }
+
+    public void setUnselectable(boolean unselectable) {
+        this.unselectable = unselectable;
     }
 
     public abstract void draw(DrawingContext context);

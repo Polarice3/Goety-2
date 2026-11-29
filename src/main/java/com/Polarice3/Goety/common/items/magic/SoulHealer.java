@@ -133,7 +133,9 @@ public class SoulHealer extends SingleStackItem implements ISoulContainer, IActi
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
-        tooltip.add(Component.translatable("info.goety.soul_healer", ModKeybindings.keyBindings[14].getTranslatedKeyMessage().getString()).withStyle(ChatFormatting.BLUE));
+        if (ModKeybindings.useCurios() != null) {
+            tooltip.add(Component.translatable("info.goety.soul_healer", ModKeybindings.useCurios().getTranslatedKeyMessage().getString()).withStyle(ChatFormatting.BLUE));
+        }
         tooltip.add(Component.translatable("info.goety.soul_healer.give").withStyle(ChatFormatting.DARK_PURPLE));
         tooltip.add(Component.empty());
         Player player = Goety.PROXY.getPlayer();

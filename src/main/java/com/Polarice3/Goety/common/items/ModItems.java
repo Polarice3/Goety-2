@@ -489,9 +489,10 @@ public class ModItems {
     //Discs
     public static final RegistryObject<Item> MUSIC_DISC_ENDERMAN = ITEMS.register("music_disc_enderman", () -> new RecordItem(13, ModSounds.MUSIC_DISC_ENDERMAN, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),2240));
     public static final RegistryObject<Item> MUSIC_DISC_CRONE = ITEMS.register("music_disc_crone", () -> new RecordItem(13, ModSounds.MUSIC_DISC_CRONE, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),2180));
-    public static final RegistryObject<Item> MUSIC_DISC_HERESIARCH = ITEMS.register("music_disc_heresiarch", () -> new RecordItem(13, ModSounds.MUSIC_DISC_HERESIARCH, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),1820));
+    public static final RegistryObject<Item> MUSIC_DISC_HERESIARCH = ITEMS.register("music_disc_heresiarch", () -> new RecordItem(13, ModSounds.MUSIC_DISC_HERESIARCH, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),3800));
     public static final RegistryObject<Item> MUSIC_DISC_SKULL_LORD = ITEMS.register("music_disc_skull_lord", () -> new RecordItem(13, ModSounds.MUSIC_DISC_SKULL_LORD, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),2120));
-    public static final RegistryObject<Item> MUSIC_DISC_WITHER_NECROMANCER = ITEMS.register("music_disc_wither_necromancer", () -> new RecordItem(13, ModSounds.MUSIC_DISC_WITHER_NECROMANCER, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),1580));
+    public static final RegistryObject<Item> MUSIC_DISC_WITHER_NECROMANCER = ITEMS.register("music_disc_wither_necromancer", () -> new RecordItem(13, ModSounds.MUSIC_DISC_WITHER_NECROMANCER, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),3260));
+    public static final RegistryObject<Item> MUSIC_DISC_BROOD_MOTHER = ITEMS.register("music_disc_brood_mother", () -> new RecordItem(13, ModSounds.MUSIC_DISC_BROOD_MOTHER, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),3460));
     public static final RegistryObject<Item> MUSIC_DISC_RM = ITEMS.register("music_disc_rm", () -> new RecordItem(14, ModSounds.MUSIC_DISC_RM, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE),3200));
     public static final RegistryObject<Item> MUSIC_DISC_VIZIER = ITEMS.register("music_disc_vizier", () -> new RecordItem(14, ModSounds.MUSIC_DISC_VIZIER, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 1860));
     public static final RegistryObject<Item> MUSIC_DISC_KEEPER = ITEMS.register("music_disc_keeper", () -> new RecordItem(14, ModSounds.MUSIC_DISC_KEEPER, (new Item.Properties()).stacksTo(1).rarity(Rarity.RARE), 4640));

@@ -15,7 +15,6 @@ import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.init.ModSounds;
-import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MobUtil;
 import net.minecraft.core.BlockPos;
@@ -44,6 +43,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -74,12 +74,16 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
     public static String LAY_EGGS = "lay_eggs";
     public static String CHARGE = "charge";
     public static String BACK_OFF = "back_off";
+    public static String CALL = "call";
+    public static String EAT = "eat";
     public static String JUMP = "jump";
     public static String DEATH = "death";
     public static int WEB_ATTACK = 1;
     public static int LAY_EGG_ATTACK = 2;
     public static int CHARGE_ATTACK = 3;
     public static int BACK_OFF_ATTACK = 4;
+    public static int CALL_ATTACK = 5;
+    public static int EAT_ATTACK = 6;
     public int deathTime = 0;
     protected int meleeTicks;
     protected int attackTicks;
@@ -89,17 +93,21 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
     protected int webCooldown;
     protected int chargeCooldown;
     protected int backOffCooldown;
+    protected int callCooldown;
     public int circleTick;
     public boolean circleDirection;
     public boolean isCircling;
     public boolean clientAttacking;
     protected boolean isJumping;
     protected float playerJumpPendingScale;
+    public boolean isHungry;
     public AnimationState attackAnimationState = new AnimationState();
     public AnimationState shootAnimationState = new AnimationState();
     public AnimationState layEggsAnimationState = new AnimationState();
     public AnimationState chargeAnimationState = new AnimationState();
     public AnimationState backOffAnimationState = new AnimationState();
+    public AnimationState callAnimationState = new AnimationState();
+    public AnimationState eatAnimationState = new AnimationState();
     public AnimationState jumpAnimationState = new AnimationState();
     public AnimationState deathAnimationState = new AnimationState();
 
@@ -109,8 +117,10 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(0, new WebGoal());
-        this.goalSelector.addGoal(0, new ChargeGoal());
+        this.goalSelector.addGoal(0, new CallGoal());
+        this.goalSelector.addGoal(0, new EatGoal());
+        this.goalSelector.addGoal(1, new WebGoal());
+        this.goalSelector.addGoal(1, new ChargeGoal());
         this.goalSelector.addGoal(1, new BackOffGoal());
         this.goalSelector.addGoal(1, new SummonSpiders());
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 140.0F));
@@ -219,9 +229,17 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
                         break;
                     case 6:
                         this.stopAllAnimation();
-                        this.jumpAnimationState.start(this.tickCount);
+                        this.callAnimationState.start(this.tickCount);
                         break;
                     case 7:
+                        this.stopAllAnimation();
+                        this.eatAnimationState.start(this.tickCount);
+                        break;
+                    case 8:
+                        this.stopAllAnimation();
+                        this.jumpAnimationState.start(this.tickCount);
+                        break;
+                    case 9:
                         this.stopAllAnimation();
                         this.deathAnimationState.start(this.tickCount);
                         break;
@@ -238,7 +256,9 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
         pCompound.putInt("WebCool", this.getWebCooldown());
         pCompound.putInt("ChargeCool", this.getChargeCooldown());
         pCompound.putInt("BackOffCool", this.getBackOffCooldown());
+        pCompound.putInt("CallCool", this.getCallCooldown());
         pCompound.putInt("MultiLay", this.getMultiLay());
+        pCompound.putBoolean("HungryMode", this.isHungry());
         pCompound.putBoolean("AutoMode", this.isAutonomous());
     }
 
@@ -255,6 +275,12 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
         }
         if (pCompound.contains("BackOffCool")) {
             this.setBackOffCooldown(pCompound.getInt("BackOffCool"));
+        }
+        if (pCompound.contains("CallCool")) {
+            this.setCallCooldown(pCompound.getInt("CallCool"));
+        }
+        if (pCompound.contains("HungryMode")) {
+            this.setHungry(pCompound.getBoolean("HungryMode"));
         }
         if (pCompound.contains("MultiLay")) {
             this.setMultiLay(pCompound.getInt("MultiLay"));
@@ -317,10 +343,14 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
             return 4;
         } else if (Objects.equals(animation, BACK_OFF)){
             return 5;
-        } else if (Objects.equals(animation, JUMP)){
+        } else if (Objects.equals(animation, CALL)){
             return 6;
-        } else if (Objects.equals(animation, DEATH)){
+        } else if (Objects.equals(animation, EAT)){
             return 7;
+        } else if (Objects.equals(animation, JUMP)){
+            return 8;
+        } else if (Objects.equals(animation, DEATH)){
+            return 9;
         } else {
             return 0;
         }
@@ -351,9 +381,15 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
         animationStates.add(this.layEggsAnimationState);
         animationStates.add(this.chargeAnimationState);
         animationStates.add(this.backOffAnimationState);
+        animationStates.add(this.callAnimationState);
+        animationStates.add(this.eatAnimationState);
         animationStates.add(this.jumpAnimationState);
         animationStates.add(this.deathAnimationState);
         return animationStates;
+    }
+
+    public boolean isCurrentAnimation(String animation) {
+        return this.getCurrentAnimation() == this.getAnimationState(animation);
     }
 
     public void setAutonomous(boolean autonomous) {
@@ -416,6 +452,9 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
                     return false;
                 }
             }
+        }
+        if (source.getDirectEntity() instanceof AbstractArrow) {
+            amount *= 0.75F;
         }
         return super.hurt(source, amount);
     }
@@ -485,12 +524,28 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
         return this.backOffCooldown;
     }
 
+    public void setCallCooldown(int callCooldown){
+        this.callCooldown = callCooldown;
+    }
+
+    public int getCallCooldown() {
+        return this.callCooldown;
+    }
+
     public void setMultiLay(int multiLay){
         this.multiLay = multiLay;
     }
 
     public int getMultiLay() {
         return this.multiLay;
+    }
+
+    public void setHungry(boolean hungry) {
+        this.isHungry = hungry;
+    }
+
+    public boolean isHungry() {
+        return this.isHungry;
     }
 
     public boolean isMeleeAttacking() {
@@ -521,6 +576,13 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
                         modifiableattributeinstance.removeModifier(DETECTION_MODIFIER);
                     }
                 }
+            }
+            if (this.callCooldown > 0) {
+                int i = 1;
+                if (this.getTarget() != null && !this.isCircling) {
+                    i += 1;
+                }
+                this.callCooldown -= i;
             }
         }
         if (this.summonCooldown > 0) {
@@ -616,12 +678,19 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
                 if (this.getAttackTicks() == 10) {
                     if (this.level instanceof ServerLevel serverLevel) {
                         SpiderEgg spiderEgg = new SpiderEgg(ModEntityType.SPIDER_EGG.get(), serverLevel);
-                        BlockPos blockPos = BlockFinder.SummonRadius(this.blockPosition(), spiderEgg, serverLevel, 1);
+                        Vec3 vec3 = MobUtil.getBackPos(this, 2.0D);
                         spiderEgg.setTrueOwner(this);
-                        spiderEgg.moveTo(blockPos, this.getYRot(), this.getXRot());
+                        spiderEgg.moveTo(vec3);
+                        if (!serverLevel.noCollision(spiderEgg)) {
+                            spiderEgg.moveTo(this.position());
+                        }
                         spiderEgg.setPersistenceRequired();
-                        spiderEgg.setLimitedLife(MathHelper.secondsToTicks(3 + serverLevel.getRandom().nextInt(3)));
-                        spiderEgg.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(blockPos), MobSpawnType.MOB_SUMMONED, null, null);
+                        int seconds = serverLevel.getRandom().nextIntBetweenInclusive(3, 5);
+                        if (MobUtil.healthIsHalved(this)) {
+                            seconds -= 2;
+                        }
+                        spiderEgg.setLimitedLife(MathHelper.secondsToTicks(seconds));
+                        spiderEgg.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(BlockPos.containing(vec3)), MobSpawnType.MOB_SUMMONED, null, null);
                         if (serverLevel.addFreshEntity(spiderEgg)) {
                             spiderEgg.playSound(ModSounds.SPIDER_NEST_START.get());
                         }
@@ -1012,7 +1081,7 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
             Predicate<Entity> predicate = entity -> entity.isAlive() && entity instanceof SpiderServant spiderServant && spiderServant.getTrueOwner() instanceof AbstractBroodMother;
             int i = AbstractBroodMother.this.level.getEntitiesOfClass(LivingEntity.class, AbstractBroodMother.this.getBoundingBox().inflate(32.0D, 16.0D, 32.0D)
                     , predicate).size();
-            return i < 4
+            return i < 8
                     && AbstractBroodMother.this.getSummonCooldown() <= 0
                     && AbstractBroodMother.this.getTarget() != null
                     && (AbstractBroodMother.this.getTarget().distanceTo(AbstractBroodMother.this) > 10.0D || AbstractBroodMother.this.getMultiLay() > 0);
@@ -1030,9 +1099,14 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
             AbstractBroodMother.this.setAnimationState(LAY_EGGS);
             AbstractBroodMother.this.setAttackType(LAY_EGG_ATTACK);
             if (AbstractBroodMother.this.getMultiLay() <= 0){
-                if (MobUtil.healthIsHalved(AbstractBroodMother.this) && AbstractBroodMother.this.getRandom().nextBoolean()){
-                    AbstractBroodMother.this.setMultiLay(3);
+                int i = 0;
+                int max = MobUtil.healthIsHalved(AbstractBroodMother.this) ? 5 : 3;
+                for (int j = 0; j < max; ++j) {
+                    if (AbstractBroodMother.this.getRandom().nextBoolean() || (max == 5 && i < 3)) {
+                        i += 1;
+                    }
                 }
+                AbstractBroodMother.this.setMultiLay(i);
             }
         }
 
@@ -1117,6 +1191,9 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
         public void start() {
             AbstractBroodMother.this.setAnimationState(CHARGE);
             AbstractBroodMother.this.setAttackType(CHARGE_ATTACK);
+            if (AbstractBroodMother.this.getTarget() != null) {
+                MobUtil.instaLook(AbstractBroodMother.this, AbstractBroodMother.this.getTarget());
+            }
         }
 
         public void tick() {
@@ -1164,6 +1241,146 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
             AbstractBroodMother.this.setAttackTicks(0);
             AbstractBroodMother.this.setAttackType(0);
             AbstractBroodMother.this.setBackOffCooldown(100);
+        }
+    }
+
+    public class CallGoal extends BroodMotherGoal {
+
+        public boolean canUse() {
+            return AbstractBroodMother.this.getTarget() != null
+                    && AbstractBroodMother.this.getRandom().nextInt(16) == 0
+                    && AbstractBroodMother.this.getCallCooldown() <= 0
+                    && AbstractBroodMother.this.getHealth() < AbstractBroodMother.this.getMaxHealth()
+                    && !this.getAllies().isEmpty();
+        }
+
+        public boolean canContinueToUse() {
+            if (AbstractBroodMother.this.getAttackTicks() <= 20) {
+                return AbstractBroodMother.this.getAttackType() == CALL_ATTACK;
+            }
+            return false;
+        }
+
+        public void start() {
+            AbstractBroodMother.this.setAnimationState(CALL);
+            AbstractBroodMother.this.setAttackType(CALL_ATTACK);
+        }
+
+        public void tick() {
+            AbstractBroodMother.this.getNavigation().stop();
+            AbstractBroodMother.this.getMoveControl().strafe(0.0F, 0.0F);
+            if (AbstractBroodMother.this.getAttackTicks() == 7) {
+                AbstractBroodMother.this.playSound(ModSounds.SPIDER_CALL.get(), 3.0F, 0.5F);
+                if (!this.getAllies().isEmpty()) {
+                    for (SpiderServant servant : this.getAllies()) {
+                        if (servant != null && servant.isAlive()) {
+                            servant.setTarget(null);
+                            servant.setCommandPosEntity(AbstractBroodMother.this);
+                        }
+                    }
+                }
+            }
+        }
+
+        public List<SpiderServant> getAllies() {
+            return AbstractBroodMother.this.level.getEntitiesOfClass(
+                    SpiderServant.class,
+                    AbstractBroodMother.this.getBoundingBox().inflate(32),
+                    ally -> ally.getTrueOwner() == AbstractBroodMother.this
+                            && AbstractBroodMother.this.hasLineOfSight(ally)
+                            && ally.isAlive());
+        }
+
+        public void stop() {
+            AbstractBroodMother.this.setAnimationState(0);
+            AbstractBroodMother.this.setAttackTicks(0);
+            AbstractBroodMother.this.setAttackType(0);
+            if (!this.getAllies().isEmpty()) {
+                AbstractBroodMother.this.setHungry(true);
+                AbstractBroodMother.this.setCallCooldown(MathHelper.secondsToTicks(45));
+            }
+
+        }
+    }
+
+    public class EatGoal extends BroodMotherGoal {
+        public Spider victim = null;
+
+        public boolean canUse() {
+            return AbstractBroodMother.this.isHungry()
+                    && !this.getVictims().isEmpty();
+        }
+
+        public boolean canContinueToUse() {
+            if (AbstractBroodMother.this.getAttackTicks() <= 40) {
+                return AbstractBroodMother.this.getAttackType() == EAT_ATTACK;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean isInterruptable() {
+            return false;
+        }
+
+        public void start() {
+            this.victim = null;
+            AbstractBroodMother.this.setAnimationState(EAT);
+            AbstractBroodMother.this.setAttackType(EAT_ATTACK);
+        }
+
+        public void tick() {
+            AbstractBroodMother.this.getNavigation().stop();
+            AbstractBroodMother.this.getMoveControl().strafe(0.0F, 0.0F);
+            if (AbstractBroodMother.this.getAttackTicks() >= 10) {
+                if (this.victim != null && this.victim.isAlive()) {
+                    this.victim.getNavigation().stop();
+                    this.victim.getMoveControl().strafe(0, 0);
+                    this.victim.setPos(MobUtil.getFrontPos(AbstractBroodMother.this, 1.0F));
+                    MobUtil.instaLook(AbstractBroodMother.this, this.victim);
+                    MobUtil.instaLook(this.victim, AbstractBroodMother.this);
+                    if (AbstractBroodMother.this.getAttackTicks() % 4 == 0) {
+                        AbstractBroodMother.this.playSound(ModSounds.SPIDER_BITE.get(), AbstractBroodMother.this.getSoundVolume(), (AbstractBroodMother.this.getRandom().nextFloat() - AbstractBroodMother.this.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    }
+                    float initialHealth = this.victim.getHealth();
+                    if (this.victim.hurt(AbstractBroodMother.this.damageSources().starve(), this.victim.getMaxHealth() * 0.25F)) {
+                        this.victim.invulnerableTime = 15;
+                        float currentHealth = this.victim.getHealth();
+                        AbstractBroodMother.this.heal(initialHealth - currentHealth);
+                        AbstractBroodMother.this.playSound(SoundEvents.PLAYER_BURP, AbstractBroodMother.this.getSoundVolume(), (AbstractBroodMother.this.getRandom().nextFloat() - AbstractBroodMother.this.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    }
+                } else if (!this.getVictims().isEmpty()) {
+                    Optional<Spider> optional = this.getVictims().stream().findFirst();
+                    optional.ifPresent(spiderServant -> this.victim = spiderServant);
+                }
+            }
+        }
+
+        public List<Spider> getVictims() {
+            return AbstractBroodMother.this.level.getEntitiesOfClass(
+                    Spider.class,
+                    AbstractBroodMother.this.getBoundingBox().inflate(1.0F),
+                    victim -> victim.isAlive()
+                            && AbstractBroodMother.this.hasLineOfSight(victim)
+                            && victim.getMaxHealth() <= AbstractBroodMother.this.getMaxHealth() * 0.5F
+                            && ((victim instanceof OwnableEntity ownable && (ownable.getOwner() == AbstractBroodMother.this || ownable.getOwner() == null)) || !(victim instanceof OwnableEntity))
+            );
+        }
+
+        public void stop() {
+            if (this.victim != null && this.victim.isAlive()) {
+                float initialHealth = this.victim.getHealth();
+                if (this.victim.hurt(AbstractBroodMother.this.damageSources().starve(), this.victim.getMaxHealth())) {
+                    this.victim.invulnerableTime = 15;
+                    float currentHealth = this.victim.getHealth();
+                    AbstractBroodMother.this.heal(initialHealth - currentHealth);
+                    AbstractBroodMother.this.playSound(SoundEvents.PLAYER_BURP, AbstractBroodMother.this.getSoundVolume(), (AbstractBroodMother.this.random.nextFloat() - AbstractBroodMother.this.random.nextFloat()) * 0.2F + 1.0F);
+                }
+            }
+            AbstractBroodMother.this.setAnimationState(0);
+            AbstractBroodMother.this.setAttackTicks(0);
+            AbstractBroodMother.this.setAttackType(0);
+            AbstractBroodMother.this.setHungry(false);
         }
     }
 

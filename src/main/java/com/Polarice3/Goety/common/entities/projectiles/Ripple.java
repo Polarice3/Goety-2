@@ -802,7 +802,7 @@ public class Ripple extends SpellEntity {
                           float outwardMin, float outwardMax, float upMin, float upMax) {
     }
 
-    public enum RippleStyle {
+    public enum RippleStyle implements IExtensibleEnum {
         NONE(1, Fade.NONE, new Band[0], new Emitter[0]),
         LIGHTNING(2, Fade.LATE_HALF, new Band[]{
                 new Band(Facing.CAMERA, true, 0.2F, 0.6F, 1.5F, 0.0F, 0x00ff9000, 0x50ffb020, 0x00ff9000),
@@ -872,6 +872,10 @@ public class Ripple extends SpellEntity {
             this.fade = fade;
             this.bands = bands;
             this.emitters = emitters;
+        }
+
+        public static RippleStyle create(String name, int flickerTicks, Fade fade, Band[] bands, Emitter[] emitters){
+            throw new IllegalStateException("Enum not extended");
         }
 
         public Band[] bands(Ripple ripple) {

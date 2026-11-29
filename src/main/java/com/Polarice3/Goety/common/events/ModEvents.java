@@ -103,7 +103,6 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
-import net.minecraft.world.entity.monster.hoglin.HoglinBase;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.entity.monster.warden.AngerLevel;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -635,6 +634,9 @@ public class ModEvents {
         Player player = event.player;
         Level world = player.level;
         if (world instanceof ServerLevel){
+            if (event.phase == TickEvent.Phase.END && player.tickCount % 10 == 0) {
+                FocusReservation.tick(player);
+            }
             if (player.tickCount % 20 == 0) {
                 if (player instanceof ServerPlayer serverPlayer){
                     if (serverPlayer.getServer() != null) {
@@ -1640,7 +1642,7 @@ public class ModEvents {
                             }
 
                             reprobate.setPersistenceRequired();
-                            net.minecraftforge.event.ForgeEventFactory.onLivingConvert(trader, reprobate);
+                            ForgeEventFactory.onLivingConvert(trader, reprobate);
                             serverLevel.addFreshEntityWithPassengers(reprobate);
                             hasConverted = true;
                             trader.discard();
@@ -1649,7 +1651,7 @@ public class ModEvents {
                 }
                 if (!hasConverted) {
                     if (MobsConfig.TraderConvertReprobate.get()) {
-                        if (serverLevel.getDifficulty() != Difficulty.PEACEFUL && net.minecraftforge.event.ForgeEventFactory.canLivingConvert(trader, ModEntityType.MAVERICK.get(), (timer) -> {
+                        if (serverLevel.getDifficulty() != Difficulty.PEACEFUL && ForgeEventFactory.canLivingConvert(trader, ModEntityType.MAVERICK.get(), (timer) -> {
                         })) {
                             Reprobate reprobate = ModEntityType.REPROBATE.get().create(serverLevel);
                             if (reprobate != null) {
@@ -1662,7 +1664,7 @@ public class ModEvents {
                                 }
 
                                 reprobate.setPersistenceRequired();
-                                net.minecraftforge.event.ForgeEventFactory.onLivingConvert(trader, reprobate);
+                                ForgeEventFactory.onLivingConvert(trader, reprobate);
                                 serverLevel.addFreshEntityWithPassengers(reprobate);
                                 trader.discard();
                             }

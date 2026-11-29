@@ -14,6 +14,7 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 	private final ModelPart root;
 	private final ModelPart head;
 	private final ModelPart body;
+	private final ModelPart shoulders;
 	private final ModelPart rightArm;
 	private final ModelPart shield;
 	private final ModelPart rightLeg;
@@ -22,8 +23,9 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 	public VanguardModel(ModelPart root) {
 		this.root = root;
 		this.body = root.getChild("body");
-		this.head = this.body.getChild("head");
-		this.rightArm = this.body.getChild("right_arm");
+		this.shoulders = this.body.getChild("shoulders");
+		this.head = this.shoulders.getChild("head");
+		this.rightArm = this.shoulders.getChild("right_arm");
 		this.shield = this.rightArm.getChild("shield");
 		this.rightLeg = root.getChild("right_leg");
 		this.leftLeg = root.getChild("left_leg");
@@ -33,22 +35,24 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, -10.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 10.0F, 0.0F));
+		PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 10.0F, 0.0F));
 
-		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
+		PartDefinition shoulders = body.addOrReplaceChild("shoulders", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
+
+		PartDefinition head = shoulders.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition helmet = head.addOrReplaceChild("helmet", CubeListBuilder.create().texOffs(0, 32).addBox(-5.0F, -9.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.0F))
 				.texOffs(0, 32).addBox(-1.0F, -10.0F, -6.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 32).addBox(-1.0F, -10.0F, 5.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
+				.texOffs(10, 25).addBox(-1.0F, -10.0F, 5.0F, 2.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 				.texOffs(40, 0).addBox(-1.0F, -10.0F, -5.0F, 2.0F, 1.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition armor = body.addOrReplaceChild("armor", CubeListBuilder.create().texOffs(0, 50).addBox(-5.0F, 0.0F, -3.0F, 10.0F, 6.0F, 6.0F, new CubeDeformation(0.1F))
+		PartDefinition armor = shoulders.addOrReplaceChild("armor", CubeListBuilder.create().texOffs(0, 50).addBox(-5.0F, 0.0F, -3.0F, 10.0F, 6.0F, 6.0F, new CubeDeformation(0.1F))
 				.texOffs(36, 119).addBox(-4.0F, 9.0F, -2.5F, 8.0F, 3.0F, 6.0F, new CubeDeformation(0.25F))
 				.texOffs(8, 119).addBox(-4.0F, 9.0F, -2.5F, 8.0F, 3.0F, 6.0F, new CubeDeformation(0.5F))
-				.texOffs(56, 109).addBox(-2.0F, 12.0F, -2.5F, 4.0F, 8.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -10.0F, 0.0F));
+				.texOffs(56, 109).addBox(-2.0F, 12.0F, -2.5F, 4.0F, 8.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition right_arm = body.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F))
-				.texOffs(48, 15).addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, -8.0F, 0.0F));
+		PartDefinition right_arm = shoulders.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F))
+				.texOffs(48, 15).addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(-5.0F, 2.0F, 0.0F));
 
 		PartDefinition shield = right_arm.addOrReplaceChild("shield", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
@@ -94,8 +98,8 @@ public class VanguardModel<T extends VanguardServant> extends HierarchicalModel<
 		PartDefinition shield_front = ridge.addOrReplaceChild("shield_front", CubeListBuilder.create().texOffs(0, 64).addBox(-4.0F, -2.0F, -8.0F, 8.0F, 1.0F, 5.0F, new CubeDeformation(0.0F))
 				.texOffs(3, 70).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 1.0F, 3.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 2.5F, 5.6F));
 
-		PartDefinition left_arm = body.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
-				.texOffs(48, 15).mirror().addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.0F, -8.0F, 0.0F));
+		PartDefinition left_arm = shoulders.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(48, 15).mirror().addBox(-1.5F, -2.0F, -1.5F, 3.0F, 12.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(5.0F, 2.0F, 0.0F));
 
 		PartDefinition glaive = left_arm.addOrReplaceChild("glaive", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, 9.0F, -3.0F, 0.7854F, 0.0F, 0.0F));
 

@@ -472,6 +472,7 @@ public abstract class AbstractSpiderServant extends Spider implements PlayerRide
     public void setPriorityPos(BlockPos priorityPos) {
         this.priorityPos = priorityPos;
     }
+
     @Deprecated
     public void normalSetTarget(@Nullable LivingEntity target) {
         this.overrideSetTarget(target);

@@ -7,7 +7,6 @@ import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.ally.illager.MountaineerServant;
 import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieServant;
 import com.Polarice3.Goety.common.entities.hostile.HostileZombieMountaineer;
-import com.Polarice3.Goety.common.entities.hostile.HostileZombieVindicator;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.config.MobsConfig;
@@ -65,12 +64,12 @@ public class AbstractZombieMountaineer extends ZombieServant {
                 .add(Attributes.FOLLOW_RANGE, 35.0D)
                 .add(Attributes.MOVEMENT_SPEED, (double)0.23F)
                 .add(Attributes.ATTACK_DAMAGE, AttributesConfig.MountaineerServantDamage.get())
-                .add(Attributes.ARMOR, AttributesConfig.MountaineerServantArmor.get());
+                .add(Attributes.ARMOR, AttributesConfig.MountaineerServantArmor.get() + 2.0D);
     }
 
     public void setConfigurableAttributes() {
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.MAX_HEALTH), AttributesConfig.MountaineerServantHealth.get());
-        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.MountaineerServantArmor.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.MountaineerServantArmor.get() + 2.0D);
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), AttributesConfig.MountaineerServantDamage.get());
     }
 

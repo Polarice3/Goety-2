@@ -1,0 +1,20 @@
+{
+  "name": "Transfusor Nefasto",
+  "icon": "goety:grim_infuser",
+  "category": "goety:crafts",
+  "advancement": "goety:goety/read_haunting_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Una versión mejorada del humilde $(l:intro/cursed_infuser)Transfusor maldito$(), donde no solo puede transformar la obsidiana en piedra de cripta, pero tambien acepta mas de un objeto a la vez para hacer una infusión. Funciona de la misma forma que su progenitor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:grim_infuser"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:grim_infuser": 1
+  }
+}

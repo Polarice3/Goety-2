@@ -1,0 +1,22 @@
+{
+  "name": "Skeleton Trampler",
+  "icon": "minecraft:bone",
+  "category": "goety:mutations",
+  "advancement": "goety:goety/read_ravaging_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A Trampler that lost all its flesh yet still capable of trampling around. While it burns in sunlight like other undead, it can be ridden underwater like Skeleton Horses."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:convert_skeletonize_trampler"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:skeleton_trampler_servant",
+      "scale": 0.5
+    }
+  ]
+}

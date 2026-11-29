@@ -94,6 +94,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraftforge.common.ForgeMod;
@@ -1004,6 +1005,41 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
                 }
             }
             mutableBlockPos.move(Direction.DOWN);
+        }
+        return null;
+    }
+
+    @Nullable
+    public BlockPos findMonolithPosition(AbstractObsidianMonolith monolith, RandomSource random) {
+        BlockPos origin = this.blockPosition();
+        for (int i = 0; i < 64; ++i) {
+            int min = i < 16 ? 12 : i < 32 ? 6 : i < 48 ? 3 : 2;
+            int k = (min + random.nextInt(min + 1)) * (random.nextBoolean() ? -1 : 1);
+            int l = (min + random.nextInt(min + 1)) * (random.nextBoolean() ? -1 : 1);
+            BlockPos ground = this.findMonolithGround(monolith, origin.getX() + k, origin.getY(), origin.getZ() + l);
+            if (ground != null && BlockFinder.canSeeBlock(this, ground)) {
+                return ground;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private BlockPos findMonolithGround(AbstractObsidianMonolith monolith, int x, int y, int z) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y + 4, z);
+        if (!this.level.isLoaded(pos)) {
+            return null;
+        }
+        for (int i = 0; i < 17 && pos.getY() > this.level.getMinBuildHeight(); ++i) {
+            BlockPos below = pos.below();
+            BlockState ground = this.level.getBlockState(below);
+            if (!ground.getCollisionShape(this.level, below).isEmpty() && ground.getFluidState().isEmpty() && this.level.getBlockState(pos).getCollisionShape(this.level, pos).isEmpty()) {
+                AABB aabb = monolith.getType().getDimensions().makeBoundingBox(Vec3.atBottomCenterOf(pos));
+                if (this.level.noCollision(monolith, aabb) && !this.level.containsAnyLiquid(aabb) && this.level.getEntitiesOfClass(LivingEntity.class, aabb, living -> living != monolith && living.isAlive()).isEmpty()) {
+                    return pos.immutable();
+                }
+            }
+            pos.move(Direction.DOWN);
         }
         return null;
     }
@@ -2030,15 +2066,14 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
                 if (livingentity != null) {
                     int p0 = Apostle.this.isSecondPhase() ? randomSource.nextInt(2) + 1 : 1;
                     for (int p = 0; p < p0; ++p) {
-                        int k = (12 + randomSource.nextInt(12)) * (randomSource.nextBoolean() ? -1 : 1);
-                        int l = (12 + randomSource.nextInt(12)) * (randomSource.nextBoolean() ? -1 : 1);
-                        BlockPos.MutableBlockPos blockpos$mutable = Apostle.this.blockPosition().mutable().move(k, 0, l);
                         ObsidianMonolith summonedentity = new ObsidianMonolith(ModEntityType.OBSIDIAN_MONOLITH.get(), serverLevel);
-                        BlockPos blockPos = BlockFinder.SummonRadiusSight(blockpos$mutable, Apostle.this, summonedentity, serverLevel, 5);
-                        summonedentity.moveTo(blockPos, 0.0F, 0.0F);
-                        summonedentity.setTrueOwner(Apostle.this);
-                        summonedentity.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(blockpos$mutable), MobSpawnType.MOB_SUMMONED, null, null);
-                        serverLevel.addFreshEntity(summonedentity);
+                        BlockPos blockPos = Apostle.this.findMonolithPosition(summonedentity, randomSource);
+                        if (blockPos != null) {
+                            summonedentity.moveTo(blockPos, 0.0F, 0.0F);
+                            summonedentity.setTrueOwner(Apostle.this);
+                            summonedentity.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(blockPos), MobSpawnType.MOB_SUMMONED, null, null);
+                            serverLevel.addFreshEntity(summonedentity);
+                        }
                         Apostle.this.postSpellCast();
                     }
                 }

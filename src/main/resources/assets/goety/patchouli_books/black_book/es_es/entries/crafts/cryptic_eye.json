@@ -1,0 +1,18 @@
+{
+  "name": "Ojo crÃptico",
+  "icon": "goety:cryptic_eye",
+  "category": "goety:crafts",
+  "advancement": "goety:goety/kill_a_wight",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Esas esencias obtenidas de ese $(l:world/bestiary/wight)horrendo ser$() parecen resonar hacia algo. Al combinarlo con un ojo de ender, has descubierto que en vez de llevarte a la fortaleza te lleva a $(l:world/crypts)otro sitio$()."
+
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:cryptic_eye",
+      "text": "Aparentemente, este ojo invoca copias cuando lo usas en vez de gastarse por completo. Aun asi, tiene durabilidad."
+    }
+  ]
+}

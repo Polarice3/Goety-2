@@ -5,6 +5,7 @@ import com.Polarice3.Goety.api.entities.ally.IServant;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
+import com.Polarice3.Goety.common.entities.ally.illager.MountaineerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.PillagerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.VindicatorServant;
 import com.Polarice3.Goety.common.entities.ally.illager.raider.ModRavager;
@@ -88,7 +89,7 @@ public class ServantUtil {
     }
 
     public static void convertSkeletons(Entity target, LivingEntity owner, boolean wither, boolean permanent){
-        if (target instanceof AbstractSkeleton skeleton && net.minecraftforge.event.ForgeEventFactory.canLivingConvert(skeleton, ModEntityType.SKELETON_SERVANT.get(), (timer) -> {})) {
+        if (target instanceof AbstractSkeleton skeleton && !(skeleton instanceof BoneLord) && net.minecraftforge.event.ForgeEventFactory.canLivingConvert(skeleton, ModEntityType.SKELETON_SERVANT.get(), (timer) -> {})) {
             EntityType<? extends Mob> entityType = ModEntityType.SKELETON_SERVANT.get();
             if (skeleton instanceof Stray){
                 entityType = ModEntityType.STRAY_SERVANT.get();
@@ -171,6 +172,8 @@ public class ServantUtil {
             summoned = target.convertTo(ModEntityType.ZOMBIE_VILLAGER_SERVANT.get(), keepLoot);
         } else if (target instanceof Vindicator || target instanceof VindicatorServant){
             summoned = target.convertTo(ModEntityType.ZOMBIE_VINDICATOR_SERVANT.get(), keepLoot);
+        } else if (target instanceof MountaineerServant){
+            summoned = target.convertTo(ModEntityType.ZOMBIE_MOUNTAINEER_SERVANT.get(), keepLoot);
         } else if (target instanceof Pillager || target instanceof PillagerServant){
             summoned = target.convertTo(ModEntityType.SKELETON_PILLAGER_SERVANT.get(), keepLoot);
         } else if (target instanceof Ravager || target instanceof ModRavager){

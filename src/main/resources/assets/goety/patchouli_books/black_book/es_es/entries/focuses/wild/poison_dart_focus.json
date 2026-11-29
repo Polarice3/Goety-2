@@ -1,0 +1,19 @@
+{
+  "name": "Enfoque de dardo venenoso",
+  "icon": "goety:poison_dart_focus",
+  "category": "goety:focuses/wild",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Dispara un aguijon hacia donde apuntas. El que sea golpeado sera envenenado."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:focus/poison_dart_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lanzar el hechizo con $(l:crafts/staff/wild_staff)La Vara Salvaje$() lanzarÃ¡ un aguijon que atraviesa varios enemigos."
+    }
+  ]
+}

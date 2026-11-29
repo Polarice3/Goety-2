@@ -718,6 +718,7 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.STORM_CASTER_SERVANT.get(), StormCasterServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.RIPPER_SERVANT.get(), RipperServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.TRAMPLER_SERVANT.get(), AllyTramplerRenderer::new);
+        event.registerEntityRenderer(ModEntityType.SKELETON_TRAMPLER_SERVANT.get(), SkeletonTramplerServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.RAVAGED.get(), RavagedRenderer::new);
         event.registerEntityRenderer(ModEntityType.MOD_RAVAGER.get(), ModRavagerRenderer::new);
         event.registerEntityRenderer(ModEntityType.ARMORED_RAVAGER.get(), ModRavagerRenderer::new);

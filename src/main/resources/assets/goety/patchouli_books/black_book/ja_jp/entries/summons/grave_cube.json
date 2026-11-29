@@ -1,0 +1,25 @@
+{
+  "name": "グレイブキューブ",
+  "icon": "goety:grave_soil",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "このブロックの山に$(l:crafts/cores)アニメーションコア$()を使用すると、9つのキューブが生成されます。これらは敵を見つけると頭突きを仕掛け、消滅する際にはネクロガスとなって爆発します。"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:grave_cube",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:grave_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "これらのキューブによって倒された敵は、グレイブダストをドロップします。"
+    }
+  ]
+}

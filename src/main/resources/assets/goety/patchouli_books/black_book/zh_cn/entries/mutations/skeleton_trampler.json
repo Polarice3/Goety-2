@@ -1,0 +1,22 @@
+{
+  "name": "骷髅践踏者",
+  "icon": "minecraft:bone",
+  "category": "goety:mutations",
+  "advancement": "goety:goety/read_ravaging_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "一只失去了所有血肉却依然能够四处践踏的践踏者。虽然它和其他亡灵一样会在阳光下燃烧，但它可以像骷髅马一样在水下被骑乘。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:convert_skeletonize_trampler"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:skeleton_trampler_servant",
+      "scale": 0.5
+    }
+  ]
+}

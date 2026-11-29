@@ -12,6 +12,9 @@ import javax.annotation.Nonnull;
 
 public class SoulUsingItemHandler extends ItemStackHandler {
     private final ItemStack itemStack;
+    private ItemStack resolvedFocus = ItemStack.EMPTY;
+    private long resolvedTime = Long.MIN_VALUE;
+    private boolean resolvedInBag = false;
 
     public SoulUsingItemHandler(ItemStack itemStack) {
         this.itemStack = itemStack;
@@ -32,6 +35,24 @@ public class SoulUsingItemHandler extends ItemStackHandler {
     @Override
     public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
         return stack.getItem() instanceof IFocus;
+    }
+
+    public ItemStack getResolvedFocus() {
+        return this.resolvedFocus;
+    }
+
+    public long getResolvedTime() {
+        return this.resolvedTime;
+    }
+
+    public boolean isResolvedInBag() {
+        return this.resolvedInBag;
+    }
+
+    public void setResolvedFocus(ItemStack focus, long time, boolean inBag) {
+        this.resolvedFocus = focus;
+        this.resolvedTime = time;
+        this.resolvedInBag = inBag;
     }
 
     @Override

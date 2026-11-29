@@ -1,0 +1,29 @@
+{
+  "name": "Wight",
+  "icon": "goety:shadow_essence",
+  "category": "goety:world/bestiary",
+  "advancement": "goety:goety/kill_a_wight",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Una entidad extraña que aparece cerca de aquellos que poseen alto nivel de energía de alma"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:wight"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:shadow_essence",
+      "title": "Essence of Shadow",
+      "text": "Al ser derrotado, suelta una esencia extraña, que parece absorver la luz. Quizas lo puedes usar para crear objetos"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aquellos que hayan sobrevivido al encuentro de uno, creen que son la creacion de $(l:world/crypts)un lugar oscuro y frío$()..."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:shadow_essence": 2
+  }
+}

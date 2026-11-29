@@ -31,6 +31,10 @@ public class GenericRadialMenu {
     private final Minecraft minecraft;
     public int backgroundColor = 0x3F000000;
     public int backgroundColorHover = 0x3FFFFFFF;
+    public int backgroundColorSelected = 0x7fdb9c25;
+    public int backgroundColorSelectedHover = 0xafffb72e;
+    public int backgroundColorUnSelectable = 0xCF000000;
+    public int backgroundColorUnSelectableHover = 0xA0bf0000;
     public ResourceLocation customBackground;
 
     public enum State {
@@ -63,8 +67,8 @@ public class GenericRadialMenu {
     }
 
     public int getHovered() {
-        for (int i = 0; i < visibleItems.size(); i++) {
-            if (visibleItems.get(i).isHovered()) {
+        for (int i = 0; i < this.visibleItems.size(); i++) {
+            if (this.visibleItems.get(i).isHovered()) {
                 return i;
             }
         }
@@ -73,7 +77,7 @@ public class GenericRadialMenu {
 
     @Nullable
     public RadialMenuItem getHoveredItem() {
-        for (RadialMenuItem item : visibleItems) {
+        for (RadialMenuItem item : this.visibleItems) {
             if (item.isHovered()) {
                 return item;
             }
@@ -82,13 +86,13 @@ public class GenericRadialMenu {
     }
 
     public void setHovered(int which) {
-        for (int i = 0; i < visibleItems.size(); i++) {
-            visibleItems.get(i).setHovered(i == which);
+        for (int i = 0; i < this.visibleItems.size(); i++) {
+            this.visibleItems.get(i).setHovered(i == which);
         }
     }
 
     public int getVisibleItemCount() {
-        return visibleItems.size();
+        return this.visibleItems.size();
     }
 
     public void clickItem() {
@@ -106,55 +110,63 @@ public class GenericRadialMenu {
     }
 
     public boolean isClosed() {
-        return state == State.CLOSED;
+        return this.state == State.CLOSED;
     }
 
     public boolean isReady() {
-        return state == State.NORMAL;
+        return this.state == State.NORMAL;
     }
 
     public void visibilityChanged(RadialMenuItem item) {
-        visibleItems.clear();
+        this.visibleItems.clear();
         for (RadialMenuItem radialMenuItem : items) {
             if (radialMenuItem.isVisible()) {
-                visibleItems.add(radialMenuItem);
+                this.visibleItems.add(radialMenuItem);
             }
         }
     }
 
     public void add(RadialMenuItem item) {
-        items.add(item);
+        this.items.add(item);
         if (item.isVisible()) {
-            visibleItems.add(item);
+            this.visibleItems.add(item);
         }
     }
 
     public void addAll(Collection<? extends RadialMenuItem> cachedMenuItems) {
-        items.addAll(cachedMenuItems);
+        this.items.addAll(cachedMenuItems);
         for (RadialMenuItem cachedMenuItem : cachedMenuItems) {
             if (cachedMenuItem.isVisible()) {
-                visibleItems.add(cachedMenuItem);
+                this.visibleItems.add(cachedMenuItem);
             }
         }
     }
 
     public void clear() {
-        items.clear();
-        visibleItems.clear();
+        this.items.clear();
+        this.visibleItems.clear();
     }
 
     public void close() {
-        state = State.CLOSING;
-        startAnimation = minecraft.level.getGameTime() + (double) minecraft.getFrameTime();
-        animProgress = 1.0f;
-        setHovered(-1);
+        this.state = State.CLOSING;
+        long time = 0L;
+        if (this.minecraft.level != null) {
+            time = this.minecraft.level.getGameTime();
+        }
+        this.startAnimation = time + (double) this.minecraft.getFrameTime();
+        this.animProgress = 1.0f;
+        this.setHovered(-1);
     }
 
     public void tick() {
-        if (state == State.INITIALIZING) {
-            startAnimation = minecraft.level.getGameTime() + (double) minecraft.getFrameTime();
-            state = State.OPENING;
-            animProgress = 0;
+        if (this.state == State.INITIALIZING) {
+            long time = 0L;
+            if (this.minecraft.level != null) {
+                time = this.minecraft.level.getGameTime();
+            }
+            this.startAnimation = time + (double) this.minecraft.getFrameTime();
+            this.state = State.OPENING;
+            this.animProgress = 0;
         }
     }
 
@@ -169,10 +181,10 @@ public class GenericRadialMenu {
             processMouse(mouseX, mouseY);
         }
 
-        Screen owner = host.getScreen();
-        Font fontRenderer = host.getFontRenderer();
+        Screen owner = this.host.getScreen();
+        Font fontRenderer = this.host.getFontRenderer();
 
-        boolean animated = state == State.OPENING || state == State.CLOSING;
+        boolean animated = this.state == State.OPENING || this.state == State.CLOSING;
         this.radiusIn = animated ? Math.max(0.1f, this.baseRadius * this.animProgress) : this.baseRadius;
         this.radiusOut = this.radiusIn * 2;
         this.itemRadius = (this.radiusIn + this.radiusOut) * 0.5f;
@@ -230,19 +242,21 @@ public class GenericRadialMenu {
 
     private void updateAnimationState(float partialTicks) {
         float openAnimation = 0;
-        switch (state) {
-            case OPENING -> {
-                openAnimation = (float) ((minecraft.level.getGameTime() + partialTicks - startAnimation) / OPEN_ANIMATION_LENGTH);
-                if (openAnimation >= 1.0 || getVisibleItemCount() == 0) {
-                    openAnimation = 1;
-                    state = State.NORMAL;
+        if (this.minecraft.level != null) {
+            switch (state) {
+                case OPENING -> {
+                    openAnimation = (float) ((this.minecraft.level.getGameTime() + partialTicks - startAnimation) / OPEN_ANIMATION_LENGTH);
+                    if (openAnimation >= 1.0 || getVisibleItemCount() == 0) {
+                        openAnimation = 1;
+                        state = State.NORMAL;
+                    }
                 }
-            }
-            case CLOSING -> {
-                openAnimation = 1 - (float) ((minecraft.level.getGameTime() + partialTicks - startAnimation) / OPEN_ANIMATION_LENGTH);
-                if (openAnimation <= 0 || getVisibleItemCount() == 0) {
-                    openAnimation = 0;
-                    state = State.CLOSED;
+                case CLOSING -> {
+                    openAnimation = 1 - (float) ((this.minecraft.level.getGameTime() + partialTicks - startAnimation) / OPEN_ANIMATION_LENGTH);
+                    if (openAnimation <= 0 || getVisibleItemCount() == 0) {
+                        openAnimation = 0;
+                        state = State.CLOSED;
+                    }
                 }
             }
         }
@@ -283,7 +297,7 @@ public class GenericRadialMenu {
     }
 
     private void drawBg(GuiGraphics matrixStack, Screen owner) {
-        if (visibleItems.size() > 0 && this.customBackground != null) {
+        if (!this.visibleItems.isEmpty() && this.customBackground != null) {
             RenderSystem.enableBlend();
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 0.5F);
@@ -295,7 +309,7 @@ public class GenericRadialMenu {
     }
 
     private void drawSlices(float x, float y, float z, float radiusIn, float radiusOut) {
-        if (visibleItems.size() > 0) {
+        if (!this.visibleItems.isEmpty()) {
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -305,7 +319,14 @@ public class GenericRadialMenu {
             BufferBuilder buffer = tessellator.getBuilder();
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
             iterateVisible((item, s, e) -> {
-                int color = item.isHovered() ? backgroundColorHover : backgroundColor;
+                int color;
+                if (item.isHighlighted()) {
+                    color = item.isHovered() ? backgroundColorSelectedHover : backgroundColorSelected;
+                } else if (item.isUnselectable()) {
+                    color = item.isHovered() ? backgroundColorUnSelectableHover : backgroundColorUnSelectable;
+                } else {
+                    color = item.isHovered() ? backgroundColorHover : backgroundColor;
+                }
                 drawPieArc(buffer, x, y, z, radiusIn, radiusOut, s, e, color);
             });
             tessellator.end();
@@ -375,19 +396,19 @@ public class GenericRadialMenu {
     }
 
     private void moveMouseToItem(int which, int numItems) {
-        Screen owner = host.getScreen();
+        Screen owner = this.host.getScreen();
         int x = owner.width / 2;
         int y = owner.height / 2;
-        float angle = (float) getAngleFor(which, numItems);
-        setMousePosition(
-                x + itemRadius * Math.cos(angle),
-                y + itemRadius * Math.sin(angle)
+        float angle = (float) this.getAngleFor(which, numItems);
+        this. setMousePosition(
+                x + this.itemRadius * Math.cos(angle),
+                y + this.itemRadius * Math.sin(angle)
         );
     }
 
     private void setMousePosition(double x, double y) {
-        Screen owner = host.getScreen();
-        Window mainWindow = minecraft.getWindow();
+        Screen owner = this.host.getScreen();
+        Window mainWindow = this.minecraft.getWindow();
         GLFW.glfwSetCursorPos(mainWindow.getWindow(), (int) (x * mainWindow.getScreenWidth() / owner.width), (int) (y * mainWindow.getScreenHeight() / owner.height));
     }
 
@@ -400,7 +421,7 @@ public class GenericRadialMenu {
 
         int numItems = getVisibleItemCount();
 
-        Screen owner = host.getScreen();
+        Screen owner = this.host.getScreen();
         int x = owner.width / 2;
         int y = owner.height / 2;
         double a = Math.atan2(mouseY - y, mouseX - x);
@@ -418,10 +439,10 @@ public class GenericRadialMenu {
 
         int hovered = -1;
         for (int i = 0; i < numItems; i++) {
-            float s = (float) getAngleFor(i - 0.5, numItems);
-            float e = (float) getAngleFor(i + 0.5, numItems);
+            float s = (float) this.getAngleFor(i - 0.5, numItems);
+            float e = (float) this.getAngleFor(i + 0.5, numItems);
 
-            if (a >= s && a < e && d >= radiusIn && (d < radiusOut)) {
+            if (a >= s && a < e && d >= this.radiusIn && (d < this.radiusOut)) {
                 hovered = i;
                 break;
             }

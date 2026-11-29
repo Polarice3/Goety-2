@@ -1,7 +1,9 @@
 package com.Polarice3.Goety.mixin;
 
+import com.Polarice3.Goety.api.items.magic.IFocus;
 import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.config.MainConfig;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.SEHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -27,8 +29,16 @@ public class GuiGraphicsMixin {
     @Inject(method = "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V", at = @At(value = "HEAD"))
     public void renderFocusCooldown(Font font, ItemStack stack, int one, int two, @Nullable String string, CallbackInfo ci) {
         Item item = stack.getItem();
+        GuiGraphics graphics = (GuiGraphics) (Object) this;
         LocalPlayer localplayer = Minecraft.getInstance().player;
         if (localplayer != null) {
+            if (item instanceof IFocus && !FocusReservation.renderUndimmed && FocusReservation.isReserved(stack)) {
+                int color = 0xbf000000;
+                if (!FocusReservation.carriedWandIds(localplayer).contains(FocusReservation.getReservedBy(stack))) {
+                    color = 0xA0000000;
+                }
+                graphics.fill(RenderType.guiOverlay(), one, two, one + 16, two + 16, color);
+            }
             if (item instanceof IWand && MainConfig.ShowWandCooldown.get()) {
                 float f;
                 if (IWand.getFocus(stack) != null && SEHelper.isOnCooldown(localplayer, IWand.getFocus(stack))) {

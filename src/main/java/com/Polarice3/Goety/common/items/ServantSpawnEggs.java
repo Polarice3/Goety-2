@@ -364,6 +364,9 @@ public class ServantSpawnEggs {
     public static final RegistryObject<ServantSpawnEggItem> TRAMPLER_SERVANT_SPAWN_EGG = ITEMS.register("trampler_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.TRAMPLER_SERVANT, 0x8a795d, 0x696151, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> SKELETON_TRAMPLER_SERVANT_SPAWN_EGG = ITEMS.register("skeleton_trampler_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.SKELETON_TRAMPLER_SERVANT, 0xdedecf, 0x68684f, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> RAVAGER_SERVANT_SPAWN_EGG = ITEMS.register("ravager_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.MOD_RAVAGER, 0x757470, 0x32322c, egg()));
 

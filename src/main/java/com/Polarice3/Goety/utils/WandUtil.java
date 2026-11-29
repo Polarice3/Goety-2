@@ -70,10 +70,9 @@ public class WandUtil {
 
     public static ItemStack findFocusOnHand(LivingEntity livingEntity, InteractionHand hand){
         ItemStack foundStack = ItemStack.EMPTY;
-        if (!findWandOnHand(livingEntity, hand).isEmpty()){
-            if (!IWand.getFocus(findWandOnHand(livingEntity, hand)).isEmpty()) {
-                foundStack = IWand.getFocus(findWandOnHand(livingEntity, hand));
-            }
+        ItemStack wand = findWandOnHand(livingEntity, hand);
+        if (!wand.isEmpty()){
+            foundStack = IWand.resolveFocus(wand, livingEntity);
         }
 
         return foundStack;
@@ -81,10 +80,9 @@ public class WandUtil {
 
     public static ItemStack findFocus(LivingEntity livingEntity){
         ItemStack foundStack = ItemStack.EMPTY;
-        if (!findWand(livingEntity).isEmpty()){
-            if (!IWand.getFocus(findWand(livingEntity)).isEmpty()) {
-                foundStack = IWand.getFocus(findWand(livingEntity));
-            }
+        ItemStack wand = findWand(livingEntity);
+        if (!wand.isEmpty()){
+            foundStack = IWand.resolveFocus(wand, livingEntity);
         }
 
         return foundStack;

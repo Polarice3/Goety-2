@@ -1,0 +1,37 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:summon_tamed",
+  "activation_item": {
+    "item": "minecraft:enchanted_book"
+  },
+  "craftType": "necroturgy",
+  "entity_to_summon": "goety:bound_enchanter",
+  "soulCost": 5,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "item": "minecraft:enchanting_table"
+    },
+    {
+      "tag": "forge:bookshelves"
+    },
+    {
+      "tag": "forge:bookshelves"
+    },
+    {
+      "tag": "forge:bookshelves"
+    },
+    {
+      "tag": "forge:bookshelves"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

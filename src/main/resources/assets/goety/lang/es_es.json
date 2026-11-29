@@ -1,0 +1,19 @@
+{
+  "entity.goety.heretic":"Hereje",
+  "entity.goety.maverick": "Disidente",
+  "entity.goety.hell_chant": "Cantico Demoniaco",
+  "item.goety.obsidian_monolith_spawn_egg": "Huevo de generación de monolito de obsidiana",
+  "item.goety.heretic_spawn_egg": "Huevo de generación de Hereje",
+  "item.goety.maverick_spawn_egg": "Huevo de generación de Disidente",
+  "effect.goety.frog_leg": "piernas de rana",
+  "effect.goety.frog_leg.description": "Permite doble salto, niveles mas altos permiten mas saltos",
+  "subtitle.goety.heretic_ambient": "Murmuros de los Herejes",
+  "subtitle.goety.heretic_hurt": "Hereje dañado",
+  "subtitle.goety.heretic_chant": "Cantico del Hereje",
+  "subtitle.goety.heretic_celebrate": "Celebración del Hereje",
+  "subtitle.goety.heretic_death": "Hereje muere",
+  "subtitle.goety.maverick_ambient": "Murmuros de los Disidentes",
+  "subtitle.goety.maverick_hurt": "Disidente dañado",
+  "subtitle.goety.maverick_celebrate": "Celebración del disidente",
+  "subtitle.goety.maverick_death": "Disidente muere"
+}

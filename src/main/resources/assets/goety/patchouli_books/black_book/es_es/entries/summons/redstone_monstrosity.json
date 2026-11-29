@@ -1,0 +1,48 @@
+{
+  "name": "Redstone Monstrosity",
+  "icon": "goety:redstone_monstrosity_head",
+  "category": "goety:summons",
+  "advancement": "goety:goety/read_terminus_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "In ancient times, a monarch had fashioned a powerful weapon, more stronger and terrifying than the Redstone Golems, with guidance of an outside force, before banishing it for unknown reasons. However, the creation process was recorded, perhaps in secret, allowing you to replicate this terrifying monstrosity."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:redstone_monstrosity",
+      "scale": 0.75
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:redstone_monstrosity",
+      "text": "Right click the center $(l:goety:crafts/monstrous_core)Monstrous Core$() with an Animation Core."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:reinforced_redstone_block"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Stone Bricks can be substituted with other similar blocks such as Deepslate Bricks for the mold. The Monstrosity is perhaps one of the strongest beings you have created, its power unmatched by other servants. They can be repaired by right-clicking on them with Redstone Blocks."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:redstone_monstrosity_head",
+      "text": "Should the Monstrosity fell from battle or command, they will drop their head. The Head can be used to revive the Monstrosity in a cheaper manner. However, the Head remembers it's original creator and master and the revived Monstrosity will only follow their commands."
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:redstone_monstrosity_revive",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Redstone Monstrosities can be part of a $(l:goety:mutations/illager_servants)raiding party$(), though they cannot be leaders."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:reinforced_redstone_block": 3
+  }
+}

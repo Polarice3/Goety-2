@@ -48,7 +48,7 @@ public class TramplerModel<T extends Entity> extends HierarchicalModel<T> {
 				.texOffs(48, 0).mirror().addBox(-1.0F, 16.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(4.0F, -7.0F, -18.0F));
 
 		PartDefinition right_front_leg = body.addOrReplaceChild("right_front_leg", CubeListBuilder.create().texOffs(64, 0).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 10.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(48, 8).mirror().addBox(-2.5F, 10.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(48, 8).addBox(-2.5F, 10.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
 				.texOffs(48, 0).mirror().addBox(-3.0F, 16.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-4.0F, -7.0F, -18.0F));
 
 		PartDefinition neck = body.addOrReplaceChild("neck", CubeListBuilder.create(), PartPose.offset(0.0F, -4.0F, -17.0F));
@@ -68,7 +68,7 @@ public class TramplerModel<T extends Entity> extends HierarchicalModel<T> {
 				.texOffs(60, 14).mirror().addBox(-1.0F, 16.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(4.0F, -20.0F, 9.0F));
 
 		PartDefinition right_back_leg = trampler.addOrReplaceChild("right_back_leg", CubeListBuilder.create().texOffs(76, 14).addBox(-3.0F, 0.0F, -2.0F, 4.0F, 10.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(60, 22).mirror().addBox(-2.5F, 10.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(60, 22).addBox(-2.5F, 10.0F, -1.5F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.0F))
 				.texOffs(60, 14).mirror().addBox(-3.0F, 16.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-4.0F, -20.0F, 9.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 64);

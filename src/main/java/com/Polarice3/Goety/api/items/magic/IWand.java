@@ -6,6 +6,7 @@ import com.Polarice3.Goety.api.magic.ITouchSpell;
 import com.Polarice3.Goety.api.magic.SpellType;
 import com.Polarice3.Goety.common.items.capability.SoulUsingItemCapability;
 import com.Polarice3.Goety.common.items.handler.SoulUsingItemHandler;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.SEHelper;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -44,8 +45,47 @@ public interface IWand extends IForgeItem {
     }
 
     static ItemStack getFocus(ItemStack itemstack) {
+        if (itemstack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
         SoulUsingItemHandler handler = SoulUsingItemHandler.get(itemstack);
-        return handler.getSlot();
+        if (!handler.getSlot().isEmpty()) {
+            return handler.getSlot();
+        }
+        ItemStack focus = handler.getResolvedFocus();
+        if (focus.isEmpty() || !FocusReservation.isReservedBy(focus, itemstack)) {
+            return ItemStack.EMPTY;
+        }
+        return focus;
+    }
+
+    static ItemStack resolveFocus(ItemStack itemstack, @Nullable LivingEntity holder) {
+        if (itemstack.isEmpty() || !(itemstack.getItem() instanceof IWand)) {
+            return ItemStack.EMPTY;
+        }
+        SoulUsingItemHandler handler = SoulUsingItemHandler.get(itemstack);
+        if (!handler.getSlot().isEmpty() || !(holder instanceof Player player)) {
+            return getFocus(itemstack);
+        }
+        long time = player.level.getGameTime();
+        if (handler.getResolvedTime() == time) {
+            ItemStack cached = getFocus(itemstack);
+            if (!cached.isEmpty() || handler.getResolvedFocus().isEmpty()) {
+                return cached;
+            }
+        }
+        FocusReservation.FocusSlot focusSlot = FocusReservation.findReservedSlot(player, itemstack);
+        if (focusSlot != null) {
+            handler.setResolvedFocus(focusSlot.stack(), time, focusSlot.source() == FocusReservation.Source.BAG);
+            return focusSlot.stack();
+        }
+        if (player.level.isClientSide) {
+            ItemStack display = FocusReservation.getDisplayFocus(itemstack, handler.getResolvedFocus());
+            handler.setResolvedFocus(display, time, false);
+            return display;
+        }
+        handler.setResolvedFocus(ItemStack.EMPTY, time, false);
+        return ItemStack.EMPTY;
     }
 
     static IFocus getMagicFocus(ItemStack itemStack){

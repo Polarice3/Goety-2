@@ -1,0 +1,25 @@
+{
+  "name": "墓灵怪",
+  "icon": "goety:grave_soil",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "对这堆方块使用$(l:crafts/cores)动画核心$()，会创造出9个墓灵怪，它们会用头撞击它们发现的敌人，并在死亡时爆炸。"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:grave_cube",
+      "enable_visualize": false
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:grave_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "被墓灵怪杀死的敌人死亡时会掉落坟尘。"
+    }
+  ]
+}

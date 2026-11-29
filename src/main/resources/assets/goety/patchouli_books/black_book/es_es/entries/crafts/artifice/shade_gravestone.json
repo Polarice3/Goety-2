@@ -1,0 +1,23 @@
+
+{
+  "name": "Tumba Sombría",
+  "icon": "goety:shade_gravestone",
+  "category": "goety:crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "La piedra sombría y el metal maldito son canalizadores excelentes de energía necrótica. Con un poco de ingenio y el enfoque Podrido, te las apañaste para crear una tumba capaz de engendrar zombies leales a tu gusto. "
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:shade/shade_gravestone"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "La tumba requiere una pepita de hierro para engendrar un zombie. Al igual que el nido de arañas, puedes darle click derecho con cualquier baston / varita para indicar que solo puede engendrar si se acerca un enemigo."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:shade_gravestone": 1
+  }
+}

@@ -268,6 +268,10 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> ZOMBIE_RAVAGER_STEP = create("zombie_ravager_step");
     public static final RegistryObject<SoundEvent> ZOMBIE_RAVAGER_DEATH = create("zombie_ravager_death");
 
+    public static final RegistryObject<SoundEvent> SKELETON_TRAMPLER_AMBIENT = create("skeleton_trampler_ambient");
+    public static final RegistryObject<SoundEvent> SKELETON_TRAMPLER_HURT = create("skeleton_trampler_hurt");
+    public static final RegistryObject<SoundEvent> SKELETON_TRAMPLER_DEATH = create("skeleton_trampler_death");
+
     public static final RegistryObject<SoundEvent> RAVAGED_AMBIENT = create("ravaged_ambient");
     public static final RegistryObject<SoundEvent> RAVAGED_HURT = create("ravaged_hurt");
     public static final RegistryObject<SoundEvent> RAVAGED_BITE = create("ravaged_bite");
@@ -876,6 +880,8 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> HERESIARCH_THEME = create("heresiarch_theme");
     public static final RegistryObject<SoundEvent> SKULL_LORD_THEME = create("skull_lord_theme");
     public static final RegistryObject<SoundEvent> WITHER_NECROMANCER_THEME = create("wither_necromancer_theme");
+    public static final RegistryObject<SoundEvent> BROOD_MOTHER_THEME = create("brood_mother_theme");
+    public static final RegistryObject<SoundEvent> BROOD_MOTHER_THEME_POST = create("brood_mother_theme_post");
 
     public static final RegistryObject<SoundEvent> MUSIC_DISC_APOSTLE = create("apostle_theme_disc");
     public static final RegistryObject<SoundEvent> MUSIC_DISC_KEEPER = create("ender_keeper_theme_disc");
@@ -886,6 +892,7 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> MUSIC_DISC_HERESIARCH = create("heresiarch_theme_disc");
     public static final RegistryObject<SoundEvent> MUSIC_DISC_SKULL_LORD = create("skull_lord_theme_disc");
     public static final RegistryObject<SoundEvent> MUSIC_DISC_WITHER_NECROMANCER = create("wither_necromancer_theme_disc");
+    public static final RegistryObject<SoundEvent> MUSIC_DISC_BROOD_MOTHER = create("brood_mother_theme_disc");
 
     public static final RegistryObject<SoundEvent> BOSS_POST = create("boss_post");
     public static final RegistryObject<SoundEvent> BOSS_POST_2 = create("boss_post_second");

@@ -3,6 +3,7 @@ package com.Polarice3.Goety.common.entities.projectiles;
 import com.Polarice3.Goety.api.entities.ISpellEntity;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.Polarice3.Goety.utils.MobUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -15,6 +16,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.NotNull;
@@ -208,5 +213,24 @@ public abstract class SpellEntity extends Entity implements OwnableEntity, ISpel
     @Override
     public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
+    }
+
+    @Override
+    public boolean isInWall() {
+        return isInsideSolidBlock(this);
+    }
+
+    public static boolean isInsideSolidBlock(Entity entity) {
+        if (entity.noPhysics) {
+            return false;
+        }
+        float f = entity.getBbWidth() * 0.8F;
+        AABB aabb = AABB.ofSize(entity.getEyePosition(), f, 1.0E-6D, f);
+        Level level = entity.level();
+        return BlockPos.betweenClosedStream(aabb).anyMatch(pos -> {
+            BlockState blockstate = level.getBlockState(pos);
+            return !blockstate.isAir() && blockstate.isSuffocating(level, pos)
+                    && Shapes.joinIsNotEmpty(blockstate.getCollisionShape(level, pos).move(pos.getX(), pos.getY(), pos.getZ()), Shapes.create(aabb), BooleanOp.AND);
+        });
     }
 }

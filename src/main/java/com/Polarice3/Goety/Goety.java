@@ -691,6 +691,7 @@ public class Goety {
         event.put(ModEntityType.STORM_CASTER_SERVANT.get(), StormCasterServant.setCustomAttributes().build());
         event.put(ModEntityType.RIPPER_SERVANT.get(), RipperServant.setCustomAttributes().build());
         event.put(ModEntityType.TRAMPLER_SERVANT.get(), AllyTrampler.setCustomAttributes().build());
+        event.put(ModEntityType.SKELETON_TRAMPLER_SERVANT.get(), SkeletonTramplerServant.setCustomAttributes().build());
         event.put(ModEntityType.RAVAGED.get(), Ravaged.setCustomAttributes().build());
         event.put(ModEntityType.MOD_RAVAGER.get(), ModRavager.setCustomAttributes().build());
         event.put(ModEntityType.ARMORED_RAVAGER.get(), Ravager.createAttributes().build());

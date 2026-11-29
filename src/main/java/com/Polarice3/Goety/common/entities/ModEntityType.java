@@ -1241,6 +1241,12 @@ public class ModEntityType {
                     .sized(1.3964844F, 1.6F)
                     .clientTrackingRange(10));
 
+    public static final RegistryObject<EntityType<SkeletonTramplerServant>> SKELETON_TRAMPLER_SERVANT = register("skeleton_trampler_servant",
+            EntityType.Builder.of(SkeletonTramplerServant::new, MobCategory.MONSTER)
+                    .canSpawnFarFromPlayer()
+                    .sized(1.3964844F, 1.6F)
+                    .clientTrackingRange(10));
+
     public static final RegistryObject<EntityType<Ravaged>> RAVAGED = register("ravaged",
             EntityType.Builder.of(Ravaged::new, MobCategory.MONSTER)
                     .sized(1.0F, 1.0F)

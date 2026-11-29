@@ -7,6 +7,7 @@ import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ai.ChargeGoal;
+import com.Polarice3.Goety.common.entities.ally.undead.skeleton.SkeletonTramplerServant;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.common.items.TramplerArmorItem;
@@ -16,6 +17,7 @@ import com.Polarice3.Goety.common.network.client.CTramplerPacket;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.utils.CuriosFinder;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ModUUIDUtil;
@@ -87,7 +89,6 @@ public class AllyTrampler extends RaiderServant implements ICharger, IAutoRideab
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(3, new TramplerChargeGoal(this));
         this.goalSelector.addGoal(4, new TramplerMeleeAttackGoal());
     }
@@ -151,6 +152,36 @@ public class AllyTrampler extends RaiderServant implements ICharger, IAutoRideab
                 this.setArmorEquipment(ItemStack.of(armorItem), false);
             }
         }
+    }
+
+    public void necroRevive() {
+        if (this.getNecroConvert() != null) {
+            if (!this.level.isClientSide) {
+                if (this.getIdol() == null) {
+                    if (this.getTrueOwner() != null) {
+                        if (CuriosFinder.hasNamelessSet(this.getTrueOwner())) {
+                            Mob mob = this.convertTo(this.getNecroConvert(), true);
+                            if (mob instanceof SkeletonTramplerServant servant) {
+                                servant.setTrueOwner(this.getTrueOwner());
+                                if (this.hasSaddle()) {
+                                    servant.equipSaddle(false);
+                                }
+                                servant.updateArmor();
+                                net.minecraftforge.event.ForgeEventFactory.onLivingConvert(this, servant);
+                                if (!this.isSilent()) {
+                                    this.level.levelEvent((Player) null, 1026, this.blockPosition(), 0);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public @Nullable EntityType<? extends Mob> getNecroConvert() {
+        return ModEntityType.SKELETON_TRAMPLER_SERVANT.get();
     }
 
     public void setSaddle(boolean p_20850_) {
@@ -309,7 +340,7 @@ public class AllyTrampler extends RaiderServant implements ICharger, IAutoRideab
     public void tick() {
         super.tick();
         if (this.isHostile()) {
-            if (MobsConfig.TramplerHostileConvert.get()) {
+            if (MobsConfig.TramplerHostileConvert.get() && this.getType() == ModEntityType.TRAMPLER_SERVANT.get()) {
                 if (this.tickCount % 20 == 0) {
                     this.convertTo(ModEntityType.TRAMPLER.get(), false);
                 }

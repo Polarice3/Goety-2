@@ -2,9 +2,11 @@ package com.Polarice3.Goety.client.gui.overlay;
 
 import com.Polarice3.Goety.client.gui.screen.inventory.FocusRadialMenuScreen;
 import com.Polarice3.Goety.config.MainConfig;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.WandUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
@@ -24,9 +26,15 @@ public class CurrentFocusGui {
 
         guiGraphics.pose().pushPose();
         guiGraphics.pose().scale(1.0F, 1.0F, 1.0F);
-        if (WandUtil.findFocus(minecraft.player) != null) {
-            guiGraphics.renderFakeItem(WandUtil.findFocus(minecraft.player), ((screenWidth - 16) / 2) + MainConfig.FocusGuiHorizontal.get(), (screenHeight - 52) + MainConfig.FocusGuiVertical.get());
-            guiGraphics.renderItemDecorations(minecraft.font, WandUtil.findFocus(minecraft.player), ((screenWidth - 16) / 2) + MainConfig.FocusGuiHorizontal.get(), (screenHeight - 52) + MainConfig.FocusGuiVertical.get());
+        ItemStack focus = WandUtil.findFocus(minecraft.player);
+        if (!focus.isEmpty()) {
+            guiGraphics.renderFakeItem(focus, ((screenWidth - 16) / 2) + MainConfig.FocusGuiHorizontal.get(), (screenHeight - 52) + MainConfig.FocusGuiVertical.get());
+            FocusReservation.renderUndimmed = true;
+            try {
+                guiGraphics.renderItemDecorations(minecraft.font, focus, ((screenWidth - 16) / 2) + MainConfig.FocusGuiHorizontal.get(), (screenHeight - 52) + MainConfig.FocusGuiVertical.get());
+            } finally {
+                FocusReservation.renderUndimmed = false;
+            }
         }
         guiGraphics.pose().popPose();
     }
