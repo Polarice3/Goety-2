@@ -260,7 +260,7 @@ public class BlockFinder {
 
         double groundY = findGroundY(level, x, y, z);
         BlockPos result = BlockPos.containing(x, groundY, z);
-        AABB aabb = entity.getBoundingBox().move(result);
+        AABB aabb = entity.getBoundingBox().move(Vec3.atBottomCenterOf(result).subtract(entity.position()));
         if (level.noCollision(entity, aabb) && !level.containsAnyLiquid(aabb)) {
             return result;
         }
@@ -278,7 +278,7 @@ public class BlockFinder {
 
         double groundY = findGroundY(level, vec3.x, vec3.y, vec3.z);
         Vec3 result = new Vec3(vec3.x, groundY, vec3.z);
-        AABB aabb = entity.getBoundingBox().move(result);
+        AABB aabb = entity.getBoundingBox().move(result.subtract(entity.position()));
         if (level.noCollision(entity, aabb) && !level.containsAnyLiquid(aabb)) {
             return result;
         }
