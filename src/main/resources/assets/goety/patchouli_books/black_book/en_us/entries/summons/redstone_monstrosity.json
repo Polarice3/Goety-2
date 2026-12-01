@@ -43,6 +43,7 @@
     }
   ],
   "extra_recipe_mappings": {
-    "goety:reinforced_redstone_block": 3
+    "goety:reinforced_redstone_block": 3,
+    "goety:redstone_monstrosity_head": 5
   }
 }

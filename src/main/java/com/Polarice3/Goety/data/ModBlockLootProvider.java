@@ -138,6 +138,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropPottedContents(ModBlocks.POTTED_WINDSWEPT_SAPLING.get());
         this.dropPottedContents(ModBlocks.POTTED_PINE_SAPLING.get());
         this.dropPottedContents(ModBlocks.POTTED_CHORUS_SAPLING.get());
+        this.add(ModBlocks.ENDER_RUG.get(), this::createLargeRugTable);
+        this.add(ModBlocks.SMALL_ENDER_RUG.get(), this::createLargeRugTable);
         this.add(ModBlocks.JADE_ORE.get(), (p_124076_) -> {
             return createOreDrop(p_124076_, ModItems.JADE.get());
         });
@@ -272,5 +274,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     protected <T extends Comparable<T> & StringRepresentable> LootTable.Builder createVoidBarrelConditionTable(Block p_252154_) {
         return LootTable.lootTable().withPool(this.applyExplosionCondition(p_252154_, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(p_252154_).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(p_252154_).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER).hasProperty(BlockStateProperties.LIT, false))))));
+    }
+
+    protected LootTable.Builder createLargeRugTable(Block block) {
+        LargeRugBlock rug = (LargeRugBlock) block;
+        return LootTable.lootTable().withPool(this.applyExplosionCondition(block, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(block)
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(rug.partProperty(), 0))))));
     }
 }

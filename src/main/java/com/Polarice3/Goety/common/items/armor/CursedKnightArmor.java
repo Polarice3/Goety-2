@@ -4,6 +4,7 @@ import com.Polarice3.Goety.Goety;
 import com.Polarice3.Goety.api.items.IPersist;
 import com.Polarice3.Goety.client.render.ModModelLayer;
 import com.Polarice3.Goety.client.render.model.CursedKnightArmorModel;
+import com.Polarice3.Goety.client.render.model.CursedKnightArmorNewModel;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.utils.ItemHelper;
@@ -31,8 +32,19 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class CursedKnightArmor extends ArmorItem implements IPersist {
-    public CursedKnightArmor(ArmorItem.Type p_40387_) {
-        super(ModArmorMaterials.CURSED_KNIGHT, p_40387_, ModItems.baseProperties());
+    public boolean old;
+
+    public CursedKnightArmor(ArmorItem.Type type, boolean old) {
+        super(ModArmorMaterials.CURSED_KNIGHT, type, ModItems.baseProperties());
+        this.old = old;
+    }
+
+    public CursedKnightArmor(ArmorItem.Type type) {
+        this(type, false);
+    }
+
+    public boolean isOld() {
+        return this.old;
     }
 
     @Override
@@ -89,10 +101,14 @@ public class CursedKnightArmor extends ArmorItem implements IPersist {
 
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String layer) {
+        String string = "cursed_knight_armor_new";
+        if (this.old) {
+            string = "cursed_knight_armor";
+        }
         if (slot == EquipmentSlot.LEGS) {
-            return Goety.location("textures/models/armor/cursed_knight_armor_layer.png").toString();
+            return Goety.location("textures/models/armor/" + string + "_layer.png").toString();
         } else {
-            return Goety.location("textures/models/armor/cursed_knight_armor.png").toString();
+            return Goety.location("textures/models/armor/" + string + ".png").toString();
         }
     }
 
@@ -102,8 +118,16 @@ public class CursedKnightArmor extends ArmorItem implements IPersist {
         consumer.accept(new IClientItemExtensions() {
            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                EntityModelSet modelSet = Minecraft.getInstance().getEntityModels();
-               ModelPart root = modelSet.bakeLayer(equipmentSlot == EquipmentSlot.LEGS ? ModModelLayer.CURSED_KNIGHT_ARMOR_INNER : ModModelLayer.CURSED_KNIGHT_ARMOR_OUTER);
-               CursedKnightArmorModel model = new CursedKnightArmorModel(root);
+               ModelPart root = modelSet.bakeLayer(equipmentSlot == EquipmentSlot.LEGS ? ModModelLayer.CURSED_KNIGHT_ARMOR_NEW_INNER : ModModelLayer.CURSED_KNIGHT_ARMOR_NEW_OUTER);
+               HumanoidModel<?> model = new CursedKnightArmorNewModel(root);
+               if (itemStack.getItem() instanceof CursedKnightArmor armor && armor.isOld()) {
+                   root = modelSet.bakeLayer(equipmentSlot == EquipmentSlot.LEGS ? ModModelLayer.CURSED_KNIGHT_ARMOR_INNER : ModModelLayer.CURSED_KNIGHT_ARMOR_OUTER);
+                   model = new CursedKnightArmorModel(root);
+               }
+
+               if (model instanceof CursedKnightArmorNewModel model1) {
+                   model1.animate(livingEntity);
+               }
                model.hat.visible = equipmentSlot == EquipmentSlot.HEAD;
                model.body.visible = equipmentSlot == EquipmentSlot.CHEST;
                model.rightArm.visible = equipmentSlot == EquipmentSlot.CHEST;

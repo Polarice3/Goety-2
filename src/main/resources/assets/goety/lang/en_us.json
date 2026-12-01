@@ -874,6 +874,11 @@
   "item.goety.cursed_knight_leggings": "Cursed Knight Leggings",
   "item.goety.cursed_knight_boots": "Cursed Knight Boots",
 
+  "item.goety.cursed_knight_helmet_old": "Cursed Knight Helmet",
+  "item.goety.cursed_knight_chestplate_old": "Cursed Knight Chestplate",
+  "item.goety.cursed_knight_leggings_old": "Cursed Knight Leggings",
+  "item.goety.cursed_knight_boots_old": "Cursed Knight Boots",
+
   "item.goety.cursed_paladin_helmet": "Cursed Paladin Helmet",
   "item.goety.cursed_paladin_chestplate": "Cursed Paladin Chestplate",
   "item.goety.cursed_paladin_leggings": "Cursed Paladin Leggings",
@@ -1602,6 +1607,9 @@
   "block.goety.frosty_carpet_corner": "Frosty Carpet",
   "block.goety.frosty_carpet_edge": "Frosty Carpet",
   "block.goety.frosty_carpet_inner_corner": "Frosty Carpet",
+
+  "block.goety.ender_rug": "Ender Rug",
+  "block.goety.small_ender_rug": "Small Ender Rug",
 
   "block.goety.shade_throne": "Shade Throne",
   "block.goety.stone_throne": "Stone Throne",
@@ -2434,7 +2442,7 @@
   "effect.goety.part_water": "Part Water",
   "effect.goety.part_lava": "Part Lava",
   "effect.goety.raise_dead": "Raise Dead",
-  "effect.goety.slimy": "Slimy",
+  "effect.goety.slime": "Slimy",
   "effect.goety.aging": "Aging",
   "effect.goety.purify_debuff": "Purify Debuffs",
   "effect.goety.purify_buff": "Purify Buffs",

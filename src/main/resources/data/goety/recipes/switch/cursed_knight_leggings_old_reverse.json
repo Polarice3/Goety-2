@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goety:cursed_knight_leggings_old"
+  },
+  "result": "goety:cursed_knight_leggings",
+  "cookingTime": 60
+}

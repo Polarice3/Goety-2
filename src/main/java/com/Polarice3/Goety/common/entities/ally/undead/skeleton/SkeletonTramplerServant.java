@@ -1,12 +1,14 @@
 package com.Polarice3.Goety.common.entities.ally.undead.skeleton;
 
 import com.Polarice3.Goety.common.entities.ally.illager.raider.AllyTrampler;
+import com.Polarice3.Goety.common.entities.hostile.illagers.Trampler;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
@@ -93,5 +95,22 @@ public class SkeletonTramplerServant extends AllyTrampler {
     @Nullable
     public EntityType<? extends Mob> getNecroConvert() {
         return null;
+    }
+
+    @Override
+    public void convertNewEquipment(Entity entity){
+        if (!this.level.isClientSide) {
+            if (entity instanceof Trampler trampler) {
+                this.equipSaddle(false);
+                this.setHealth(trampler.getHealth());
+                this.updateArmor();
+            } else if (entity instanceof AllyTrampler allyTrampler) {
+                if (allyTrampler.hasSaddle()) {
+                    this.equipSaddle(false);
+                }
+                this.setHealth(allyTrampler.getHealth());
+                this.updateArmor();
+            }
+        }
     }
 }

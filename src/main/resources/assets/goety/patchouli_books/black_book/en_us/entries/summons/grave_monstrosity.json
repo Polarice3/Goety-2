@@ -33,5 +33,8 @@
       "multiblock_id": "goety:grave_monstrosity_revive",
       "enable_visualize": false
     }
-  ]
+  ],
+  "extra_recipe_mappings": {
+    "goety:grave_monstrosity_head": 4
+  }
 }

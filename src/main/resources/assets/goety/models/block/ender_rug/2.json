@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "goety:block/ender_rug/2",
+    "rug": "goety:block/ender_rug/2"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 1, 16],
+      "faces": {
+        "down": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#rug",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#rug"
+        },
+        "south": {
+          "uv": [0, 15, 16, 16],
+          "texture": "#rug"
+        }
+      }
+    }
+  ]
+}

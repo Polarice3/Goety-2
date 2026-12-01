@@ -479,6 +479,11 @@
   "item.goety.cursed_knight_leggings": "诅咒骑士护腿",
   "item.goety.cursed_knight_boots": "诅咒骑士靴子",
 
+  "item.goety.cursed_knight_helmet_old": "诅咒骑士头盔",
+  "item.goety.cursed_knight_chestplate_old": "诅咒骑士胸甲",
+  "item.goety.cursed_knight_leggings_old": "诅咒骑士护腿",
+  "item.goety.cursed_knight_boots_old": "诅咒骑士靴子",
+
   "item.goety.cursed_paladin_helmet": "诅咒圣骑士头盔",
   "item.goety.cursed_paladin_chestplate": "诅咒圣骑士胸甲",
   "item.goety.cursed_paladin_leggings": "诅咒圣骑士护腿",
@@ -3878,7 +3883,7 @@
   "subtitle.goety.flame_construct_step": "伏火怪：移动",
   "subtitle.goety.flame_construct_death": "伏火怪：死亡",
   "item.goety.dark_crown": "黑暗皇冠",
-  "effect.goety.slimy": "粘稠",
+  "effect.goety.slime": "粘稠",
   "item.goety.rogueguard_servant_spawn_egg": "不死卫队仆从刷怪蛋",
   "item.goety.marsh_chest_boat": "湿地木运输船",
   "block.goety.stripped_marsh_wood": "去皮湿地木",
@@ -3975,5 +3980,7 @@
   "info.goety.focus.reserved_other": "正在使用",
   "subtitle.goety.skeleton_trampler_ambient": "骷髅践踏者：践踏",
   "subtitle.goety.skeleton_trampler_hurt": "骷髅践踏者：受伤",
-  "subtitle.goety.skeleton_trampler_death": "骷髅践踏者：死亡"
+  "subtitle.goety.skeleton_trampler_death": "骷髅践踏者：死亡",
+  "block.goety.ender_rug": "Ender Rug",
+  "block.goety.small_ender_rug": "Small Ender Rug"
 }

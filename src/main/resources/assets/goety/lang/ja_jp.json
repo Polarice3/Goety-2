@@ -331,6 +331,11 @@
   "item.goety.cursed_knight_leggings": "呪われた騎士のレギンス",
   "item.goety.cursed_knight_boots": "呪われた騎士のブーツ",
 
+  "item.goety.cursed_knight_helmet_old": "呪われた騎士のヘルメット",
+  "item.goety.cursed_knight_chestplate_old": "呪われた騎士のチェストプレート",
+  "item.goety.cursed_knight_leggings_old": "呪われた騎士のレギンス",
+  "item.goety.cursed_knight_boots_old": "呪われた騎士のブーツ",
+
   "item.goety.cursed_paladin_helmet": "呪われたパラディンのヘルメット",
   "item.goety.cursed_paladin_chestplate": "呪われたパラディンのチェストプレート",
   "item.goety.cursed_paladin_leggings": "呪われたパラディンのレギンス",
@@ -3821,7 +3826,7 @@
   "item.goety.music_disc_skull_lord.desc": "Johan Johnson - arena2",
   "item.goety.music_disc_wither_necromancer": "レコード",
   "item.goety.music_disc_wither_necromancer.desc": "Peter Hont - Wildfire",
-  "effect.goety.slimy": "ぬるぬる",
+  "effect.goety.slime": "ぬるぬる",
   "block.goety.end_mineral_cauldron": "エンドミネラルの大釜",
   "block.goety.weathering_oak_planks": "風化しつつあるオークの板材",
   "block.goety.weathered_oak_planks": "風化したオークの板材",
@@ -3918,5 +3923,7 @@
   "info.goety.focus.reserved_other": "現在使用中",
   "subtitle.goety.skeleton_trampler_ambient": "Skeleton Trampler tramples",
   "subtitle.goety.skeleton_trampler_hurt": "Skeleton Trampler hurts",
-  "subtitle.goety.skeleton_trampler_death": "Skeleton Trampler dies"
+  "subtitle.goety.skeleton_trampler_death": "Skeleton Trampler dies",
+  "block.goety.ender_rug": "Ender Rug",
+  "block.goety.small_ender_rug": "Small Ender Rug"
 }

@@ -15,5 +15,8 @@
       "type": "patchouli:text",
       "text": "Casting with $(l:crafts/staff/geo_staff)Geo Staff$() increases the radius a bit."
     }
-  ]
+  ],
+  "extra_recipe_mappings": {
+    "goety:temblor_clap_focus": 1
+  }
 }

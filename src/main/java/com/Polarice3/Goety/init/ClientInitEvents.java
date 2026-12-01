@@ -410,6 +410,8 @@ public class ClientInitEvents {
         event.registerLayerDefinition(ModModelLayer.VILLAGER_ARMOR_OUTER, VillagerArmorModel::createOuterArmorLayer);
         event.registerLayerDefinition(ModModelLayer.CURSED_KNIGHT_ARMOR_INNER, CursedKnightArmorModel::createInnerLayer);
         event.registerLayerDefinition(ModModelLayer.CURSED_KNIGHT_ARMOR_OUTER, CursedKnightArmorModel::createOuterLayer);
+        event.registerLayerDefinition(ModModelLayer.CURSED_KNIGHT_ARMOR_NEW_INNER, CursedKnightArmorNewModel::createInnerLayer);
+        event.registerLayerDefinition(ModModelLayer.CURSED_KNIGHT_ARMOR_NEW_OUTER, CursedKnightArmorNewModel::createOuterLayer);
         event.registerLayerDefinition(ModModelLayer.CURSED_PALADIN_ARMOR_INNER, CursedPaladinArmorModel::createInnerLayer);
         event.registerLayerDefinition(ModModelLayer.CURSED_PALADIN_ARMOR_OUTER, CursedPaladinArmorModel::createOuterLayer);
         event.registerLayerDefinition(ModModelLayer.BLACK_IRON_ARMOR_INNER, BlackIronArmorModel::createInnerLayer);

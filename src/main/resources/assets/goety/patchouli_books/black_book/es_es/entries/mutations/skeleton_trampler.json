@@ -1,0 +1,22 @@
+{
+  "name": "Esqueleto Pisoteador",
+  "icon": "minecraft:bone",
+  "category": "goety:mutations",
+  "advancement": "goety:goety/read_ravaging_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Un pisoteador, que ha perdido toda su carne, y aun asi puede pisotear. Mientras que es cierto que se quema en el sol como cualquier no-muerto, se puede montar bajo el agua como los caballo esqueleto."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:convert_skeletonize_trampler"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:skeleton_trampler_servant",
+      "scale": 0.5
+    }
+  ]
+}

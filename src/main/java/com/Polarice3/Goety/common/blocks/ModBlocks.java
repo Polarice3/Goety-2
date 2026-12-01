@@ -331,6 +331,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> FROSTY_CARPET_INNER_CORNER = register("frosty_carpet_inner_corner", () ->
             new FancyCarpetBlock(DyeColor.BLUE, BlockBehaviour.Properties.copy(Blocks.BLUE_CARPET), true));
 
+    public static final RegistryObject<Block> ENDER_RUG = register("ender_rug", () ->
+            new LargeRugBlock.EnderRug(BlockBehaviour.Properties.copy(Blocks.GRAY_CARPET).noOcclusion().pushReaction(PushReaction.DESTROY)), true, LootTableType.EMPTY);
+    public static final RegistryObject<Block> SMALL_ENDER_RUG = register("small_ender_rug", () ->
+            new LargeRugBlock.SmallEnderRug(BlockBehaviour.Properties.copy(Blocks.GRAY_CARPET).noOcclusion().pushReaction(PushReaction.DESTROY)), true, LootTableType.EMPTY);
+
     public static final RegistryObject<Block> SHADE_THRONE = enchantedRegister("shade_throne", () -> new StoneThroneBlock(ShadeStoneProperties().noOcclusion()));
     public static final RegistryObject<Block> STONE_THRONE = enchantedRegister("stone_throne", () -> new StoneThroneBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion()));
     public static final RegistryObject<Block> DEEPSLATE_THRONE = enchantedRegister("deepslate_throne", () -> new StoneThroneBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_BRICKS).noOcclusion()));

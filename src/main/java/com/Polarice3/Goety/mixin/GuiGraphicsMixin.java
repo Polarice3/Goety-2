@@ -20,6 +20,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+
 /**
  * Based from @Iron431's codes "<a href="https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/1.20.1/src/main/java/io/redspace/ironsspellbooks/mixin/ItemRendererMixin.java">...</a>".
  */
@@ -34,10 +38,16 @@ public class GuiGraphicsMixin {
         if (localplayer != null) {
             if (item instanceof IFocus && !FocusReservation.renderUndimmed && FocusReservation.isReserved(stack)) {
                 int color = 0xbf000000;
-                if (!FocusReservation.carriedWandIds(localplayer).contains(FocusReservation.getReservedBy(stack))) {
+                Map<UUID, UUID> carried = FocusReservation.carriedWandTokens(localplayer);
+                UUID owner = FocusReservation.getReservedBy(stack);
+                if (!carried.containsKey(owner)) {
                     color = 0xA0000000;
+                } else if (!Objects.equals(carried.get(owner), FocusReservation.getBindToken(stack))) {
+                    color = 0;
                 }
-                graphics.fill(RenderType.guiOverlay(), one, two, one + 16, two + 16, color);
+                if (color != 0) {
+                    graphics.fill(RenderType.guiOverlay(), one, two, one + 16, two + 16, color);
+                }
             }
             if (item instanceof IWand && MainConfig.ShowWandCooldown.get()) {
                 float f;

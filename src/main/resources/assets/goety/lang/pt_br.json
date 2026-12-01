@@ -558,6 +558,11 @@
   "item.goety.cursed_knight_leggings": "Calças do Cavaleiro Amaldiçoado",
   "item.goety.cursed_knight_boots": "Botas do Cavaleiro Amaldiçoado",
 
+  "item.goety.cursed_knight_helmet_old": "Capacete do Cavaleiro Amaldiçoado",
+  "item.goety.cursed_knight_chestplate_old": "Peitoral do Cavaleiro Amaldiçoado",
+  "item.goety.cursed_knight_leggings_old": "Calças do Cavaleiro Amaldiçoado",
+  "item.goety.cursed_knight_boots_old": "Botas do Cavaleiro Amaldiçoado",
+
   "item.goety.cursed_paladin_helmet": "Capacete do Paladino Amaldiçoado",
   "item.goety.cursed_paladin_chestplate": "Peitoral do Paladino Amaldiçoado",
   "item.goety.cursed_paladin_leggings": "Calças do Paladino Amaldiçoado",
@@ -3961,7 +3966,7 @@
   "death.attack.goety.soulBurn.player": "A alma de %1$s foi incinerada enquanto lutava contra %2$s",
   "block.goety.plushie_15": "Pelúcia do §aCona1r §r",
   "block.goety.sculptured_statue_8": "Estátua de §aCona1r",
-  "effect.goety.slimy": "Viscoso",
+  "effect.goety.slime": "Viscoso",
   "item.goety.music_disc_crone": "Disco de Música",
   "item.goety.music_disc_crone.desc": "Peter Hont - Witch",
   "item.goety.music_disc_heresiarch": "Disco de Música",
@@ -4057,5 +4062,7 @@
   "info.goety.focus.reserved_other": "Em uso no momento",
   "subtitle.goety.skeleton_trampler_ambient": "Pisoteador Esqueleto pisa",
   "subtitle.goety.skeleton_trampler_hurt": "Pisoteador Esqueleto se machuca",
-  "subtitle.goety.skeleton_trampler_death": "Pisoteador Esqueleto morre"
+  "subtitle.goety.skeleton_trampler_death": "Pisoteador Esqueleto morre",
+  "block.goety.ender_rug": "Ender Rug",
+  "block.goety.small_ender_rug": "Small Ender Rug"
 }

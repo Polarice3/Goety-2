@@ -128,6 +128,8 @@ public class ModModelLayer {
     public static final ModelLayerLocation VILLAGER_ARMOR_OUTER = registerOuterArmor("villager_armor");
     public static final ModelLayerLocation CURSED_KNIGHT_ARMOR_INNER = registerInnerArmor("cursed_knight_armor");
     public static final ModelLayerLocation CURSED_KNIGHT_ARMOR_OUTER = registerOuterArmor("cursed_knight_armor");
+    public static final ModelLayerLocation CURSED_KNIGHT_ARMOR_NEW_INNER = registerInnerArmor("cursed_knight_armor_new");
+    public static final ModelLayerLocation CURSED_KNIGHT_ARMOR_NEW_OUTER = registerOuterArmor("cursed_knight_armor_new");
     public static final ModelLayerLocation CURSED_PALADIN_ARMOR_INNER = registerInnerArmor("cursed_paladin_armor");
     public static final ModelLayerLocation CURSED_PALADIN_ARMOR_OUTER = registerOuterArmor("cursed_paladin_armor");
     public static final ModelLayerLocation BLACK_IRON_ARMOR_INNER = registerInnerArmor("black_iron_armor");

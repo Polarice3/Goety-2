@@ -326,6 +326,11 @@
     },
     {
       "type": "goety:catalyst",
+      "recipe": "effect.goety.necrosis",
+      "text": "A wonderful brew for the dead, a dreadful one for the living!"
+    },
+    {
+      "type": "goety:catalyst",
       "recipe": "effect.minecraft.night_vision"
     },
     {
@@ -441,7 +446,7 @@
     },
     {
       "type": "goety:catalyst",
-      "recipe": "effect.goety.slimy",
+      "recipe": "effect.goety.slime",
       "text": "I heard you whippersnappers love getting slime all over yourselves! Why you'll surely love Ol'Granny's bottle then!"
     },
     {

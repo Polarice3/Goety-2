@@ -421,6 +421,11 @@ public class ModItems {
     public static final RegistryObject<Item> CURSED_KNIGHT_LEGGINGS = ITEMS.register("cursed_knight_leggings", () -> new CursedKnightArmor(ArmorItem.Type.LEGGINGS));
     public static final RegistryObject<Item> CURSED_KNIGHT_BOOTS = ITEMS.register("cursed_knight_boots", () -> new CursedKnightArmor(ArmorItem.Type.BOOTS));
 
+    public static final RegistryObject<Item> CURSED_KNIGHT_HELMET_OLD = ITEMS.register("cursed_knight_helmet_old", () -> new CursedKnightArmor(ArmorItem.Type.HELMET, true));
+    public static final RegistryObject<Item> CURSED_KNIGHT_CHESTPLATE_OLD = ITEMS.register("cursed_knight_chestplate_old", () -> new CursedKnightArmor(ArmorItem.Type.CHESTPLATE, true));
+    public static final RegistryObject<Item> CURSED_KNIGHT_LEGGINGS_OLD = ITEMS.register("cursed_knight_leggings_old", () -> new CursedKnightArmor(ArmorItem.Type.LEGGINGS, true));
+    public static final RegistryObject<Item> CURSED_KNIGHT_BOOTS_OLD = ITEMS.register("cursed_knight_boots_old", () -> new CursedKnightArmor(ArmorItem.Type.BOOTS, true));
+
     public static final RegistryObject<Item> CURSED_PALADIN_HELMET = ITEMS.register("cursed_paladin_helmet", () -> new CursedPaladinArmor(ArmorItem.Type.HELMET));
     public static final RegistryObject<Item> CURSED_PALADIN_CHESTPLATE = ITEMS.register("cursed_paladin_chestplate", () -> new CursedPaladinArmor(ArmorItem.Type.CHESTPLATE));
     public static final RegistryObject<Item> CURSED_PALADIN_LEGGINGS = ITEMS.register("cursed_paladin_leggings", () -> new CursedPaladinArmor(ArmorItem.Type.LEGGINGS));

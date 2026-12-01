@@ -296,6 +296,22 @@ public class FocusReservation {
         }
     }
 
+    public static void onTossed(Player player, ItemStack stack) {
+        if (!player.level.isClientSide && !stack.isEmpty()) {
+            if (stack.getItem() instanceof IWand) {
+                UUID wandId = getWandId(stack);
+                if (wandId == null || carriedWandIds(player).contains(wandId)) {
+                    return;
+                }
+                release(player, stack);
+                renewBindToken(stack);
+                updateDisplayFocus(stack, ItemStack.EMPTY);
+            } else if (stack.getItem() instanceof IFocus && getReservedBy(stack) != null) {
+                setReservedBy(stack, null);
+            }
+        }
+    }
+
     public static void releaseHeld(Player player) {
         ItemStack wand = WandUtil.findWand(player);
         if (!wand.isEmpty()) {

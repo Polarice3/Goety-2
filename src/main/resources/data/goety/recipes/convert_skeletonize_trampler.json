@@ -9,7 +9,7 @@
     "tag": "goety:tramplers",
     "display_name": "entity.goety.trampler"
   },
-  "entity_to_convert_into": "goety:skeleton_trampler",
+  "entity_to_convert_into": "goety:skeleton_trampler_servant",
   "soulCost": 5,
   "duration": 10,
   "research": "ravaging",
