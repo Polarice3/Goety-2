@@ -12,6 +12,7 @@ import com.Polarice3.Goety.init.ModTags;
 import com.Polarice3.Goety.utils.*;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -326,7 +328,41 @@ public interface IServant extends IOwned, IChunkLoader {
     boolean isCommanded();
 
     default boolean canCommandToBlock(Level level, BlockPos blockPos) {
-        return !level.getBlockState(blockPos).isSolidRender(level, blockPos);
+        BlockState blockState = level.getBlockState(blockPos);
+        if (blockState.getBlock() instanceof ISeat) {
+            return true;
+        }
+        if (blockState.isSolidRender(level, blockPos)) {
+            return false;
+        }
+        VoxelShape shape = blockState.getCollisionShape(level, blockPos);
+        return shape.isEmpty() || shape.max(Direction.Axis.Y) <= 0.5D;
+    }
+
+    default boolean isValidCommandDestination(Mob mob, BlockPos blockPos) {
+        if (mob.getNavigation().isStableDestination(blockPos)) {
+            return true;
+        }
+        Level level = mob.level();
+        BlockPos below = blockPos.below();
+        VoxelShape belowShape = level.getBlockState(below).getCollisionShape(level, below);
+        if (!belowShape.isEmpty() && belowShape.max(Direction.Axis.Y) > 0.5D) {
+            return true;
+        }
+        VoxelShape shape = level.getBlockState(blockPos).getCollisionShape(level, blockPos);
+        return !shape.isEmpty() && shape.max(Direction.Axis.Y) <= 0.5D;
+    }
+
+    default double getCommandStandY(Mob mob, BlockPos blockPos) {
+        Level level = mob.level();
+        BlockState blockState = level.getBlockState(blockPos);
+        if (!(blockState.getBlock() instanceof ISeat)) {
+            VoxelShape shape = blockState.getCollisionShape(level, blockPos);
+            if (!shape.isEmpty() && shape.max(Direction.Axis.Y) <= 0.5D) {
+                return blockPos.getY() + shape.max(Direction.Axis.Y);
+            }
+        }
+        return blockPos.getY();
     }
 
     default void setCommandPos(BlockPos blockPos) {
@@ -606,13 +642,13 @@ public interface IServant extends IOwned, IChunkLoader {
     default void commandMode(){
         if (this instanceof Mob owned){
             if (this.isCommanded()){
-                if (owned.getNavigation().isStableDestination(this.getCommandPos()) || this.getCommandPosEntity() != null){
+                if (this.getCommandPosEntity() != null || (this.getCommandPos() != null && this.isValidCommandDestination(owned, this.getCommandPos()))){
                     this.setCommandTick(this.getCommandTick() - 1);
                     if (this.getCommandPosEntity() != null){
                         owned.getLookControl().setLookAt(this.getCommandPosEntity());
                         owned.getNavigation().moveTo(this.getCommandPosEntity(), this.getCommandSpeed());
                     } else {
-                        owned.getNavigation().moveTo(this.getCommandPos().getX() + 0.5D, this.getCommandPos().getY(), this.getCommandPos().getZ() + 0.5D, this.getCommandSpeed());
+                        owned.getNavigation().moveTo(this.getCommandPos().getX() + 0.5D, this.getCommandStandY(owned, this.getCommandPos()), this.getCommandPos().getZ() + 0.5D, this.getCommandSpeed());
                     }
 
                     AABB aabb = new AABB(this.getCommandPos());
@@ -649,7 +685,7 @@ public interface IServant extends IOwned, IChunkLoader {
                         }
                         owned.getNavigation().stop();
                         owned.getMoveControl().strafe(0.0F, 0.0F);
-                        owned.moveTo(this.getCommandPos(), owned.getYRot(), owned.getXRot());
+                        owned.moveTo(this.getCommandPos().getX() + 0.5D, this.getCommandStandY(owned, this.getCommandPos()), this.getCommandPos().getZ() + 0.5D, owned.getYRot(), owned.getXRot());
                         this.setCommandPos(null);
                     }
                 } else {

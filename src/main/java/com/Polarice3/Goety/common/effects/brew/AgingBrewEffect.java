@@ -1,10 +1,12 @@
 package com.Polarice3.Goety.common.effects.brew;
 
 import com.Polarice3.Goety.config.BrewConfig;
+import com.Polarice3.Goety.mixin.TadpoleAccessor;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.frog.Tadpole;
 
 import javax.annotation.Nullable;
 
@@ -25,7 +27,9 @@ public class AgingBrewEffect extends BrewEffect {
 
     public void applyEntityEffect(LivingEntity pTarget, @Nullable Entity pSource, @Nullable Entity pIndirectSource, int pAmplifier){
         if (!pTarget.level.isClientSide) {
-            if (pTarget instanceof Mob mob){
+            if (pTarget instanceof Tadpole tadpole){
+                ((TadpoleAccessor) tadpole).goety$ageUp();
+            } else if (pTarget instanceof Mob mob){
                 mob.setBaby(false);
             }
         }

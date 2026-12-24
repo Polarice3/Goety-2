@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "goety:block/charnel_bricks",
+    "side": "goety:block/charnel_bricks",
+    "top": "goety:block/charnel_bricks"
+  }
+}

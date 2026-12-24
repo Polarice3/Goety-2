@@ -442,6 +442,9 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
             if (!this.isChestRaidable(this.illager.level, this.illager.getChestPos())){
                 return false;
             }
+            if (this.hasNoRoomForLoot()) {
+                return false;
+            }
             if (this.illager.itemsInInv(itemStack ->
                     this.illager.level instanceof ServerLevel serverLevel
                             && (validCook(itemStack, serverLevel) || isCraftingIngredient(itemStack, serverLevel))).size() >= 24) {
@@ -457,10 +460,9 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
                     continue;
                 }
                 if (!this.illager.getInventory().canAddItem(itemStack)) {
-                    break;
+                    continue;
                 }
-                this.illager.getInventory().addItem(itemStack.copyAndClear());
-                container.setChanged();
+                this.takeFromChest(container, itemStack, itemStack.getCount());
             }
         }
     }

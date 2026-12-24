@@ -1,0 +1,46 @@
+{
+  "name": "Excavators",
+  "icon": "minecraft:iron_pickaxe",
+  "category": "goety:mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Armed with Pickaxes, these $(l:goety:mutations/illager_servants)Illagers$() are ready to mine the earth of its resources."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Excavators will only start their excavation after filling out an Excavation Plan and right-clicking on them with it. If the Excavator is a $(l:goety:mutations/illager_servants#captain)captain$(), they will call on nearby Excavators to join the excavation as well. They also stop excavating when their movement stance has changed or they reached bedrock or the world's border."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:excavation_plan",
+      "text": "Right-click on the ground or wall to start planning. Shift right-click to clear it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The plan can be set to either Quarry or Tunnel mode, which causes the Excavators to mine downwards or at a direction, with area radius dictating how big the square tunnel or quarry would be and the depth dictating how far down or at a direction the excavation goes. When breaking blocks, their pickaxe will slowly break."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "Chest Interaction",
+      "text": "$(l:goety:mutations/illager_servants#chest)Like with other Illagers$(), when bound to a chest, they will either dump blocks they've gathered once their inventory is full or if their excavation has finished, or collect a new pickaxe, if there's any, once their current one breaks. Like other raiders, they will not take any items from Raiding Chests."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They can stop excavating and become idle during an active excavation if they're not holding a pickaxe, are waiting for one of the other Excavators to come back to the site if they're in a group, their inventory is full and they either aren't bound to a valid chest or their chest is full or they're stuck while trying to reach their chest."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Be warn, their navigation isn't great so expect some mishaps as they try to reach their designated excavation site, especially when making new ones near old sites. Fortunately, they will, miraculously, eventually reach their destination after running around the area or being stuck in a spot for a while."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Much like prisoners, their handle on pickaxes aren't as good as yours or others of your kind, as their pickaxe loses durability when in the process of breaking a very hard block. Upon finishing or stopping an excavation, the leading Excavator will have a report icon above their head, right-click on them to get their report on how their excavation has finished."
+    }
+  ]
+}

@@ -358,7 +358,7 @@ public class SoulEnergyEvents {
                                     if (soulEnergy.getSoulEnergy() >= MainConfig.MaxSouls.get()){
                                         SEHelper.teleportToArca(player);
                                         player.setHealth(1.0F);
-                                        player.removeAllEffects();
+                                        removeEffectsOnRevive(player);
                                         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
                                         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
                                         player.playSound(SoundEvents.WITHER_DEATH, 1.0F, 1.0F);
@@ -381,7 +381,7 @@ public class SoulEnergyEvents {
                                 } else {
                                     SEHelper.teleportToArca(player);
                                     player.setHealth(1.0F);
-                                    player.removeAllEffects();
+                                    removeEffectsOnRevive(player);
                                     if (soulEnergy.getSoulEnergy() >= MainConfig.MaxSouls.get()) {
                                         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
                                         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
@@ -396,7 +396,7 @@ public class SoulEnergyEvents {
                             } else if (soulEnergy.getSoulEnergy() >= MainConfig.MaxSouls.get()) {
                                 SEHelper.teleportToArca(player);
                                 player.setHealth(1.0F);
-                                player.removeAllEffects();
+                                removeEffectsOnRevive(player);
                                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
                                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
                                 player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
@@ -411,7 +411,7 @@ public class SoulEnergyEvents {
             } else if (ITotem.UndyingEffect(player)){
                 if (!player.level.isClientSide) {
                     player.setHealth(1.0F);
-                    player.removeAllEffects();
+                    removeEffectsOnRevive(player);
                     player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
                     player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
                     player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
@@ -425,13 +425,27 @@ public class SoulEnergyEvents {
 
     }
 
+    public static void removeEffectsOnRevive(LivingEntity living){
+        if (living.hasEffect(GoetyEffects.SAVE_EFFECTS.get())){
+            living.removeEffect(GoetyEffects.SAVE_EFFECTS.get());
+            if (living instanceof Player player){
+                CompoundTag playerData = player.getPersistentData();
+                if (playerData.contains(Player.PERSISTED_NBT_TAG)){
+                    playerData.getCompound(Player.PERSISTED_NBT_TAG).remove(ConstantPaths.keepEffects());
+                }
+            }
+        } else {
+            living.removeAllEffects();
+        }
+    }
+
     public static boolean revive(ItemStack itemStack, LivingEntity victim){
         if (!itemStack.isEmpty()) {
             if (itemStack.getTag() != null) {
                 if (itemStack.getTag().getInt(ITotem.SOULS_AMOUNT) == ITotem.MAX_SOULS) {
                     if (!victim.level.isClientSide) {
                         victim.setHealth(1.0F);
-                        victim.removeAllEffects();
+                        removeEffectsOnRevive(victim);
                         victim.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
                         victim.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
                         victim.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));

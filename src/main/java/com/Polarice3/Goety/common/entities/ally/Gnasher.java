@@ -400,7 +400,7 @@ public class Gnasher extends AnimalSummon implements PlayerRideable, IAutoRideab
                         pPlayer.swing(pHand);
                         return InteractionResult.CONSUME;
                     }
-                } else if (!pPlayer.isCrouching() && !this.isBaby()) {
+                } else if (!pPlayer.isCrouching() && !this.isBaby() && pPlayer.getMainHandItem().isEmpty()) {
                     if (this.getFirstPassenger() != null && this.getFirstPassenger() != pPlayer){
                         this.getFirstPassenger().stopRiding();
                         return InteractionResult.SUCCESS;

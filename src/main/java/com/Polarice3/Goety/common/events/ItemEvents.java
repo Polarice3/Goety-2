@@ -42,10 +42,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -735,7 +732,7 @@ public class ItemEvents {
                     }
                 }
                 if (player != null) {
-                    if (!victim.level.isClientSide) {
+                    if (victim.level instanceof ServerLevel serverLevel) {
                         if (victim instanceof Mob && !victim.getType().is(ModTags.EntityTypes.UNWRECKABLE)) {
                             if (CuriosFinder.hasCurio(player, ModItems.RING_OF_WRECKING.get())) {
                                 boolean flag = event.getDrops().stream().anyMatch(itemEntity -> ItemHelper.isWreckable(itemEntity.getItem()));
@@ -744,7 +741,20 @@ public class ItemEvents {
                                         victim.playSound(SoundEvents.ITEM_BREAK, 1.0F, 0.8F + victim.getRandom().nextFloat() * 0.4F);
                                     }
                                 }
-                                event.getDrops().removeIf(itemEntity -> ItemHelper.isWreckable(itemEntity.getItem()));
+                                event.getDrops().removeIf(itemEntity -> {
+                                    ItemStack itemStack = itemEntity.getItem();
+                                    if (ItemHelper.isWreckable(itemStack)) {
+                                        int exp = 1 + victim.getRandom().nextInt(3);
+                                        if (itemStack.isEnchanted()) {
+                                            for (Enchantment enchantment : itemStack.getAllEnchantments().keySet()) {
+                                                exp += itemStack.getEnchantmentLevel(enchantment) * 2;
+                                            }
+                                        }
+                                        ExperienceOrb.award(serverLevel, victim.position(), exp);
+                                        return true;
+                                    }
+                                    return false;
+                                });
                             }
                         }
                     }

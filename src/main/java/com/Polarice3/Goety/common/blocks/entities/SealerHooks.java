@@ -3,16 +3,21 @@ package com.Polarice3.Goety.common.blocks.entities;
 import com.Polarice3.Goety.common.blocks.ApparitionDoorBlock;
 import com.Polarice3.Goety.common.blocks.CryptChestBlock;
 import com.Polarice3.Goety.mixin.BaseContainerBlockEntityAccessor;
+import com.Polarice3.Goety.mixin.CompoundContainerAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.CompoundContainer;
+import net.minecraft.world.Container;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -148,6 +153,33 @@ public final class SealerHooks {
         }
         Map<BlockPos, Set<BlockPos>> sealed = SEALED.get(realLevel.dimension());
         return sealed != null && sealed.containsKey(pos);
+    }
+
+    public static boolean isContainerSealed(Level level, BlockPos pos) {
+        Map<BlockPos, Set<BlockPos>> sealed = SEALED.get(level.dimension());
+        if (sealed == null || sealed.isEmpty()) {
+            return false;
+        }
+        if (isSealed(level, pos)) {
+            return true;
+        }
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChestBlock && state.hasProperty(ChestBlock.TYPE) && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            return isSealed(level, pos.relative(ChestBlock.getConnectedDirection(state)));
+        }
+        return false;
+    }
+
+    public static boolean isContainerSealed(Container container) {
+        if (container instanceof BlockEntity blockEntity) {
+            Level level = blockEntity.getLevel();
+            return level != null && !level.isClientSide && !blockEntity.isRemoved() && isContainerSealed(level, blockEntity.getBlockPos());
+        }
+        if (container instanceof CompoundContainer compound) {
+            CompoundContainerAccessor accessor = (CompoundContainerAccessor) compound;
+            return isContainerSealed(accessor.goety$getContainer1()) || isContainerSealed(accessor.goety$getContainer2());
+        }
+        return false;
     }
 
     public static void clear(Level level) {

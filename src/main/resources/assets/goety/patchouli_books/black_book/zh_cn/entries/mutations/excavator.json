@@ -1,0 +1,46 @@
+{
+  "name": "挖掘者",
+  "icon": "minecraft:iron_pickaxe",
+  "category": "goety:mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这些$(l:goety:mutations/illager_servants)灾厄村民$()已经抄起了镐，随时都能替你开采地下的矿藏。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你得先填好一份挖掘计划，再手持计划右键挖掘者，他才会动工。若他是$(l:goety:mutations/illager_servants#captain)队长$()，还会招呼附近的挖掘者一同开工。挖到基岩或世界边界时，他们便会停止挖掘。改变他们的行为模式也能中止挖掘。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:excavation_plan",
+      "text": "手持挖掘计划右键地面或墙壁，即可拟定计划。潜行右键可清空计划。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "挖掘计划有两种模式。选“采石场”，挖掘者就往下挖。选“隧道”，他们就沿你指定的方向往前挖。“挖掘半径”决定方形矿坑或隧道的宽窄，“深度”则决定往下挖多深，或往前挖多远。挖掘方块会逐渐消耗镐的耐久度。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "箱子交互",
+      "text": "$(l:goety:mutations/illager_servants#chest)和其他灾厄村民一样$()，挖掘者也能绑定箱子。物品栏装满或挖掘结束时，他们会把挖来的方块存进箱子。手里的镐坏了，若箱中有备用的，他们便会去取一把。和其他袭击者一样，他们不会从袭击者箱子里取走任何物品。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手里没了镐，或是要等同队的挖掘者返回工地时，挖掘者会暂时停下手里的活。物品栏装满后，若是没有绑定可用的箱子、箱子已经装满，或是去箱子的路上卡住了，他们也只好干等着。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "别太指望挖掘者认路。去工地的路上，他们难免会出些岔子，尤其是你把新工地选在旧工地旁边的时候。好在兜上几圈，或是在某个角落卡上一阵子之后，他们总能奇迹般地找到地方。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "和囚犯一样，挖掘者使起镐来远不如你和你的同类熟练。碰上格外坚硬的方块，还没挖掉，镐的耐久度就开始往下掉了。无论是顺利完工还是中途停止挖掘，领头的挖掘者头顶都会出现一个报告图标。右键他，便可听他汇报这次挖掘的结果。"
+    }
+  ]
+}

@@ -8,16 +8,25 @@ import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.init.ModTags;
 import com.Polarice3.Goety.utils.LichdomHelper;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.Polarice3.Goety.utils.TotemFinder;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -47,6 +56,12 @@ public abstract class LivingEntityMixin extends Entity {
     @Shadow protected abstract boolean isAlwaysExperienceDropper();
 
     @Shadow public abstract Map<MobEffect, MobEffectInstance> getActiveEffectsMap();
+
+    @Shadow public abstract void setHealth(float p_21154_);
+
+    @Shadow public abstract boolean removeAllEffects();
+
+    @Shadow public abstract boolean addEffect(MobEffectInstance p_21165_);
 
     protected LivingEntityMixin(EntityType<? extends Entity> p_20966_, Level p_20967_) {
         super(p_20966_, p_20967_);
@@ -147,5 +162,30 @@ public abstract class LivingEntityMixin extends Entity {
                 cir.setReturnValue(true);
             }
         }
+    }
+
+    @Inject(method = "checkTotemDeathProtection", at = @At("RETURN"), cancellable = true)
+    private void goety$checkCurioTotemDeathProtection(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+        LivingEntity living = (LivingEntity) (Object) this;
+        ItemStack curioTotem = TotemFinder.findTotemUndyingInTotemSlot(living);
+        if (curioTotem.isEmpty() || !ForgeHooks.onLivingUseTotem(living, source, curioTotem, null)) {
+            return;
+        }
+        ItemStack usedTotem = curioTotem.copy();
+        curioTotem.shrink(1);
+        if (living instanceof ServerPlayer serverPlayer) {
+            serverPlayer.awardStat(Stats.ITEM_USED.get(Items.TOTEM_OF_UNDYING), 1);
+            CriteriaTriggers.USED_TOTEM.trigger(serverPlayer, usedTotem);
+        }
+        this.setHealth(1.0F);
+        this.removeAllEffects();
+        this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
+        this.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
+        this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
+        this.level().broadcastEntityEvent(this, (byte) 35);
+        cir.setReturnValue(true);
     }
 }

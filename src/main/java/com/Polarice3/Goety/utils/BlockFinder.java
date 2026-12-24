@@ -311,6 +311,10 @@ public class BlockFinder {
         return y;
     }
 
+    public static AABB boxAt(Entity entity, BlockPos pos) {
+        return entity.getBoundingBox().move(Vec3.atBottomCenterOf(pos).subtract(entity.position()));
+    }
+
     public static BlockPos SummonRadius(BlockPos blockPos, Entity entity, Level world){
         return SummonRadius(blockPos, entity, world, 5);
     }
@@ -325,9 +329,9 @@ public class BlockFinder {
             blockpos$mutable.setX(blockpos$mutable.getX() + world.random.nextInt(radius) - world.random.nextInt(radius));
             blockpos$mutable.setY(blockPos.getY());
             blockpos$mutable.setZ(blockpos$mutable.getZ() + world.random.nextInt(radius) - world.random.nextInt(radius));
-            if (world.noCollision(entity, entity.getBoundingBox().move(blockpos$mutable))
-                    && !world.containsAnyLiquid(entity.getBoundingBox().move(blockpos$mutable))
-            && blockpos$mutable.distToCenterSqr(blockPos.getCenter()) <= Mth.square(radius * 2)) {
+            if (world.noCollision(entity, boxAt(entity, blockpos$mutable))
+                    && !world.containsAnyLiquid(boxAt(entity, blockpos$mutable))
+                    && blockpos$mutable.distToCenterSqr(blockPos.getCenter()) <= Mth.square(radius * 2)) {
                 blockPos = SummonPosition(world, entity, blockpos$mutable);
                 break;
             }
@@ -338,13 +342,14 @@ public class BlockFinder {
     public static BlockPos SummonAwayRadius(BlockPos blockPos, LivingEntity livingEntity, Level world, int attempts, int radius){
         BlockPos.MutableBlockPos blockpos$mutable = blockPos.mutable();
         for (int i = 0; i < attempts; ++i) {
+            blockpos$mutable.set(blockPos);
             int xOffset = world.random.nextIntBetweenInclusive(-radius, radius);
             int zOffset = world.random.nextIntBetweenInclusive(-radius, radius);
             blockpos$mutable.setX(blockpos$mutable.getX() + xOffset);
             blockpos$mutable.setY(blockPos.getY());
             blockpos$mutable.setZ(blockpos$mutable.getZ() + zOffset);
-            if (world.noCollision(livingEntity, livingEntity.getBoundingBox().move(blockpos$mutable))
-                    && !world.containsAnyLiquid(livingEntity.getBoundingBox().move(blockpos$mutable))
+            if (world.noCollision(livingEntity, boxAt(livingEntity, blockpos$mutable))
+                    && !world.containsAnyLiquid(boxAt(livingEntity, blockpos$mutable))
                     && blockpos$mutable.distToCenterSqr(blockPos.getCenter()) >= Mth.square(radius / 2)) {
                 blockPos = SummonPosition(world, livingEntity, blockpos$mutable);
                 break;
@@ -356,13 +361,14 @@ public class BlockFinder {
     public static BlockPos SummonWaterAwayRadius(BlockPos blockPos, LivingEntity livingEntity, Level world, int attempts, int radius){
         BlockPos.MutableBlockPos blockpos$mutable = blockPos.mutable();
         for (int i = 0; i < attempts; ++i) {
+            blockpos$mutable.set(blockPos);
             int xOffset = world.random.nextIntBetweenInclusive(-radius, radius);
             int yOffset = world.random.nextIntBetweenInclusive(-radius / 2, radius / 2);
             int zOffset = world.random.nextIntBetweenInclusive(-radius, radius);
             blockpos$mutable.setX(blockpos$mutable.getX() + xOffset);
             blockpos$mutable.setY(blockpos$mutable.getY() + yOffset);
             blockpos$mutable.setZ(blockpos$mutable.getZ() + zOffset);
-            if (world.noCollision(livingEntity, livingEntity.getBoundingBox().move(blockpos$mutable))
+            if (world.noCollision(livingEntity, boxAt(livingEntity, blockpos$mutable))
                     && canSeeBlock(livingEntity, blockpos$mutable)
                     && blockpos$mutable.distToCenterSqr(blockPos.getCenter()) >= Mth.square(radius / 2)) {
                 blockPos = blockpos$mutable;
@@ -378,8 +384,8 @@ public class BlockFinder {
             blockpos$mutable.setX(blockpos$mutable.getX() + world.random.nextInt(radius) - world.random.nextInt(radius));
             blockpos$mutable.setY(blockPos.getY());
             blockpos$mutable.setZ(blockpos$mutable.getZ() + world.random.nextInt(radius) - world.random.nextInt(radius));
-            if (world.noCollision(summoned, summoned.getBoundingBox().move(blockpos$mutable))
-                    && !world.containsAnyLiquid(summoned.getBoundingBox().move(blockpos$mutable))
+            if (world.noCollision(summoned, boxAt(summoned, blockpos$mutable))
+                    && !world.containsAnyLiquid(boxAt(summoned, blockpos$mutable))
                     && blockpos$mutable.distToCenterSqr(blockPos.getCenter()) <= Mth.square(radius * 2)
                     && canSeeBlock(looker, blockpos$mutable)) {
                 blockPos = SummonPosition(world, summoned, blockpos$mutable);
@@ -392,11 +398,12 @@ public class BlockFinder {
     public static BlockPos SummonFurtherRadius(BlockPos blockPos, LivingEntity livingEntity, Level world){
         BlockPos.MutableBlockPos blockpos$mutable = blockPos.mutable();
         for (int i = 0; i < 64; ++i) {
+            blockpos$mutable.set(blockPos);
             blockpos$mutable.setX((int) (blockpos$mutable.getX() + (world.random.nextDouble() - 0.5D) * 16));
             blockpos$mutable.setY(blockPos.getY());
             blockpos$mutable.setZ((int) (blockpos$mutable.getZ() + (world.random.nextDouble() - 0.5D) * 16));
-            if (world.noCollision(livingEntity, livingEntity.getBoundingBox().move(blockpos$mutable))
-                    && !world.containsAnyLiquid(livingEntity.getBoundingBox().move(blockpos$mutable))) {
+            if (world.noCollision(livingEntity, boxAt(livingEntity, blockpos$mutable))
+                    && !world.containsAnyLiquid(boxAt(livingEntity, blockpos$mutable))) {
                 blockPos = SummonPosition(world, livingEntity, blockpos$mutable);
                 break;
             }
@@ -410,8 +417,8 @@ public class BlockFinder {
             blockpos$mutable.setX(blockpos$mutable.getX() + world.random.nextInt(radius) - world.random.nextInt(radius));
             blockpos$mutable.setY(blockPos.getY());
             blockpos$mutable.setZ(blockpos$mutable.getZ() + world.random.nextInt(radius) - world.random.nextInt(radius));
-            if (world.noCollision(livingEntity, livingEntity.getBoundingBox().move(blockpos$mutable))
-                    && !world.containsAnyLiquid(livingEntity.getBoundingBox().move(blockpos$mutable))
+            if (world.noCollision(livingEntity, boxAt(livingEntity, blockpos$mutable))
+                    && !world.containsAnyLiquid(boxAt(livingEntity, blockpos$mutable))
                     && blockpos$mutable.distToCenterSqr(Vec3.atCenterOf(blockPos)) <= Mth.square(radius * 2)) {
                 blockPos = blockpos$mutable;
                 break;
@@ -435,6 +442,7 @@ public class BlockFinder {
     public static BlockPos SummonWaterRadius(BlockPos blockPos, LivingEntity livingEntity, Level world, int attempts, int radius){
         BlockPos.MutableBlockPos blockpos$mutable = blockPos.mutable();
         for (int i = 0; i < attempts; ++i) {
+            blockpos$mutable.set(blockPos);
             int xOffset = world.random.nextIntBetweenInclusive(-radius, radius);
             int yOffset = world.random.nextIntBetweenInclusive(-radius / 2, radius / 2);
             int zOffset = world.random.nextIntBetweenInclusive(-radius, radius);
@@ -1041,7 +1049,7 @@ public class BlockFinder {
             }
 
             if (flag1) {
-                AABB aabb = entity.getBoundingBox().move(x, d3, z);
+                AABB aabb = entity.getBoundingBox().move(x - entity.getX(), d3 - entity.getY(), z - entity.getZ());
                 net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(entity, x, d3, z);
                 if (event.isCanceled()) return false;
                 if (level.noCollision(aabb) && !level.containsAnyLiquid(aabb)) {

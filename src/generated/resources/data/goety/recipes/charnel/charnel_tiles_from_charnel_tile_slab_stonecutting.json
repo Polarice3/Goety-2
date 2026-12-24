@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 2,
+  "ingredient": {
+    "item": "goety:charnel_tiles"
+  },
+  "result": "goety:charnel_tile_slab"
+}

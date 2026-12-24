@@ -36,7 +36,7 @@ public class SoulAbsorberRecipeSerializer <T extends SoulAbsorberRecipes>  imple
         Ingredient ingredient = Ingredient.fromNetwork(pBuffer);
         int s = pBuffer.readVarInt();
         int i = pBuffer.readVarInt();
-        return this.factory.create(pRecipeId, ingredient, i, s);
+        return this.factory.create(pRecipeId, ingredient, s, i);
     }
 
     @Override

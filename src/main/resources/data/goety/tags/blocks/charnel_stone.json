@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "goety:charnel_stone",
+    "goety:charnel_stone_polished",
+    "goety:charnel_bricks",
+    "goety:charnel_tiles"
+  ]
+}

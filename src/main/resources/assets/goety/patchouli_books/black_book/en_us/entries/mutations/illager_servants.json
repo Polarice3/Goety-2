@@ -66,6 +66,14 @@
     },
     {
       "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Illagers task at mining the earth for resources. More information can be found $(l:goety:mutations/excavator)here$()"
+    },
+    {
+      "type": "patchouli:entity",
       "entity": "goety:vindicator_servant"
     },
     {

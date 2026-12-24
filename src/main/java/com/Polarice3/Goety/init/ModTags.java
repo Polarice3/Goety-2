@@ -50,6 +50,7 @@ public class ModTags {
         public static final TagKey<Block> END_SOIL_BLOCKS = tag("end_soil_blocks");
         public static final TagKey<Block> ANCIENT_PLANTS = tag("ancient_plants");
         public static final TagKey<Block> PLUSHIE = tag("plushie");
+        public static final TagKey<Block> SCULPTURED_STATUE = tag("sculptured_statue");
         public static final TagKey<Block> PHILOSOPHERS_MACE_HARD = tag("philosophers_mace_hard");
         public static final TagKey<Block> RECALL_BLOCKS = tag("recall_blocks");
         public static final TagKey<Block> RAIDING_CHESTS = tag("raiding_chests");
@@ -70,6 +71,7 @@ public class ModTags {
         public static final TagKey<Block> PRISONER_MINEABLE = tag("prisoner_mineable");
         public static final TagKey<Block> PRISONER_UNMINEABLE = tag("prisoner_unmineable");
         public static final TagKey<Block> PRISONER_RARE_ORES = tag("prisoner_rare_ores");
+        public static final TagKey<Block> EXCAVATOR_UNMINEABLE = tag("excavator_unmineable");
         public static final TagKey<Block> CHEF_WORK_TABLES = tag("chef_work_tables");
         public static final TagKey<Block> MONSTROSITY_BREAKS = tag("monstrosity_breaks");
         public static final TagKey<Block> HEATING = tag("heating");
@@ -101,7 +103,9 @@ public class ModTags {
         public static final TagKey<Item> GRIMOIRES = tag("grimoires");
         public static final TagKey<Item> REPLICABLE_SCROLLS = tag("replicable_scrolls");
         public static final TagKey<Item> PLUSHIE = tag("plushie");
+        public static final TagKey<Item> TORCHES = tag("torches");
         public static final TagKey<Item> PILLAGER_WEAPONS = tag("pillager_weapons");
+        public static final TagKey<Item> EXCAVATOR_WEAPONS = tag("excavator_weapons");
         public static final TagKey<Item> VINDICATOR_WEAPONS = tag("vindicator_weapons");
         public static final TagKey<Item> MOUNTAINEER_WEAPONS = tag("mountaineer_weapons");
         public static final TagKey<Item> CHEF_CAN_COOK = tag("chef_can_cook");

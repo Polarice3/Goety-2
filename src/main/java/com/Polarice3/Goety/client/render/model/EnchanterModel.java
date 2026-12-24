@@ -31,14 +31,6 @@ public class EnchanterModel<T extends Mob & IEnchanter> extends HierarchicalMode
 	private final ModelPart right_leg;
 	private final ModelPart left_leg;
 	private final ModelPart book;
-	private final ModelPart book_left_cover;
-	private final ModelPart book_left_pages;
-	private final ModelPart book_right_cover;
-	private final ModelPart book_right_pages;
-	private final ModelPart book_page_1;
-	private final ModelPart book_page_2;
-	private final ModelPart book_page_3;
-	private final ModelPart book_page_4;
 
 	public EnchanterModel(ModelPart root) {
 		this.root = root;
@@ -56,14 +48,6 @@ public class EnchanterModel<T extends Mob & IEnchanter> extends HierarchicalMode
 		this.right_leg = this.illager.getChild("right_leg");
 		this.left_leg = this.illager.getChild("left_leg");
 		this.book = this.illager.getChild("book");
-		this.book_left_cover = this.book.getChild("book_left_cover");
-		this.book_left_pages = this.book_left_cover.getChild("book_left_pages");
-		this.book_right_cover = this.book.getChild("book_right_cover");
-		this.book_right_pages = this.book_right_cover.getChild("book_right_pages");
-		this.book_page_1 = this.book.getChild("book_page_1");
-		this.book_page_2 = this.book.getChild("book_page_2");
-		this.book_page_3 = this.book.getChild("book_page_3");
-		this.book_page_4 = this.book.getChild("book_page_4");
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -74,47 +58,57 @@ public class EnchanterModel<T extends Mob & IEnchanter> extends HierarchicalMode
 
 		PartDefinition upperBody = illager.addOrReplaceChild("upperBody", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, -12.4998F, -0.0128F, -0.0255F, 0.0F, 0.0F));
 
-		PartDefinition head = upperBody.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -11.5006F, 0.0247F, 0.0452F, 0.0F, 0.0F));
+		PartDefinition head = upperBody.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 67).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.35F)), PartPose.offsetAndRotation(0.0F, -11.5006F, 0.0247F, 0.0452F, 0.0F, 0.0F));
 
 		PartDefinition nose = head.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(24, 0).addBox(-1.0F, -1.0F, -6.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -2.0F, 0.0F));
 
-		PartDefinition hat = head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-6.0F, -8.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(1.0F, -6.0F, 0.0F));
+		PartDefinition hat = head.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-6.0F, -8.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.0F))
+				.texOffs(36, 101).addBox(-6.0F, -8.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.3F)), PartPose.offset(1.0F, -6.0F, 0.0F));
 
 		PartDefinition body = upperBody.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 20).addBox(-4.0F, -24.0F, -3.0F, 8.0F, 12.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 12.5F, 0.0F));
 
-		PartDefinition clothes = body.addOrReplaceChild("clothes", CubeListBuilder.create().texOffs(0, 38).addBox(-4.0F, -24.0F, -3.0F, 8.0F, 20.0F, 6.0F, new CubeDeformation(0.5F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition clothes = body.addOrReplaceChild("clothes", CubeListBuilder.create().texOffs(0, 38).addBox(-4.0F, -23.75F, -3.0F, 8.0F, 20.0F, 6.0F, new CubeDeformation(0.4F))
+				.texOffs(0, 93).addBox(-4.5F, -23.75F, -3.5F, 9.0F, 20.0F, 7.0F, new CubeDeformation(0.45F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition cape = upperBody.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(72, 0).addBox(-7.0F, -0.5F, -0.5F, 14.0F, 23.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -10.7735F, 3.2717F, 0.0916F, 0.0F, 0.0F));
+		PartDefinition cape = upperBody.addOrReplaceChild("cape", CubeListBuilder.create().texOffs(72, 0).addBox(-6.0F, -0.5F, -0.5F, 12.0F, 23.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -11.2735F, 3.5217F, 0.0916F, 0.0F, 0.0F));
 
-		PartDefinition arms = upperBody.addOrReplaceChild("arms", CubeListBuilder.create().texOffs(44, 22).addBox(-8.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F))
-				.texOffs(44, 22).mirror().addBox(4.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+		PartDefinition arms = upperBody.addOrReplaceChild("arms", CubeListBuilder.create().texOffs(44, 22).mirror().addBox(-8.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(40, 62).mirror().addBox(-8.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F)).mirror(false)
+				.texOffs(44, 22).addBox(4.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(40, 62).addBox(4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F))
 				.texOffs(40, 38).addBox(-4.0F, 2.0F, -2.0F, 8.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(0.0F, -8.5F, -1.0F, -0.7854F, 0.0F, 0.0F));
 
-		PartDefinition right_arm = upperBody.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 46).mirror().addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-5.0F, -9.5F, 0.0F));
+		PartDefinition right_arm = upperBody.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 46).mirror().addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(40, 62).mirror().addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(-5.0F, -9.5F, 0.0F));
 
-		PartDefinition left_arm = upperBody.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 46).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(5.0F, -9.5F, 0.0F));
+		PartDefinition left_arm = upperBody.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 46).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(40, 62).addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F)), PartPose.offset(5.0F, -9.5F, 0.0F));
 
-		PartDefinition right_leg = illager.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-2.0F, -12.0F, 0.0F));
+		PartDefinition right_leg = illager.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+				.texOffs(40, 80).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F)), PartPose.offset(-2.0F, -12.0F, 0.0F));
 
-		PartDefinition left_leg = illager.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 22).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(2.0F, -12.0F, 0.0F));
+		PartDefinition left_leg = illager.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 22).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+				.texOffs(40, 80).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(2.0F, -12.0F, 0.0F));
 
-		PartDefinition book = illager.addOrReplaceChild("book", CubeListBuilder.create().texOffs(60, 24).addBox(-1.5F, -0.5F, -6.0F, 3.0F, 1.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-4.0F, -20.8927F, -6.5188F, 0.0F, 0.715F, 1.5708F));
+		PartDefinition book = illager.addOrReplaceChild("book", CubeListBuilder.create().texOffs(71, 26).addBox(-1.5F, -0.5F, -6.0F, 3.0F, 1.0F, 12.0F, new CubeDeformation(0.0F))
+				.texOffs(72, 41).addBox(-1.5F, -1.0F, -5.5F, 3.0F, 1.0F, 11.0F, new CubeDeformation(-0.01F)), PartPose.offsetAndRotation(-4.0F, -20.8927F, -6.5188F, 0.0F, 0.715F, 1.5708F));
 
-		PartDefinition book_left_cover = book.addOrReplaceChild("book_left_cover", CubeListBuilder.create().texOffs(102, 0).addBox(0.0F, -8.0F, -6.0F, 1.0F, 8.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(0.5F, -0.5F, 0.0F));
+		PartDefinition book_left_cover = book.addOrReplaceChild("book_left_cover", CubeListBuilder.create().texOffs(102, 0).addBox(-0.5F, -9.0F, -6.0F, 1.0F, 9.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(1.0F, -0.5F, 0.0F));
 
-		PartDefinition book_left_pages = book_left_cover.addOrReplaceChild("book_left_pages", CubeListBuilder.create().texOffs(76, 58).addBox(-0.5F, -7.0F, -5.0F, 0.5F, 7.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition book_left_pages = book_left_cover.addOrReplaceChild("book_left_pages", CubeListBuilder.create().texOffs(103, 22).mirror().addBox(-0.5F, -8.0F, -5.5F, 1.0F, 8.0F, 11.0F, new CubeDeformation(-0.01F)).mirror(false), PartPose.offset(-0.5F, 0.0F, 0.0F));
 
-		PartDefinition book_right_cover = book.addOrReplaceChild("book_right_cover", CubeListBuilder.create().texOffs(102, 20).addBox(-1.0F, -8.0F, -6.0F, 1.0F, 8.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(-0.5F, -0.5F, 0.0F));
+		PartDefinition book_right_cover = book.addOrReplaceChild("book_right_cover", CubeListBuilder.create().texOffs(102, 0).addBox(-0.5F, -9.0F, -6.0F, 1.0F, 9.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(-1.0F, -0.5F, 0.0F));
 
-		PartDefinition book_right_pages = book_right_cover.addOrReplaceChild("book_right_pages", CubeListBuilder.create().texOffs(97, 58).addBox(0.0F, -7.0F, -5.0F, 0.5F, 7.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition book_right_pages = book_right_cover.addOrReplaceChild("book_right_pages", CubeListBuilder.create().texOffs(103, 22).mirror().addBox(-0.5F, -8.0F, -5.5F, 1.0F, 8.0F, 11.0F, new CubeDeformation(-0.01F)).mirror(false), PartPose.offset(0.5F, 0.0F, 0.0F));
 
-		PartDefinition book_page_1 = book.addOrReplaceChild("book_page_1", CubeListBuilder.create().texOffs(64, 37).addBox(0.0F, -7.5F, -5.0F, 0.0F, 7.5F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
+		PartDefinition book_page_1 = book.addOrReplaceChild("book_page_1", CubeListBuilder.create().texOffs(99, 68).addBox(0.0F, -8.0F, -5.5F, 0.0F, 8.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
 
-		PartDefinition book_page_2 = book.addOrReplaceChild("book_page_2", CubeListBuilder.create().texOffs(84, 40).addBox(0.0F, -7.5F, -5.0F, 0.0F, 7.5F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
+		PartDefinition book_page_2 = book.addOrReplaceChild("book_page_2", CubeListBuilder.create().texOffs(99, 77).addBox(0.0F, -8.0F, -5.5F, 0.0F, 8.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
 
-		PartDefinition book_page_3 = book.addOrReplaceChild("book_page_3", CubeListBuilder.create().texOffs(104, 40).addBox(0.0F, -7.5F, -5.0F, 0.0F, 7.5F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
+		PartDefinition book_page_3 = book.addOrReplaceChild("book_page_3", CubeListBuilder.create().texOffs(99, 50).addBox(0.0F, -8.0F, -5.5F, 0.0F, 8.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
 
-		PartDefinition book_page_4 = book.addOrReplaceChild("book_page_4", CubeListBuilder.create().texOffs(56, 55).addBox(0.0F, -7.5F, -5.0F, 0.0F, 7.5F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
+		PartDefinition book_page_4 = book.addOrReplaceChild("book_page_4", CubeListBuilder.create().texOffs(99, 68).addBox(0.0F, -8.0F, -5.5F, 0.0F, 8.0F, 11.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -0.5F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}

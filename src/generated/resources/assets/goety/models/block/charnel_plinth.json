@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "goety:block/charnel_plinth_top",
+    "east": "goety:block/charnel_plinth",
+    "north": "goety:block/charnel_plinth",
+    "particle": "goety:block/charnel_plinth",
+    "south": "goety:block/charnel_plinth",
+    "up": "goety:block/charnel_plinth_top",
+    "west": "goety:block/charnel_plinth"
+  }
+}

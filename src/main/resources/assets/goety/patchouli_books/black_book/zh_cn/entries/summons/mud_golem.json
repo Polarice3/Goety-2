@@ -1,0 +1,37 @@
+{
+  "name": "泥巴傀儡",
+  "icon": "minecraft:mud",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你造出了一种会耕作的傀儡。它会替你在附近的耕地上播种、收割。给它些骨粉，它还会为作物施肥。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:mud_golem",
+      "scale": 0.5,
+      "text": "创意、模型与纹理由 Caon 提供。"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:mud_golem",
+      "text": "手持活力核心右键中央的泥巴。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手持泥巴右键泥巴傀儡即可修复它。你也可以用同样的办法直接把种子和骨粉交给它。若是手持干草捆右键它，你还能给它戴上一顶草帽。想摘下帽子，用剪刀就行了。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "箱子交互",
+      "text": "手持记录了未上锁箱子位置的指路石，右键泥巴傀儡，即可将它与该箱子绑定。靠近箱子时，它会从中取用种子和骨粉，也会把收获的作物和多余的种子存进去。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:raiding_chest",
+      "text": "泥巴傀儡也能把收获的作物和多余的种子存进袭击者箱子，但不会从中取走任何物品。"
+    }
+  ]
+}

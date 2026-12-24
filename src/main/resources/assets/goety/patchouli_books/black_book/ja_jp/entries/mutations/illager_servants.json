@@ -66,6 +66,14 @@
     },
     {
       "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "イリジャーたちは、資源を求めて大地を掘るという任務を担っています。詳細については、$(l:goety:mutations/excavator)こちら$()をご覧ください。"
+    },
+    {
+      "type": "patchouli:entity",
       "entity": "goety:vindicator_servant"
     },
     {

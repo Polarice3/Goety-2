@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:totem_of_undying",
+    "goety:totem_of_roots",
+    "goety:totem_of_souls"
+  ]
+}

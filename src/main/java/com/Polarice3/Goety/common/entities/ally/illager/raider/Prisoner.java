@@ -1405,7 +1405,7 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
                             ((livingEntity instanceof IOwned owned
                                     && owned.getTrueOwner() == this.illager.getTrueOwner())
                                     || (this.illager.getMasterOwner() == livingEntity))
-                            && this.illager.hasLineOfSight(livingEntity)).isEmpty()) {
+                                    && this.illager.hasLineOfSight(livingEntity)).isEmpty()) {
                 return false;
             }
             return super.canUse();
@@ -1454,6 +1454,9 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
             if (!this.isChestRaidable(this.illager.level, this.illager.getChestPos())){
                 return false;
             }
+            if (this.hasNoRoomForLoot()) {
+                return false;
+            }
             return super.canUse();
         }
 
@@ -1461,8 +1464,7 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public void chestInteract(Container container) {
             for (ItemStack itemStack : this.getItems(container)) {
                 if (this.illager.getInventory().canAddItem(itemStack) && this.illager.wantsMoreFood()){
-                    this.illager.getInventory().addItem(itemStack.split(12));
-                    container.setChanged();
+                    this.takeFromChest(container, itemStack, 12);
                 }
             }
         }

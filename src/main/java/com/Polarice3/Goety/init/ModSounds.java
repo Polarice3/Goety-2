@@ -308,6 +308,12 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> BONE_SPIDER_STEP = create("bone_spider_step");
     public static final RegistryObject<SoundEvent> BONE_SPIDER_DEATH = create("bone_spider_death");
 
+    public static final RegistryObject<SoundEvent> EXCAVATOR_AMBIENT = create("excavator_ambient");
+    public static final RegistryObject<SoundEvent> EXCAVATOR_HURT = create("excavator_hurt");
+    public static final RegistryObject<SoundEvent> EXCAVATOR_CELEBRATE = create("excavator_celebrate");
+    public static final RegistryObject<SoundEvent> EXCAVATOR_STEP = create("excavator_step");
+    public static final RegistryObject<SoundEvent> EXCAVATOR_DEATH = create("excavator_death");
+
     public static final RegistryObject<SoundEvent> MOUNTAINEER_AMBIENT = create("mountaineer_ambient");
     public static final RegistryObject<SoundEvent> MOUNTAINEER_HURT = create("mountaineer_hurt");
     public static final RegistryObject<SoundEvent> MOUNTAINEER_ATTACK = create("mountaineer_attack");
@@ -415,6 +421,9 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> FLAME_CONSTRUCT_LOOP = create("flame_construct_loop");
     public static final RegistryObject<SoundEvent> FLAME_CONSTRUCT_STEP = create("flame_construct_step");
     public static final RegistryObject<SoundEvent> FLAME_CONSTRUCT_DEATH = create("flame_construct_death");
+
+    public static final RegistryObject<SoundEvent> MUD_GOLEM_HURT = create("mud_golem_hurt");
+    public static final RegistryObject<SoundEvent> MUD_GOLEM_DEATH = create("mud_golem_death");
 
     public static final RegistryObject<SoundEvent> ICE_GOLEM_HURT = create("ice_golem_hurt");
     public static final RegistryObject<SoundEvent> ICE_GOLEM_SWING = create("ice_golem_swing");
@@ -897,6 +906,16 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> BOSS_POST = create("boss_post");
     public static final RegistryObject<SoundEvent> BOSS_POST_2 = create("boss_post_second");
     public static final RegistryObject<SoundEvent> ARENA_END = create("arena_end");
+
+    public static final RegistryObject<SoundEvent> ROYAL_TRIBUTE_MUSIC = create("royal_tribute_music");
+    public static final RegistryObject<SoundEvent> SPIDER_DEN_MUSIC = create("spider_den_music");
+    public static final RegistryObject<SoundEvent> GRAVEYARD_MUSIC = create("graveyard_music");
+    public static final RegistryObject<SoundEvent> WIND_SHRINE_MUSIC = create("wind_shrine_music");
+    public static final RegistryObject<SoundEvent> CRYPT_MUSIC = create("crypt_music");
+    public static final RegistryObject<SoundEvent> FINAL_TERMINAL_MUSIC = create("final_terminal_music");
+
+    public static final RegistryObject<SoundEvent> ANCIENT_CITY_MUSIC = create("ancient_city_music");
+    public static final RegistryObject<SoundEvent> STRONGHOLD_MUSIC = create("stronghold_music");
 
     static RegistryObject<SoundEvent> create(String name) {
         SoundEvent event = SoundEvent.createVariableRangeEvent(Goety.location(name));

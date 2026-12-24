@@ -8,6 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.Tags;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -37,6 +39,41 @@ public class ModCraftingProvider extends RecipeProvider {
                 .define('#', ModBlocks.CRYPT_STONE_SLAB_BLOCK.get())
                 .unlockedBy("has_item", has(ModBlocks.CRYPT_STONE_SLAB_BLOCK.get()))
                 .save(consumer, loc("crypt/crypt_plinth"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHARNEL_STONE_BLOCK.get(), 8)
+                .pattern("###")
+                .pattern("#L#")
+                .pattern("###")
+                .define('#', ModBlocks.CRYPT_STONE_BLOCK.get())
+                .define('L', Tags.Items.GEMS_LAPIS)
+                .unlockedBy("has_item", has(ModBlocks.CRYPT_STONE_BLOCK.get()))
+                .save(consumer, loc("charnel/charnel_stone"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHARNEL_PILLAR_BLOCK.get(), 2)
+                .pattern("#")
+                .pattern("#")
+                .define('#', ModBlocks.CHARNEL_STONE_POLISHED_BLOCK.get())
+                .unlockedBy("has_item", has(ModBlocks.CHARNEL_STONE_POLISHED_BLOCK.get()))
+                .save(consumer, loc("charnel/charnel_pillar"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_CHARNEL_PILLAR_BLOCK.get())
+                .pattern("#")
+                .pattern("#")
+                .define('#', ModBlocks.CHARNEL_STONE_POLISHED_SLAB_BLOCK.get())
+                .unlockedBy("has_item", has(ModBlocks.CHARNEL_STONE_POLISHED_SLAB_BLOCK.get()))
+                .save(consumer, loc("charnel/chiseled_charnel_pillar"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHARNEL_PLINTH_BLOCK.get())
+                .pattern("#")
+                .pattern("#")
+                .define('#', ModBlocks.CHARNEL_STONE_SLAB_BLOCK.get())
+                .unlockedBy("has_item", has(ModBlocks.CHARNEL_STONE_SLAB_BLOCK.get()))
+                .save(consumer, loc("charnel/charnel_plinth"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHARNEL_LAMP_BLOCK.get())
+                .pattern(" # ")
+                .pattern("#L#")
+                .pattern(" # ")
+                .define('#', ModBlocks.CHARNEL_STONE_SLAB_BLOCK.get())
+                .define('L', Blocks.GLOWSTONE)
+                .unlockedBy("has_item", has(ModBlocks.CHARNEL_STONE_SLAB_BLOCK.get()))
+                .save(consumer, loc("charnel/charnel_lamp"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SILTSTONE_PILLAR_BLOCK.get())
                 .pattern("#")
@@ -84,12 +121,18 @@ public class ModCraftingProvider extends RecipeProvider {
 
         smelting(consumer,"silt/smooth_siltstone", ModBlocks.COBBLED_SILTSTONE_BLOCK.get(), ModBlocks.SMOOTH_SILTSTONE_BLOCK.get());
         smelting(consumer,"crypt/crypt_stone_polished", ModBlocks.CRYPT_STONE_BLOCK.get(), ModBlocks.CRYPT_STONE_POLISHED_BLOCK.get());
+        smelting(consumer,"charnel/charnel_stone_polished", ModBlocks.CHARNEL_STONE_BLOCK.get(), ModBlocks.CHARNEL_STONE_POLISHED_BLOCK.get());
+        smelting(consumer,"charnel/cracked_charnel_tiles", ModBlocks.CHARNEL_TILES_BLOCK.get(), ModBlocks.CRACKED_CHARNEL_TILES_BLOCK.get());
+        smelting(consumer,"charnel/cracked_charnel_plinth", ModBlocks.CHARNEL_PLINTH_BLOCK.get(), ModBlocks.CRACKED_CHARNEL_PLINTH_BLOCK.get());
         smelting(consumer,"ominous/ominous_stone", ModBlocks.COBBLED_OMINOUS_STONE_BLOCK.get(), ModBlocks.OMINOUS_STONE_BLOCK.get());
         smelting(consumer,"ominous/cracked_polished_ominous_stone", ModBlocks.POLISHED_OMINOUS_STONE_BLOCK.get(), ModBlocks.CRACKED_POLISHED_OMINOUS_STONE_BLOCK.get());
         smelting(consumer,"ominous/cracked_ominous_stone_bricks", ModBlocks.OMINOUS_STONE_BRICKS_BLOCK.get(), ModBlocks.CRACKED_OMINOUS_STONE_BRICKS_BLOCK.get());
 
         twoByTwo(consumer, "crypt/crypt_bricks", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_BRICKS_BLOCK);
         twoByTwo(consumer, "crypt/crypt_tiles", ModBlocks.CRYPT_STONE_BLOCK, ModBlocks.CRYPT_TILES_BLOCK);
+
+        twoByTwo(consumer, "charnel/charnel_bricks", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_BRICKS_BLOCK);
+        twoByTwo(consumer, "charnel/charnel_tiles", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_TILES_BLOCK);
 
         twoByTwo(consumer, "silt/smooth_siltstone", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SMOOTH_SILTSTONE_BLOCK);
         twoByTwo(consumer, "silt/siltstone_bricks", ModBlocks.SMOOTH_SILTSTONE_BLOCK, ModBlocks.SILTSTONE_BRICKS_BLOCK);
@@ -105,6 +148,11 @@ public class ModCraftingProvider extends RecipeProvider {
         slabBlock(consumer, "crypt/crypt_stone_polished", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_STONE_POLISHED_SLAB_BLOCK);
         slabBlock(consumer, "crypt/crypt_bricks", ModBlocks.CRYPT_BRICKS_BLOCK, ModBlocks.CRYPT_BRICKS_SLAB_BLOCK);
         slabBlock(consumer, "crypt/crypt_tiles", ModBlocks.CRYPT_TILES_BLOCK, ModBlocks.CRYPT_TILES_SLAB_BLOCK);
+
+        slabBlock(consumer, "charnel/charnel_stone", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_STONE_SLAB_BLOCK);
+        slabBlock(consumer, "charnel/charnel_stone_polished", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_SLAB_BLOCK);
+        slabBlock(consumer, "charnel/charnel_bricks", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_SLAB_BLOCK);
+        slabBlock(consumer, "charnel/charnel_tiles", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_SLAB_BLOCK);
 
         slabBlock(consumer, "silt/siltstone", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SILTSTONE_SLAB);
         slabBlock(consumer, "silt/smooth_siltstone", ModBlocks.SMOOTH_SILTSTONE_BLOCK, ModBlocks.SMOOTH_SILTSTONE_SLAB);
@@ -130,6 +178,11 @@ public class ModCraftingProvider extends RecipeProvider {
         stairsBlock(consumer, "crypt/crypt_bricks", ModBlocks.CRYPT_BRICKS_BLOCK, ModBlocks.CRYPT_BRICKS_STAIRS_BLOCK);
         stairsBlock(consumer, "crypt/crypt_tiles", ModBlocks.CRYPT_TILES_BLOCK, ModBlocks.CRYPT_TILES_STAIRS_BLOCK);
 
+        stairsBlock(consumer, "charnel/charnel_stone", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_STONE_STAIRS_BLOCK);
+        stairsBlock(consumer, "charnel/charnel_stone_polished", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_STAIRS_BLOCK);
+        stairsBlock(consumer, "charnel/charnel_bricks", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_STAIRS_BLOCK);
+        stairsBlock(consumer, "charnel/charnel_tiles", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_STAIRS_BLOCK);
+
         stairsBlock(consumer, "silt/siltstone", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SILTSTONE_STAIRS);
         stairsBlock(consumer, "silt/smooth_siltstone", ModBlocks.SMOOTH_SILTSTONE_BLOCK, ModBlocks.SMOOTH_SILTSTONE_STAIRS);
         stairsBlock(consumer, "silt/cobbled_siltstone", ModBlocks.COBBLED_SILTSTONE_BLOCK, ModBlocks.COBBLED_SILTSTONE_STAIRS);
@@ -151,6 +204,10 @@ public class ModCraftingProvider extends RecipeProvider {
         wallBlock(consumer, "crypt/crypt_stone_polished", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_STONE_POLISHED_WALL_BLOCK);
         wallBlock(consumer, "crypt/crypt_bricks", ModBlocks.CRYPT_BRICKS_BLOCK, ModBlocks.CRYPT_BRICKS_WALL_BLOCK);
         wallBlock(consumer, "crypt/crypt_tiles", ModBlocks.CRYPT_TILES_BLOCK, ModBlocks.CRYPT_TILES_WALL_BLOCK);
+
+        wallBlock(consumer, "charnel/charnel_stone_polished", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_WALL_BLOCK);
+        wallBlock(consumer, "charnel/charnel_bricks", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_WALL_BLOCK);
+        wallBlock(consumer, "charnel/charnel_tiles", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_WALL_BLOCK);
 
         wallBlock(consumer, "silt/siltstone", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SILTSTONE_WALL_BLOCK);
         wallBlock(consumer, "silt/smooth_siltstone", ModBlocks.SMOOTH_SILTSTONE_BLOCK, ModBlocks.SMOOTH_SILTSTONE_WALL_BLOCK);
@@ -194,6 +251,33 @@ public class ModCraftingProvider extends RecipeProvider {
         stoneCutting(consumer, "crypt", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_BRICKS_BLOCK);
         stoneCutting(consumer, "crypt", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_PILLAR_BLOCK);
         stoneCutting(consumer, "crypt", ModBlocks.CRYPT_STONE_POLISHED_BLOCK, ModBlocks.CRYPT_STONE_CHISELED_BLOCK);
+
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_STONE_SLAB_BLOCK, 2);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_TILE_SLAB_BLOCK, 2);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_SLAB_BLOCK, 2);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_BRICK_SLAB_BLOCK, 2);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_SLAB_BLOCK, 2);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_SLAB_BLOCK, 2);
+
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_STONE_STAIRS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_TILE_STAIRS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_STAIRS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_BRICK_STAIRS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_STAIRS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_STAIRS_BLOCK);
+
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_TILE_WALL_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_STONE_POLISHED_WALL_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_BRICK_WALL_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_BRICKS_BLOCK, ModBlocks.CHARNEL_BRICK_WALL_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_TILES_BLOCK, ModBlocks.CHARNEL_TILE_WALL_BLOCK);
+
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_TILES_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_BLOCK, ModBlocks.CHARNEL_PLINTH_BLOCK);
+
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_BRICKS_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHARNEL_PILLAR_BLOCK);
+        stoneCutting(consumer, "charnel", ModBlocks.CHARNEL_STONE_POLISHED_BLOCK, ModBlocks.CHISELED_CHARNEL_PILLAR_BLOCK);
 
         stoneCutting(consumer, "silt", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SILTSTONE_SLAB, 2);
         stoneCutting(consumer, "silt", ModBlocks.SILTSTONE_BLOCK, ModBlocks.SMOOTH_SILTSTONE_SLAB, 2);

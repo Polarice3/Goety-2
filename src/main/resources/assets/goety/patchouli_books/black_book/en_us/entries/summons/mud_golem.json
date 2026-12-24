@@ -1,0 +1,37 @@
+{
+  "name": "Mud Golems",
+  "icon": "minecraft:mud",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You have constructed a golem that can harvest and plant crops to nearby farmlands for you, as well as fertilizing crops when given Bone Meal."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:mud_golem",
+      "scale": 0.5,
+      "text": "Concept, model and texture by Caon"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:mud_golem",
+      "text": "Right click the center Mud with an Animation Core."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They can be repaired by right-clicking on them with Mud. They can also be given seeds and Bone Meal directly by right-clicking on them with it. You can also give it a hat by right-clicking it with a Hay Bale, and remove it through shearing."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "Chest Interaction",
+      "text": "Right clicking on a Mud Golem with a Waystone that leads to an unlocked Chest will cause them to register the chest as a valid container to take seeds and bone meal from, or store crops and excess seeds, when they are nearby."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:raiding_chest",
+      "text": "A Mud Golem can also use this chest to deposit any crops or excess seeds and not take items from it."
+    }
+  ]
+}

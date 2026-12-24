@@ -1,6 +1,7 @@
 package com.Polarice3.Goety.api.entities;
 
 import com.Polarice3.Goety.api.blocks.entities.IOwnedBlock;
+import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.entities.boss.Apostle;
 import com.Polarice3.Goety.common.events.StunnedEvents;
 import com.Polarice3.Goety.config.MainConfig;
@@ -127,6 +128,9 @@ public interface IOwned {
     }
 
     default void convertNewEquipment(Entity entity) {
+    }
+
+    default void onConversion(Entity originalEntity) {
     }
 
     default void setLimitedLife(int limitedLifeTicksIn) {
@@ -261,6 +265,7 @@ public interface IOwned {
                     this.pacify();
                     this.setPacifyTick(this.getPacifyTick() - 1);
                 }
+                this.teamCheck();
             }
         }
     }
@@ -279,6 +284,16 @@ public interface IOwned {
                             this.setOwnerClientId(this.getTrueOwner().getId());
                         }
                     }
+                }
+            }
+        }
+    }
+
+    default void teamCheck() {
+        if (this instanceof Mob mob) {
+            if (!mob.level.isClientSide) {
+                if (mob.tickCount % 20 == 0) {
+                    ServantUtil.syncTeam(mob, this.getTrueOwner(), this.getOwnerId() == null || mob.hasEffect(GoetyEffects.WILD_RAGE.get()));
                 }
             }
         }

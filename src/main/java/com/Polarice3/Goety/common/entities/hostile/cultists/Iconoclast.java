@@ -1,13 +1,20 @@
 package com.Polarice3.Goety.common.entities.hostile.cultists;
 
+import com.Polarice3.Goety.init.ModTags;
+import com.Polarice3.Goety.utils.ModLootTables;
+import com.Polarice3.Goety.utils.WitchBarterHelper;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -16,6 +23,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableWitchTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
@@ -33,10 +42,16 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
@@ -52,6 +67,7 @@ public class Iconoclast extends Cultist implements RangedAttackMob {
 
     protected void registerGoals() {
         super.registerGoals();
+        this.goalSelector.addGoal(1, new IconoclastBarterGoal(this));
         this.goalSelector.addGoal(2, new RangedBowAttackGoal<>(this, 1.0D, 20, 15.0F));
         this.targetSelector.addGoal(2, new NearestAttackableWitchTargetGoal<>(this, Player.class, 10, true, false, null));
     }
@@ -90,12 +106,14 @@ public class Iconoclast extends Cultist implements RangedAttackMob {
 
     @Override
     public CultistArmPose getArmPose() {
-        if (this.isDrinkingPotion()){
+        if (this.isDrinkingPotion() || WitchBarterHelper.getTrader(this) != null){
             return CultistArmPose.ITEM;
         } else if (this.isAggressive()){
             return CultistArmPose.BOW_AND_ARROW;
+        } else if (this.isCelebrating()){
+            return CultistArmPose.SPELLCASTING;
         }
-        return CultistArmPose.NEUTRAL;
+        return CultistArmPose.CROSSED;
     }
 
     public void aiStep() {
@@ -198,7 +216,7 @@ public class Iconoclast extends Cultist implements RangedAttackMob {
             }
 
             for (MobEffectInstance instance : potion.getEffects()){
-                arrow.addEffect(instance);
+                arrow.addEffect(new MobEffectInstance(instance));
             }
         }
 
@@ -207,5 +225,93 @@ public class Iconoclast extends Cultist implements RangedAttackMob {
 
     public boolean canFireProjectileWeapon(@NotNull ProjectileWeaponItem p_32144_) {
         return p_32144_ == Items.BOW;
+    }
+
+    public static class IconoclastBarterGoal extends Goal {
+        private int progress = 100;
+        public Iconoclast iconoclast;
+
+        public IconoclastBarterGoal(Iconoclast iconoclast) {
+            this.iconoclast = iconoclast;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.TARGET));
+        }
+
+        @Override
+        public boolean isInterruptable() {
+            return false;
+        }
+
+        @Override
+        public void tick() {
+            this.iconoclast.setTarget(null);
+            LivingEntity trader = WitchBarterHelper.getTrader(iconoclast);
+            if (--this.progress > 0) {
+                this.iconoclast.getNavigation().stop();
+                if (trader != null && this.iconoclast.distanceTo(trader) <= 16.0F) {
+                    this.iconoclast.getLookControl().setLookAt(trader);
+                }
+            }
+            if (this.progress <= 0) {
+                Vec3 vec3 = trader != null ? trader.position() : this.iconoclast.position();
+                if (!this.iconoclast.level.isClientSide) {
+                    if (this.iconoclast.level.getServer() != null) {
+                        float luck = 0.0F;
+                        if (this.iconoclast.getOffhandItem().is(ModTags.Items.WITCH_BETTER_CURRENCY)){
+                            luck = 1.0F;
+                        }
+                        LootTable loottable = this.iconoclast.level.getServer().getLootData().getLootTable(ModLootTables.MAVERICK_BARTER);
+                        List<ItemStack> list = loottable.getRandomItems((new LootParams.Builder((ServerLevel) this.iconoclast.level)).withParameter(LootContextParams.THIS_ENTITY, this.iconoclast).withParameter(LootContextParams.ORIGIN, this.iconoclast.position()).withLuck(luck).create(LootContextParamSets.GIFT));
+                        for(ItemStack itemstack : list) {
+                            BehaviorUtils.throwItem(this.iconoclast, itemstack, vec3.add(0.0D, 1.0D, 0.0D));
+                        }
+                    }
+                }
+                this.clearTrade();
+            }
+
+            if (this.iconoclast.hurtTime != 0){
+                if (this.iconoclast.getItemInHand(InteractionHand.OFF_HAND).is(ModTags.Items.WITCH_CURRENCY)) {
+                    this.iconoclast.spawnAtLocation(this.iconoclast.getItemInHand(InteractionHand.OFF_HAND));
+                    this.clearTrade();
+                }
+            }
+        }
+
+        protected void addParticlesAroundSelf(ParticleOptions p_35288_) {
+            if (!this.iconoclast.level.isClientSide) {
+                ServerLevel serverLevel = (ServerLevel) this.iconoclast.level;
+                for (int i = 0; i < 5; ++i) {
+                    double d0 = this.iconoclast.getRandom().nextGaussian() * 0.02D;
+                    double d1 = this.iconoclast.getRandom().nextGaussian() * 0.02D;
+                    double d2 = this.iconoclast.getRandom().nextGaussian() * 0.02D;
+                    serverLevel.sendParticles(p_35288_, this.iconoclast.getRandomX(1.0D), this.iconoclast.getRandomY() + 1.0D, this.iconoclast.getRandomZ(1.0D), 0, d0, d1, d2, 0.5F);
+                }
+            }
+
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.iconoclast.getOffhandItem().is(ModTags.Items.WITCH_CURRENCY);
+        }
+
+        @Override
+        public void start(){
+            super.start();
+            this.progress = 100;
+            WitchBarterHelper.setTimer(this.iconoclast, 5);
+            this.addParticlesAroundSelf(ParticleTypes.HAPPY_VILLAGER);
+        }
+
+        public void clearTrade(){
+            this.iconoclast.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            WitchBarterHelper.setTimer(this.iconoclast, 5);
+            WitchBarterHelper.setTrader(this.iconoclast, null);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
     }
 }

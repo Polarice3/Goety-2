@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "goety:block/charnel_brick_slab"
+    },
+    "type=double": {
+      "model": "goety:block/charnel_bricks"
+    },
+    "type=top": {
+      "model": "goety:block/charnel_brick_slab_top"
+    }
+  }
+}

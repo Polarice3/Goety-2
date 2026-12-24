@@ -62,6 +62,7 @@ public class MainConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> SpecialBossBar;
     public static final ForgeConfigSpec.ConfigValue<Boolean> BossMusic;
     public static final ForgeConfigSpec.ConfigValue<Boolean> CameraShake;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> StructureMusic;
 
     public static final ForgeConfigSpec.ConfigValue<Boolean> TotemUndying;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ArcaUndying;
@@ -183,8 +184,10 @@ public class MainConfig {
                 .defineInRange("ecGuiVertical", 0, -Integer.MAX_VALUE, Integer.MAX_VALUE);
         SpecialBossBar = BUILDER.comment("Bosses from the Mod has custom looking Boss Bars. Default: true")
                 .define("specialBossBar", true);
-        BossMusic = BUILDER.comment("Bosses from the Mod has custom Music Playing. Default: true")
+        BossMusic = BUILDER.comment("Bosses from the mod plays custom music. Default: true")
                 .define("bossMusic", true);
+        StructureMusic = BUILDER.comment("Entering modded and certain vanilla structures plays custom music. Default: true")
+                .define("structureMusic", true);
         CameraShake = BUILDER.comment("Players camera can shake. Default: true")
                 .define("cameraShake", true);
         BUILDER.pop();

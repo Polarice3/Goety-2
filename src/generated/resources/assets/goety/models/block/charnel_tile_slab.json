@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "goety:block/charnel_tiles",
+    "side": "goety:block/charnel_tiles",
+    "top": "goety:block/charnel_tiles"
+  }
+}

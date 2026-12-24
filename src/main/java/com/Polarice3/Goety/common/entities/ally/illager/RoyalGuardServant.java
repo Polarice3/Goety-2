@@ -191,7 +191,7 @@ public class RoyalGuardServant extends AbstractIllagerServant implements IShield
 
     @Override
     public boolean validItemToTake(ItemStack itemStack) {
-        return this.isShieldRepair(itemStack) && this.itemsInInv(itemStack1 -> this.isShieldRepair(itemStack)).size() <= 24 || super.validItemToTake(itemStack);
+        return this.isShieldRepair(itemStack) && this.itemsInInv(this::isShieldRepair).stream().mapToInt(ItemStack::getCount).sum() <= 24 || super.validItemToTake(itemStack);
     }
 
     public List<AnimationState> getAnimations(){

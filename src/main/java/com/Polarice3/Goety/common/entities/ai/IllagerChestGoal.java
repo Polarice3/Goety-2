@@ -176,6 +176,39 @@ public abstract class IllagerChestGoal<T extends RaiderServant & ILooter> extend
         return items;
     }
 
+    public boolean hasNoRoomForLoot() {
+        if (this.illager.getChestPos() != null) {
+            Container container = this.getChest(this.illager.level, this.illager.getChestPos());
+            if (container != null) {
+                for (ItemStack itemStack : this.getItems(container)) {
+                    if (!itemStack.isEmpty() && this.illager.getInventory().canAddItem(itemStack)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    public void takeFromChest(Container container, ItemStack itemStack, int amount) {
+        int wanted = Math.min(amount, itemStack.getCount());
+        if (wanted > 0) {
+            ItemStack remainder = this.illager.getInventory().addItem(itemStack.copyWithCount(wanted));
+            int taken = wanted - remainder.getCount();
+            if (taken > 0) {
+                itemStack.shrink(taken);
+                container.setChanged();
+            }
+        }
+    }
+
+    public double acceptedDistance() {
+        if (this.illager != null) {
+            return (this.illager.getBbWidth() * 0.5D) + super.acceptedDistance();
+        }
+        return super.acceptedDistance();
+    }
+
     @Override
     public void tick() {
         super.tick();

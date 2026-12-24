@@ -9,6 +9,7 @@ import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.illager.raider.AllyIrk;
 import com.Polarice3.Goety.common.items.ModItems;
+import com.Polarice3.Goety.common.items.curios.IllusionRobeItem;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.config.MainConfig;
@@ -432,7 +433,7 @@ public class RobeEvents {
         LivingEntity entity = event.getEntity();
         if (event.getLookingEntity() instanceof LivingEntity && entity instanceof Player) {
             if (entity.isInvisible()){
-                if (CuriosFinder.hasCurio(entity, ModItems.ILLUSION_ROBE.get())){
+                if (CuriosFinder.hasCurio(entity, itemStack -> itemStack.getItem() instanceof IllusionRobeItem)){
                     event.modifyVisibility(0.0);
                 }
             }

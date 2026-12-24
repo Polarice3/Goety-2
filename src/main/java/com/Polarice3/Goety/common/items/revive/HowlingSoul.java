@@ -52,6 +52,7 @@ public class HowlingSoul extends ReviveServantItem {
                         blackBeast.lookAt(EntityAnchorArgument.Anchor.EYES, player.position());
                         if (level.addFreshEntity(blackBeast)) {
                             blackBeast.spawnAnim();
+                            blackBeast.onConversion(target);
                             if (level instanceof ServerLevel serverLevel) {
                                 for (int i = 0; i < 8; ++i) {
                                     ServerParticleUtil.addParticlesAroundSelf(serverLevel, ParticleTypes.SCULK_SOUL, blackBeast);

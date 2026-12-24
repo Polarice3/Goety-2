@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "#goety:chests",
+    "#goety:trapped_chests",
     "#goety:indented_gold_blocks",
     "goety:gold_dungeon_torch",
     "goety:wall_gold_dungeon_torch",

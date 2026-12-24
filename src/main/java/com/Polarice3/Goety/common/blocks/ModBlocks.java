@@ -440,6 +440,8 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.copy(END_ROCK.get())));
     public static final RegistryObject<Block> DIRTY_END_ROCK = register("dirty_end_rock",
             () -> new Block(BlockBehaviour.Properties.copy(END_ROCK.get())));
+    public static final RegistryObject<Block> MIXED_END_ROCK = register("mixed_end_rock",
+            () -> new Block(BlockBehaviour.Properties.copy(END_ROCK.get())));
 
     public static final RegistryObject<Block> END_ROCK_SLATE = register("end_rock_slate",
             () -> new Block(BlockBehaviour.Properties.copy(END_ROCK.get())));
@@ -964,6 +966,18 @@ public class ModBlocks {
     public static final RegistryObject<Block> CRYPT_BOOKSHELF = register("crypt_bookshelf",
             () -> new BookshelfBlock(CryptStoneProperties(), 2.0F), true, LootTableType.EMPTY);
 
+    //Charnel
+    public static final RegistryObject<Block> CHARNEL_STONE_BLOCK = register("charnel_stone", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CHARNEL_STONE_POLISHED_BLOCK = register("charnel_stone_polished", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CHARNEL_BRICKS_BLOCK = register("charnel_bricks", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CHARNEL_TILES_BLOCK = register("charnel_tiles", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CRACKED_CHARNEL_TILES_BLOCK = register("cracked_charnel_tiles", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CHARNEL_PLINTH_BLOCK = register("charnel_plinth", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CRACKED_CHARNEL_PLINTH_BLOCK = register("cracked_charnel_plinth", CharnelStoneBlock::new);
+    public static final RegistryObject<Block> CHARNEL_PILLAR_BLOCK = register("charnel_pillar", () -> pillar(CharnelStoneProperties()));
+    public static final RegistryObject<Block> CHISELED_CHARNEL_PILLAR_BLOCK = register("chiseled_charnel_pillar", () -> pillar(CharnelStoneProperties()));
+    public static final RegistryObject<Block> CHARNEL_LAMP_BLOCK = register("charnel_lamp", () -> new Block(CharnelStoneProperties().lightLevel(state -> 14).noOcclusion()));
+
     //Marble
     public static final RegistryObject<Block> MARBLE_BLOCK = register("marble", MarbleBlock::new);
     public static final RegistryObject<Block> CRACKED_MARBLE_BLOCK = register("cracked_marble", MarbleBlock::new);
@@ -1173,6 +1187,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> CRYPT_BRICKS_SLAB_BLOCK = registerCryptSlabs("crypt_bricks_slab");
     public static final RegistryObject<Block> CRYPT_TILES_SLAB_BLOCK = registerCryptSlabs("crypt_tiles_slab");
 
+    public static final RegistryObject<Block> CHARNEL_STONE_SLAB_BLOCK = registerCharnelSlabs("charnel_stone_slab");
+    public static final RegistryObject<Block> CHARNEL_STONE_POLISHED_SLAB_BLOCK = registerCharnelSlabs("charnel_stone_polished_slab");
+    public static final RegistryObject<Block> CHARNEL_BRICK_SLAB_BLOCK = registerCharnelSlabs("charnel_brick_slab");
+    public static final RegistryObject<Block> CHARNEL_TILE_SLAB_BLOCK = registerCharnelSlabs("charnel_tile_slab");
+
     public static final RegistryObject<Block> MARBLE_SLAB = registerSlabs("marble_slab",
             MARBLE_BLOCK);
     public static final RegistryObject<Block> CRACKED_MARBLE_SLAB = registerSlabs("cracked_marble_slab",
@@ -1297,6 +1316,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> CRYPT_BRICKS_STAIRS_BLOCK = registerStairs("crypt_bricks_stairs", CRYPT_BRICKS_BLOCK);
     public static final RegistryObject<Block> CRYPT_TILES_STAIRS_BLOCK = registerStairs("crypt_tiles_stairs", CRYPT_TILES_BLOCK);
 
+    public static final RegistryObject<Block> CHARNEL_STONE_STAIRS_BLOCK = registerStairs("charnel_stone_stairs", CHARNEL_STONE_BLOCK);
+    public static final RegistryObject<Block> CHARNEL_STONE_POLISHED_STAIRS_BLOCK = registerStairs("charnel_stone_polished_stairs", CHARNEL_STONE_POLISHED_BLOCK);
+    public static final RegistryObject<Block> CHARNEL_BRICK_STAIRS_BLOCK = registerStairs("charnel_brick_stairs", CHARNEL_BRICKS_BLOCK);
+    public static final RegistryObject<Block> CHARNEL_TILE_STAIRS_BLOCK = registerStairs("charnel_tile_stairs", CHARNEL_TILES_BLOCK);
+
     public static final RegistryObject<Block> MARBLE_STAIRS_BLOCK = registerStairs("marble_stairs", MARBLE_BLOCK);
     public static final RegistryObject<Block> SLATE_MARBLE_STAIRS_BLOCK = registerStairs("slate_marble_stairs", SLATE_MARBLE_BLOCK);
 
@@ -1344,6 +1368,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> CRYPT_STONE_POLISHED_WALL_BLOCK = registerWalls("crypt_stone_polished_wall", CRYPT_STONE_POLISHED_BLOCK);
     public static final RegistryObject<Block> CRYPT_BRICKS_WALL_BLOCK = registerWalls("crypt_bricks_wall", CRYPT_BRICKS_BLOCK);
     public static final RegistryObject<Block> CRYPT_TILES_WALL_BLOCK = registerWalls("crypt_tiles_wall", CRYPT_TILES_BLOCK);
+
+    public static final RegistryObject<Block> CHARNEL_STONE_POLISHED_WALL_BLOCK = registerWalls("charnel_stone_polished_wall", CHARNEL_STONE_POLISHED_BLOCK);
+    public static final RegistryObject<Block> CHARNEL_BRICK_WALL_BLOCK = registerWalls("charnel_brick_wall", CHARNEL_BRICKS_BLOCK);
+    public static final RegistryObject<Block> CHARNEL_TILE_WALL_BLOCK = registerWalls("charnel_tile_wall", CHARNEL_TILES_BLOCK);
 
     public static final RegistryObject<Block> CRAGROCKS_WALL_BLOCK = registerWalls("cragrocks_wall", CRAGROCKS_BLOCK);
     public static final RegistryObject<Block> CRAG_TILE_WALL_BLOCK = registerWalls("crag_tile_wall", CRAG_TILES_BLOCK);
@@ -1424,6 +1452,7 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_15 = curioIsterRegister("plushie_15", () -> new PlushieBlock(15));
     public static final RegistryObject<PlushieBlock> PLUSHIE_16 = curioIsterRegister("plushie_16", () -> new PlushieBlock(16));
     public static final RegistryObject<PlushieBlock> PLUSHIE_17 = curioIsterRegister("plushie_17", () -> new PlushieBlock(17));
+    public static final RegistryObject<PlushieBlock> PLUSHIE_18 = curioIsterRegister("plushie_18", () -> new PlushieBlock(18));
 
     public static final RegistryObject<SculpturedStatueBlock> SCULPTURED_STATUE = isterRegister("sculptured_statue", SculpturedStatueBlock::new);
     public static final RegistryObject<SculpturedStatueBlock> STATUE_1 = isterRegister("sculptured_statue_1", () -> new SculpturedStatueBlock(1));
@@ -1594,6 +1623,10 @@ public class ModBlocks {
         return register(string, () -> new SlabBlock(CryptStoneProperties()), true);
     }
 
+    public static <T extends Block> RegistryObject<Block> registerCharnelSlabs(final String string){
+        return register(string, () -> new SlabBlock(CharnelStoneProperties()), true);
+    }
+
     public static <T extends Block> RegistryObject<Block> registerSlabs(final String string, final Block block){
         return register(string, () -> new SlabBlock(Block.Properties.copy(block)), true);
     }
@@ -1711,6 +1744,15 @@ public class ModBlocks {
                 .sound(SoundType.STONE);
     }
 
+    public static BlockBehaviour.Properties CharnelStoneProperties(){
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.TERRACOTTA_CYAN)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops()
+                .strength(50.0F, 1200.0F)
+                .sound(SoundType.STONE);
+    }
+
     public static class ShadeStoneBlock extends Block {
 
         public ShadeStoneBlock() {
@@ -1723,6 +1765,14 @@ public class ModBlocks {
 
         public CryptStoneBlock() {
             super(CryptStoneProperties());
+        }
+
+    }
+
+    public static class CharnelStoneBlock extends Block {
+
+        public CharnelStoneBlock() {
+            super(CharnelStoneProperties());
         }
 
     }

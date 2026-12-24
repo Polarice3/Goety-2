@@ -3,6 +3,7 @@ package com.Polarice3.Goety.common.events;
 import com.Polarice3.Goety.Goety;
 import com.Polarice3.Goety.common.entities.hostile.cultists.Crone;
 import com.Polarice3.Goety.common.entities.hostile.cultists.Cultist;
+import com.Polarice3.Goety.common.entities.hostile.cultists.Iconoclast;
 import com.Polarice3.Goety.common.entities.hostile.cultists.Maverick;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.init.ModTags;
@@ -48,7 +49,7 @@ public class WitchBarterEvents {
                         if (!witch.isAggressive()) {
                             if (WitchBarterHelper.getTimer(witch) <= 0) {
                                 if (event.getHand() == InteractionHand.MAIN_HAND) {
-                                    boolean maverick = witch instanceof Maverick && witch.getOffhandItem().isEmpty();
+                                    boolean maverick = (witch instanceof Maverick || witch instanceof Iconoclast) && witch.getOffhandItem().isEmpty();
                                     if ((witch.getMainHandItem().isEmpty() || maverick) && (event.getItemStack().is(ModTags.Items.WITCH_CURRENCY) || event.getItemStack().is(ModTags.Items.WITCH_BETTER_CURRENCY))) {
                                         event.setCanceled(true);
                                         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -63,7 +64,7 @@ public class WitchBarterEvents {
                                         } else {
                                             itemstack1 = event.getItemStack().split(1);
                                         }
-                                        if (witch instanceof Maverick){
+                                        if (witch instanceof Maverick || witch instanceof Iconoclast){
                                             witch.setItemSlot(EquipmentSlot.OFFHAND, itemstack1);
                                         } else {
                                             witch.setItemSlot(EquipmentSlot.MAINHAND, itemstack1);

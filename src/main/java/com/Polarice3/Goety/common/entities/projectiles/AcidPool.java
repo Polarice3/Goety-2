@@ -53,6 +53,7 @@ public class AcidPool extends AbstractTrap {
         super(entityTypeIn, worldIn);
         this.setParticle(ModParticleTypes.NONE.get());
         this.setDuration(50);
+        this.refreshDimensions();
     }
 
     protected void defineSynchedData() {

@@ -121,6 +121,7 @@ public class SoulJar extends ReviveServantItem {
                         necromancer.lookAt(EntityAnchorArgument.Anchor.EYES, player.position());
                         if (level.addFreshEntity(necromancer)) {
                             necromancer.spawnAnim();
+                            necromancer.onConversion(target);
                             if (level instanceof ServerLevel serverLevel) {
                                 for (int i = 0; i < 8; ++i) {
                                     ServerParticleUtil.addParticlesAroundSelf(serverLevel, ParticleTypes.SCULK_SOUL, necromancer);

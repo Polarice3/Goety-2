@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#goety:bookshelves"
+    "#goety:bookshelves",
+    "goety:crypt_bookshelf"
   ]
 }

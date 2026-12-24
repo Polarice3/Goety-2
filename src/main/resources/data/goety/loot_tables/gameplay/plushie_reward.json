@@ -97,6 +97,11 @@
           "type": "minecraft:item",
           "name": "goety:plushie_17",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "goety:plushie_18",
+          "weight": 2
         }
       ],
       "rolls": 1.0

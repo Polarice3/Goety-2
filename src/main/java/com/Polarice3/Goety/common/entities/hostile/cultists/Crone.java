@@ -33,6 +33,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -461,12 +462,16 @@ public class Crone extends Cultist implements RangedAttackMob {
                 } else if (this.random.nextFloat() <= 0.35F && !target.hasEffect(MobEffects.BLINDNESS) && !MobUtil.isInWeb(target) && target.getMaxHealth() > 10.0F && this.noBrewMinions(target)){
                     mobEffectInstance.add(new MobEffectInstance(MobEffects.BLINDNESS, MathHelper.secondsToTicks(5)));
                     brewEffectInstance.add(new BrewEffectInstance(new BatsBrewEffect(0, 0)));
-                } else if (this.random.nextFloat() <= 0.55F && !MobUtil.isInWeb(target) && !target.hasEffect(MobEffects.LEVITATION)){
+                } else if (this.random.nextFloat() <= 0.55F && (target.getAttribute(Attributes.KNOCKBACK_RESISTANCE) == null || target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) <= 0.5D) && !MobUtil.isInWeb(target) && !target.hasEffect(MobEffects.LEVITATION)){
                     brewEffectInstance.add(new BrewEffectInstance(new LaunchBrewEffect(), 1));
                 } else if (this.random.nextFloat() <= 0.75F && !MobUtil.isInWeb(target) && target.getMaxHealth() > 10.0F && this.noBrewMinions(target)){
                     brewEffectInstance.add(new BrewEffectInstance(new BeesBrewEffect(0, 0)));
                 } else {
-                    mobEffectInstance.add(new MobEffectInstance(MobEffects.HARM, 1, amp));
+                    MobEffect effect = MobEffects.HARM;
+                    if (target.isInvertedHealAndHarm()) {
+                        effect = MobEffects.HEAL;
+                    }
+                    mobEffectInstance.add(new MobEffectInstance(effect, 1, amp));
                 }
             }
 

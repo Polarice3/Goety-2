@@ -623,7 +623,7 @@ public class ModRavager extends RaiderServant implements PlayerRideable, IAutoRi
     public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
         if (!pPlayer.level.isClientSide) {
             if (pPlayer == this.getTrueOwner()) {
-                if (this.hasSaddle() && !pPlayer.isCrouching()) {
+                if (this.hasSaddle() && !pPlayer.isCrouching() && pPlayer.getMainHandItem().isEmpty()) {
                     if (this.getFirstPassenger() != null && this.getFirstPassenger() != pPlayer){
                         this.getFirstPassenger().stopRiding();
                         return InteractionResult.SUCCESS;

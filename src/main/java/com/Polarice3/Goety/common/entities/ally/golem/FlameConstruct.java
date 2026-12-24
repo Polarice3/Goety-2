@@ -5,8 +5,8 @@ import com.Polarice3.Goety.api.entities.IBreathing;
 import com.Polarice3.Goety.client.particles.CircleExplodeParticleOption;
 import com.Polarice3.Goety.client.particles.GatherSquareParticleOption;
 import com.Polarice3.Goety.client.particles.ModParticleTypes;
+import com.Polarice3.Goety.common.blocks.entities.PlinthHooks;
 import com.Polarice3.Goety.common.entities.ai.BreathingAttackGoal;
-import com.Polarice3.Goety.common.entities.ai.servant.ServantWanderGoal;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.AttributesConfig;
@@ -47,7 +47,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 
-public class FlameConstruct extends AbstractGolemServant implements IBreathing, IAnimated {
+public class FlameConstruct extends RaiderGolemServant implements IBreathing, IAnimated {
     private static final EntityDataAccessor<Integer> ANIM_STATE = SynchedEntityData.defineId(FlameConstruct.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> HUNKERED = SynchedEntityData.defineId(FlameConstruct.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BREATHING = SynchedEntityData.defineId(FlameConstruct.class, EntityDataSerializers.BOOLEAN);
@@ -82,7 +82,11 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
         this.goalSelector.addGoal(3, new StandUpGoal(this));
         this.goalSelector.addGoal(4, new HunkerDownGoal(this));
         this.goalSelector.addGoal(5, new NoveltyGoal(this));
-        this.goalSelector.addGoal(8, new ServantWanderGoal<>(this, 1.0D, 10));
+    }
+
+    @Override
+    public void miscGoal() {
+        this.goalSelector.addGoal(8, new RaiderWanderGoal<>(this, 1.0D, 10));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F) {
             @Override
             public boolean canUse() {
@@ -260,6 +264,11 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
         this.playSound(ModSounds.FLAME_CONSTRUCT_STEP.get(), 0.15F, 1.0F);
     }
 
+    @Override
+    public SoundEvent getCelebrateSound() {
+        return ModSounds.FLAME_CONSTRUCT_IDLE.get();
+    }
+
     public boolean isHunkered() {
         return this.entityData.get(HUNKERED);
     }
@@ -303,6 +312,14 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
     @Override
     public boolean altStaying() {
         return this.isHunkered();
+    }
+
+    public boolean isHunkerGuarding() {
+        return this.isGuardingArea() && this.isWithinGuard(this.blockPosition()) && !this.isReturningToPlinth();
+    }
+
+    public boolean isReturningToPlinth() {
+        return PlinthHooks.getPlinth(this) != null && !PlinthHooks.isResting(this);
     }
 
     private void glow() {
@@ -638,7 +655,7 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
                     if (this.construct.getTarget() == null) {
                         if (!this.construct.isPatrolling() && !this.construct.isCommanded()) {
                             if (this.construct.isGuardingArea()) {
-                                return this.construct.isWithinGuard(this.construct.blockPosition());
+                                return this.construct.isHunkerGuarding();
                             }
                             return this.construct.isStaying();
                         }
@@ -707,7 +724,7 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
 
         @Override
         public boolean canUse() {
-            if (this.construct.isHunkered() && this.construct.hurtTime <= 0 && this.construct.getTarget() == null && (this.construct.isStaying() || (this.construct.isGuardingArea() && this.construct.isWithinGuard(this.construct.blockPosition()))) && !this.construct.isPatrolling() && !this.construct.isCommanded()) {
+            if (this.construct.isHunkered() && this.construct.hurtTime <= 0 && this.construct.getTarget() == null && (this.construct.isStaying() || this.construct.isHunkerGuarding()) && !this.construct.isPatrolling() && !this.construct.isCommanded()) {
                 if (this.construct.isCurrentAnimation(IDLE)) {
                     int chance = this.construct.getRandom().nextInt(108);
                     if (chance == 3) {
@@ -724,7 +741,7 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
 
         @Override
         public boolean canContinueToUse() {
-            if (this.construct.isHunkered() && this.construct.hurtTime <= 0 && this.construct.getTarget() == null && (this.construct.isStaying() || (this.construct.isGuardingArea() && this.construct.isWithinGuard(this.construct.blockPosition()))) && !this.construct.isPatrolling() && !this.construct.isCommanded()) {
+            if (this.construct.isHunkered() && this.construct.hurtTime <= 0 && this.construct.getTarget() == null && (this.construct.isStaying() || this.construct.isHunkerGuarding()) && !this.construct.isPatrolling() && !this.construct.isCommanded()) {
                 if (this.noveltyType == PEEK_TYPE) {
                     return this.noveltyTick < 63;
                 } else if (this.noveltyType == BORED_TYPE) {
@@ -797,7 +814,7 @@ public class FlameConstruct extends AbstractGolemServant implements IBreathing, 
                 if (this.construct.isCommanded()) {
                     return true;
                 }
-                if (!this.construct.isStaying() && !(this.construct.isGuardingArea() && this.construct.isWithinGuard(this.construct.blockPosition()))) {
+                if (!this.construct.isStaying() && !this.construct.isHunkerGuarding()) {
                     return true;
                 }
                 if (this.construct.getTarget() != null) {

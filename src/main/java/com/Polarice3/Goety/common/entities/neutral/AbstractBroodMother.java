@@ -1049,7 +1049,7 @@ public class AbstractBroodMother extends Summoned implements IAutoRideable, Play
                     pPlayer.swing(pHand);
                     return InteractionResult.SUCCESS;
                 }
-            } else if (!pPlayer.isCrouching()) {
+            } else if (!pPlayer.isCrouching() && pPlayer.getMainHandItem().isEmpty()) {
                 if (this.getFirstPassenger() != null && this.getFirstPassenger() != pPlayer){
                     this.getFirstPassenger().stopRiding();
                     return InteractionResult.SUCCESS;

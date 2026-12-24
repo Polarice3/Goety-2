@@ -300,6 +300,7 @@ public class ClientInitEvents {
         event.registerLayerDefinition(ModModelLayer.DAMNED, DamnedModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.DAMNED_HUMAN, DamnedModel::createHumanLayer);
         event.registerLayerDefinition(ModModelLayer.ILLAGER_SERVANT, IllagerServantModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayer.EXCAVATOR, ExcavatorModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.IMPERIAL_GUARD, ImperialGuardModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.VINDICATOR_CHEF, VindicatorChefModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.MOUNTAINEER, MountaineerModel::createBodyLayer);
@@ -322,6 +323,7 @@ public class ClientInitEvents {
         event.registerLayerDefinition(ModModelLayer.LEAPLEAF, LeapleafModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.MINISTROSITY, MinistrosityModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.FLAME_CONSTRUCT, FlameConstructModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayer.MUD_GOLEM, MudGolemModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.ICE_GOLEM, IceGolemModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.SQUALL_GOLEM, SquallGolemModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.REDSTONE_GOLEM, RedstoneGolemModel::createBodyLayer);
@@ -357,6 +359,7 @@ public class ClientInitEvents {
         event.registerLayerDefinition(ModModelLayer.DROWNED_NECROMANCER, DrownedNecromancerModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.WITHER_NECROMANCER, WitherNecromancerModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.VANGUARD, VanguardModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayer.VANGUARD_ORIGINAL, VanguardModel::createOriginalLayer);
         event.registerLayerDefinition(ModModelLayer.BLACKGUARD, BlackguardModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.ROGUEGUARD, RogueguardModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayer.WIGHT, WightModel::createBodyLayer);
@@ -706,6 +709,7 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.IMPERIAL_GUARD_SERVANT.get(), ImperialGuardRenderer::new);
         event.registerEntityRenderer(ModEntityType.PIKER_SERVANT.get(), PikerServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.SIGNALER_SERVANT.get(), SignalerServantRenderer::new);
+        event.registerEntityRenderer(ModEntityType.EXCAVATOR_SERVANT.get(), ExcavatorServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.VINDICATOR_SERVANT.get(), VindicatorServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.VINDICATOR_CHEF_SERVANT.get(), VindicatorChefServantRenderer::new);
         event.registerEntityRenderer(ModEntityType.MOUNTAINEER_SERVANT.get(), MountaineerServantRenderer::new);
@@ -750,6 +754,7 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.STONE_MINISTROSITY.get(), StoneMinistrosityRenderer::new);
         event.registerEntityRenderer(ModEntityType.REDSTONE_MINISTROSITY.get(), RedstoneMinistrosityRenderer::new);
         event.registerEntityRenderer(ModEntityType.FLAME_CONSTRUCT.get(), FlameConstructRenderer::new);
+        event.registerEntityRenderer(ModEntityType.MUD_GOLEM.get(), MudGolemRenderer::new);
         event.registerEntityRenderer(ModEntityType.ICE_GOLEM.get(), IceGolemRenderer::new);
         event.registerEntityRenderer(ModEntityType.SQUALL_GOLEM.get(), SquallGolemRenderer::new);
         event.registerEntityRenderer(ModEntityType.REDSTONE_GOLEM.get(), RedstoneGolemRenderer::new);

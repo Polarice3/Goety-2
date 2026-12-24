@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.WitherSkeleton;
@@ -175,4 +176,13 @@ public abstract class EntityMixin {
         }
     }
 
+    @Inject(method = "remove", at = @At(value = "HEAD"))
+    public void goetyRemove(Entity.RemovalReason reason, CallbackInfo callbackInfo) {
+        Entity entity = (Entity) (Object) this;
+        if (entity instanceof IOwned && entity instanceof Mob mob) {
+            if (reason.shouldDestroy()) {
+                ServantUtil.leaveAutoTeam(mob);
+            }
+        }
+    }
 }

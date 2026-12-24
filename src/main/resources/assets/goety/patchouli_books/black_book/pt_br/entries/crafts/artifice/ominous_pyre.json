@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A pira inspira $(l:goety:mutations/illager_servants)Neollagers$() leais a treinarem. Para ter o Neollager treinando em uma pira, simplesmente $(l:goety:focuses/command_focus)Comande$() / $(l:goety:focuses/order_focus)Ordene$() eles para ela. Se 'illagerServantAutoTrain' estiver ativado, simplesmente os mantenha perto de uma. Dependendo de seus arredores, assim como $(l:rituals/dark_altar)Altares$(), permitirá que o Neollager treine para um subtipo específico de Illager. Cada pira pode treinar apenas até 8 Illagers Treináveis."
+      "text": "A pira inspira $(l:goety:mutations/illager_servants)Neollagers$() leais a se treinarem. Para fazer o Neollager treinar em uma pira, simplesmente $(l:goety:focuses/command_focus)Comande$() / $(l:goety:focuses/order_focus)Ordene$() que ele vá até ela. Se 'illagerServantAutoTrain' estiver ativado, basta mantê-los perto de uma. Dependendo de seus arredores, assim como $(l:rituals/dark_altar)Altars$(), permitirá que o Neollager treine para um subtipo específico de Illager. Cada pira só pode treinar até 8 Illagers Treináveis."
     },
     {
       "type": "goety:ritual",
@@ -14,13 +14,13 @@
     {
       "type": "patchouli:text",
       "title": "Servos Saqueadores",
-      "text": "$(o)Nota: Neollagers treinam mais rapidamente em Servos Saqueadores$()$(br)Requisitos: $(li)Neollager $(li)2 Fenos/Blocos Alvo $(li)2 Abóboras Esculpidas $(li)16 Cercas de Madeira $(li)20 Lãs"
+      "text": "$(o)Nota: Neollagers treinam mais rápido para Servos Saqueadores$()$(br)Requisitos: $(li)Neollager $(li)2 Blocos de Feno/Alvo $(li)2 Abóboras Esculpidas $(li)16 Cercas de Madeira $(li)20 Lãs"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos da Guarda Imperial",
+      "title": "Servos Guardas Imperiais",
       "advancement": "goety:goety/read_front_scroll",
-      "text": "$(o)Nota: O dono deve ter lido o $(l:goety:rumors/desert)Pergaminho da Frente$()$()$(br)Requisitos: $(li)Servo Saqueador $(li)4 Estátuas Sinistras $(li)4 Estandartes $(li)4 Fenos/Blocos Alvo $(li)4 Mesas de Flecheiro $(li)2 Bigornas $(li)8 $(l:goety:crafts/stash_urn)Urnas de Reserva$()"
+      "text": "$(o)Nota: O dono deve ter lido o $(l:goety:rumors/desert)Pergaminho da Frente$()$()$(br)Requisitos: $(li)Servo Saqueador $(li)4 Estátuas Sinistras $(li)4 Estandartes $(li)4 Blocos de Feno/Alvo $(li)4 Mesas de Flecheiro $(li)2 Bigornas $(li)8 $(l:goety:crafts/stash_urn)Urnas de Esconderijo$()"
     },
     {
       "type": "patchouli:text",
@@ -35,70 +35,75 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Vingadores",
-      "text": "Requisitos: $(li)Neollager $(li)1 Estandarte $(li)64 Tábuas de Madeira $(li)60 Blocos de Tijolos (Qualquer) $(li)10 Muros $(li)10 Cercas $(li)2 Fornalhas $(li)1 Bancada de Trabalho"
+      "title": "Servos Escavadores",
+      "text": "Requisitos: $(li)Neollager $(li)4 Barris $(li)8 Blocos de Minério (Qualquer) $(li)4 Lanternas $(li)64 Blocos de Ardósia Profunda (Qualquer) $(li)2 Fornalhas $(li)1 Mesa de Trabalho $(li)1 Fogueira"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Vingadores Chefes",
-      "text": "Requisitos: $(li)Servo Vingadore $(li)4 Defumadores/Fornalhas $(li)16 Barris $(li)2 Bolos"
+      "title": "Servos Vingadores",
+      "text": "Requisitos: $(li)Neollager $(li)1 Estandarte $(li)64 Tábuas de Madeira $(li)60 Blocos de Tijolos (Qualquer) $(li)10 Muros $(li)10 Cercas $(li)2 Fornalhas $(li)1 Mesa de Trabalho"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Servos Vingadores Cozinheiros",
+      "text": "Requisitos: $(li)Servo Vingador $(li)4 Defumadores/Fornalhas $(li)16 Barris $(li)2 Bolos"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Montanheses",
-      "text": "$(o)Nota: Vingadores treinam mais rapidamente em Servos Montanheses$()$(br)Requisitos: $(li)Servo Vingadore $(li)A Pira deve estar em biomas com neve $(li)16 Cercas de Madeira $(li)20 Lãs $(li)8 Barris $(li)4 Sopradores de Vento Energizados"
+      "text": "$(o)Nota: Vingadores treinam mais rápido para Servos Montanheses$()$(br)Requisitos: $(li)Servo Vingador $(li)A pira deve estar em biomas com neve $(li)16 Cercas de Madeira $(li)20 Lãs $(li)8 Barris $(li)4 Sopradores de Vento Alimentados"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Esmagadores",
-      "text": "Requisitos: $(li)Servo Vingadore $(li)8 Altos-fornos $(li)2 Caldeirões de Lava $(li)2 Caldeirões de Água $(li)4 Bigornas $(li)1 Mesa de Ferraria"
+      "title": "Servos Trituradores",
+      "text": "Requisitos: $(li)Servo Vingador $(li)8 Altos-Fornos $(li)2 Caldeirões de Lava $(li)2 Caldeirões de Água $(li)4 Bigornas $(li)1 Mesa de Ferraria"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Guardas Reais",
       "advancement": "goety:goety/read_front_scroll",
-      "text": "$(o)Nota: O dono deve ter lido o $(l:goety:rumors/desert)Pergaminho da Frente$()$()$(br)Requisitos: $(li)Servo Vingadore $(li)4 Estátuas Sinistras $(li)16 Tapetes Reais/Gelados $(li)4 Estandartes $(li)4 Bigornas $(li)8 $(l:goety:crafts/stash_urn)Urnas de Reserva$()"
+      "text": "$(o)Nota: O dono deve ter lido o $(l:goety:rumors/desert)Pergaminho da Frente$()$()$(br)Requisitos: $(li)Servo Vingador $(li)4 Estátuas Sinistras $(li)16 Tapetes Reais/Gelados $(li)4 Estandartes $(li)4 Bigornas $(li)8 $(l:goety:crafts/stash_urn)Urnas de Esconderijo$()"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Invocadores",
-      "text": "Requisitos: $(li)Neollager Mágico $(li)32 Estantes de Livros/Poder de Encantamento $(li)16 Velas Acesas $(li)4 Cabeças $(li)4 Vasos com Plantas $(li)2 Estandartes $(li)4 $(l:goety:crafts/stash_urn)Urnas de Reserva$() $(li)1 Atril"
+      "text": "Requisitos: $(li)Neollager Mágico $(li)32 Estantes de Livros/Poder de Encantamento $(li)16 Velas Acesas $(li)4 Cabeças $(li)4 Vasos de Flores Cheios $(li)2 Estandartes $(li)4 $(l:goety:crafts/stash_urn)Urnas de Esconderijo$() $(li)1 Atril"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Encantadores",
-      "text": "Requisitos: $(li)Neollager Mágico $(li)64 Estantes de Livros/Poder de Encantamento $(li)2 Castiçais/Candelabros Acesos $(li)1 Atril $(li)1 Mesa de Encantamento $(li)4 $(l:goety:crafts/stash_urn)Urnas de Reserva$() $(li)4 Estantes Cinzeladas preenchidas com Livros Encantados"
+      "text": "Requisitos: $(li)Neollager Mágico $(li)64 Estantes de Livros/Poder de Encantamento $(li)2 Castiçais/Candelabros Acesos $(li)1 Atril $(li)1 Mesa de Encantamento $(li)4 $(l:goety:crafts/stash_urn)Urnas de Esconderijo$() $(li)4 Estantes de Livros Cinzeladas cheias de Livros Encantados"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Geomantes",
-      "text": "Requisitos: $(li)Neollager Mágico $(li)16 Blocos de Ametistas $(li)64 Blocos de Rocha Profunda $(li)16 $(l:goety:crafts/creeper_totem)Totens de Creeper$()"
+      "text": "Requisitos: $(li)Neollager Mágico $(li)16 Blocos de Ametista $(li)64 Blocos de Ardósia Profunda $(li)16 $(l:goety:crafts/creeper_totem)Totens de Creeper$()"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Iceologistas",
-      "text": "Requisitos: $(li)Neollager Mágico $(li)16 Gelo Azul $(li)64 Blocos de Neve $(li)4 $(l:goety:crafts/artifice/freezing_lamp)Lâmpadas Glaciais$()"
+      "title": "Servos Iceologers",
+      "text": "Requisitos: $(li)Neollager Mágico $(li)16 Gelo Azul $(li)64 Blocos de Neve $(li)4 $(l:goety:crafts/artifice/freezing_lamp)Lâmpadas Congelantes$()"
     },
     {
       "type": "patchouli:text",
       "title": "Servos Criologistas",
-      "text": "Requisitos: $(li)Servo Iceologista $(li)A Pira deve estar em biomas com neve $(li)16 Estantes de Livros/Poder de Encantamento $(li)32 Neve Pulverulenta $(li)16 $(l:goety:crafts/creeper_totem)Totens de Creeper$()"
+      "text": "Requisitos: $(li)Servo Iceologer $(li)A pira deve estar em biomas com neve $(li)16 Estantes de Livros/Poder de Encantamento $(li)32 Neve em Pó $(li)16 $(l:goety:crafts/creeper_totem)Totens de Creeper$()"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Xãmas",
+      "title": "Servos Xamãs",
       "advancement": "goety:goety/read_mistral_scroll",
-      "text": "Requisitos: $(li)Neollager Mágico $(li)64 Blocos de Mármore $(li)32 Blocos de Jade $(li)4 Blocos de Ouro Rebaixados"
+      "text": "Requisitos: $(li)Neollager Mágico $(li)64 Blocos de Mármore $(li)32 Blocos de Jade $(li)4 Blocos de Ouro Recuados"
     },
     {
       "type": "patchouli:text",
-      "title": "Servos Conjuradores da Tempestade",
+      "title": "Servos Conjuradores de Tempestade",
       "advancement": "goety:goety/read_mistral_scroll",
-      "text": "Requisitos: $(li)Geomante ou Invocador do Vento $(li)A Pira deve estar exposta a uma Tempestade $(li)32 Blocos de Cobre (Qualquer) $(li)64 Blocos de Tijolos (Qualquer) $(li)4 Para-raios"
+      "text": "Requisitos: $(li)Geomante ou Xamã $(li)A pira deve estar exposta a uma Tempestade $(li)32 Blocos de Cobre (Qualquer) $(li)64 Blocos de Tijolos (Qualquer) $(li)4 Para-raios"
     },
     {
       "type": "patchouli:text",
-      "text": "Para impedi-los de treinar, remova a Pira ou mova-os para mais de 10 blocos de distância dela. Se um Illager em treinamento estiver perto de Illagers nos quais eles estão se treinando para se tornar, eles treinarão mais rápido."
+      "text": "Para impedi-los de treinar, remova a Pira ou afaste-os mais de 10 blocos dela. Se um Illager em treinamento estiver perto de Illagers nos quais estão se tornando, eles treinarão mais rápido."
     }
   ],
   "extra_recipe_mappings": {

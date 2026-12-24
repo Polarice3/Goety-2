@@ -512,8 +512,8 @@ public class Heresiarch extends Cultist {
                 this.getMonolith().spawnMiniBossCool = MathHelper.minecraftDayToTicks(5);
                 try {
                     if (this.getTarget() != null) {
-                        if (this.tickCount % 20 == 0) {
-                            if (this.level.getRandom().nextInt(64) == 0) {
+                        if (this.tickCount % 100 == 0) {
+                            if (this.level.getRandom().nextInt(128) == 0) {
                                 int i = this.level.getEntitiesOfClass(Maverick.class, this.getMonolith().getBoundingBox().inflate(24.0D, 16.0D, 24.0D), livingEntity -> livingEntity.isAlive() && MobUtil.areAllies(livingEntity, this)).size();
                                 if (i < 8) {
                                     this.getMonolith().summonMavericks();

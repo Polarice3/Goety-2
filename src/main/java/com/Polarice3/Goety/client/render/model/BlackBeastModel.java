@@ -168,6 +168,7 @@ public class BlackBeastModel<T extends BlackBeast> extends HierarchicalModel<T> 
 		if (!entity.isSummoning() && !entity.isMeleeAttacking() && !entity.isDeadOrDying()){
 			this.animateHeadLookTarget(entity, netHeadYaw, headPitch);
 		}
+		this.animate(entity.introAnimationState, BlackBeastAnimations.INTRO, ageInTicks);
 		this.animate(entity.idleAnimationState, BlackBeastAnimations.IDLE, ageInTicks);
 		if (entity.canAnimateMove()) {
 			if (entity.isInWater()){

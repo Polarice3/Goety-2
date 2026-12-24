@@ -1,6 +1,7 @@
 package com.Polarice3.Goety.common.entities.ally.illager;
 
 import com.Polarice3.Goety.api.entities.ITrainable;
+import com.Polarice3.Goety.api.entities.ally.INotice;
 import com.Polarice3.Goety.api.entities.ally.illager.ICharmUser;
 import com.Polarice3.Goety.api.entities.ally.illager.ILooter;
 import com.Polarice3.Goety.api.items.magic.IMobCharm;
@@ -74,10 +75,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.Predicate;
 
-public abstract class AbstractIllagerServant extends RaiderServant implements ITrainable, ILooter, ICharmUser {
+public abstract class AbstractIllagerServant extends RaiderServant implements ITrainable, ILooter, ICharmUser, INotice {
     protected static final EntityDataAccessor<String> CURRENT_TRAIN = SynchedEntityData.defineId(AbstractIllagerServant.class, EntityDataSerializers.STRING);
     protected static final EntityDataAccessor<Optional<BlockPos>> TRAIN_POS = SynchedEntityData.defineId(AbstractIllagerServant.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     protected static final EntityDataAccessor<Optional<BlockPos>> STORED_TRAIN_POS = SynchedEntityData.defineId(AbstractIllagerServant.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    protected static final EntityDataAccessor<String> NOTICE = SynchedEntityData.defineId(AbstractIllagerServant.class, EntityDataSerializers.STRING);
     protected int trainTime;
     protected int trainCheck;
     protected int trainCompleted = 0;
@@ -136,6 +138,7 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
 
     protected void defineSynchedData() {
         super.defineSynchedData();
+        this.entityData.define(NOTICE, "");
         this.entityData.define(CURRENT_TRAIN, "None");
         this.entityData.define(TRAIN_POS, Optional.empty());
         this.entityData.define(STORED_TRAIN_POS, Optional.empty());
@@ -320,6 +323,14 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
     @Override
     public boolean canHaveWeapon() {
         return true;
+    }
+
+    public void setNotice(String notice) {
+        this.entityData.set(NOTICE, notice);
+    }
+
+    public String getNotice() {
+        return this.entityData.get(NOTICE);
     }
 
     protected void customServerAiStep() {
@@ -1364,6 +1375,7 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
         CROSSBOW_HOLD,
         CROSSBOW_CHARGE,
         CELEBRATING,
+        BREAKING,
         NEUTRAL;
     }
 }

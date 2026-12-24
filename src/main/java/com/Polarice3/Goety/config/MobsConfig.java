@@ -156,6 +156,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> VexTexture;
     public static final ForgeConfigSpec.ConfigValue<Boolean> PillagerServantTexture;
     public static final ForgeConfigSpec.ConfigValue<Boolean> PikerServantTexture;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> ExcavatorServantTexture;
     public static final ForgeConfigSpec.ConfigValue<Boolean> VindicatorServantTexture;
     public static final ForgeConfigSpec.ConfigValue<Boolean> MountaineerServantTexture;
     public static final ForgeConfigSpec.ConfigValue<Boolean> CrusherServantTexture;
@@ -237,6 +238,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> WildfireBlazingHelm;
     public static final ForgeConfigSpec.ConfigValue<Boolean> WildfireSummonsLife;
     public static final ForgeConfigSpec.ConfigValue<Boolean> BlackBeastDayStrength;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> BlackBeastDayTimeBase;
     public static final ForgeConfigSpec.ConfigValue<Boolean> BlackBeastChunkLoad;
     public static final ForgeConfigSpec.ConfigValue<Boolean> BlackBeastHowlingSoul;
     public static final ForgeConfigSpec.ConfigValue<Boolean> TramplerHostileConvert;
@@ -457,6 +459,8 @@ public class MobsConfig {
                         .define("pillagerServantTexture", true);
                 PikerServantTexture = BUILDER.comment("If Piker Servants have custom textures, Default: true")
                         .define("pikerServantTexture", true);
+                ExcavatorServantTexture = BUILDER.comment("If Excavator Servants have custom textures, Default: true")
+                        .define("excavatorServantTexture", true);
                 VindicatorServantTexture = BUILDER.comment("If Vindicator Servants have custom textures, Default: true")
                         .define("vindicatorServantTexture", true);
                 MountaineerServantTexture = BUILDER.comment("If Mountaineer Servants have custom textures, Default: true")
@@ -598,8 +602,10 @@ public class MobsConfig {
                     .defineInRange("naturalMinionHealTime", 1, 0, Integer.MAX_VALUE);
             NaturalMinionHealAmount = BUILDER.comment("How much Health Natural Servants heal, numerically, Default: 1.0")
                     .defineInRange("naturalMinionHealAmount", 1.0, 0.0, Double.MAX_VALUE);
-            BlackBeastDayStrength = BUILDER.comment("Whether Black Beasts gain buffs if total game time has gone long enough, Default: true")
+            BlackBeastDayStrength = BUILDER.comment("Whether Black Beasts gain buffs if they've existed long enough, Default: true")
                     .define("blackBeastDayStrength", true);
+            BlackBeastDayTimeBase = BUILDER.comment("If 'blackBeastDayStrength' is enabled, whether the time is based on how long they've existed or how many in-game days have past for them to gain buffs, Default: false")
+                    .define("blackBeastDayTimeBase", false);
             BlackBeastChunkLoad = BUILDER.comment("Whether Black Beasts chunk load areas around themselves and their target when hunting down with Taglock Kit, Default: true")
                     .define("blackBeastChunkLoad", true);
             BlackBeastHowlingSoul = BUILDER.comment("Whether owned Black Beasts drop Howling Soul, Default: true")

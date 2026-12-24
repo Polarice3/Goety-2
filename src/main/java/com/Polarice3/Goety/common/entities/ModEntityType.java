@@ -1157,6 +1157,12 @@ public class ModEntityType {
                     .sized(0.6F, 1.95F)
                     .clientTrackingRange(8));
 
+    public static final RegistryObject<EntityType<ExcavatorServant>> EXCAVATOR_SERVANT = register("excavator_servant",
+            EntityType.Builder.of(ExcavatorServant::new, MobCategory.MONSTER)
+                    .canSpawnFarFromPlayer()
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10));
+
     public static final RegistryObject<EntityType<VindicatorServant>> VINDICATOR_SERVANT = register("vindicator_servant",
             EntityType.Builder.of(VindicatorServant::new, MobCategory.MONSTER)
                     .canSpawnFarFromPlayer()
@@ -1393,6 +1399,11 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<FlameConstruct>> FLAME_CONSTRUCT = register("flame_construct",
             EntityType.Builder.of(FlameConstruct::new, MobCategory.MONSTER)
                     .fireImmune()
+                    .sized(0.75F, 1.1875F)
+                    .clientTrackingRange(10));
+
+    public static final RegistryObject<EntityType<MudGolem>> MUD_GOLEM = register("mud_golem",
+            EntityType.Builder.of(MudGolem::new, MobCategory.MONSTER)
                     .sized(0.75F, 1.1875F)
                     .clientTrackingRange(10));
 

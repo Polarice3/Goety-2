@@ -69,6 +69,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(nextID(), CActivateCurioKeyPacket.class, CActivateCurioKeyPacket::encode, CActivateCurioKeyPacket::decode, CActivateCurioKeyPacket::consume, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         INSTANCE.registerMessage(nextID(), CDismissServantsPacket.class, CDismissServantsPacket::encode, CDismissServantsPacket::decode, CDismissServantsPacket::consume, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         INSTANCE.registerMessage(nextID(), CBroomCollisionPacket.class, CBroomCollisionPacket::encode, CBroomCollisionPacket::decode, CBroomCollisionPacket::consume, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        INSTANCE.registerMessage(nextID(), CSetExcavationPlanPacket.class, CSetExcavationPlanPacket::encode, CSetExcavationPlanPacket::decode, CSetExcavationPlanPacket::consume, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         INSTANCE.registerMessage(nextID(), TotemDeathPacket.class, TotemDeathPacket::encode, TotemDeathPacket::decode, TotemDeathPacket::consume);
         INSTANCE.registerMessage(nextID(), SPlayPlayerSoundPacket.class, SPlayPlayerSoundPacket::encode, SPlayPlayerSoundPacket::decode, SPlayPlayerSoundPacket::consume);
         INSTANCE.registerMessage(nextID(), SPlayWorldSoundPacket.class, SPlayWorldSoundPacket::encode, SPlayWorldSoundPacket::decode, SPlayWorldSoundPacket::consume);
@@ -99,6 +100,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(nextID(), WBUpdatePacket.class, WBUpdatePacket::encode, WBUpdatePacket::decode, WBUpdatePacket::consume);
         INSTANCE.registerMessage(nextID(), SStaffParticlePacket.class, SStaffParticlePacket::encode, SStaffParticlePacket::decode, SStaffParticlePacket::consume);
         INSTANCE.registerMessage(nextID(), SSoulChangePacket.class, SSoulChangePacket::encode, SSoulChangePacket::decode, SSoulChangePacket::consume);
+        INSTANCE.registerMessage(nextID(), SStructureMusicPacket.class, SStructureMusicPacket::encode, SStructureMusicPacket::decode, SStructureMusicPacket::consume);
     }
 
     public static <MSG> void sendTo(Player player, MSG msg) {

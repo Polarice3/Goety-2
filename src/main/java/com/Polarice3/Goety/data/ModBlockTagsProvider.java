@@ -3,6 +3,7 @@ package com.Polarice3.Goety.data;
 import com.Polarice3.Goety.Goety;
 import com.Polarice3.Goety.common.blocks.ModBlocks;
 import com.Polarice3.Goety.common.blocks.PlushieBlock;
+import com.Polarice3.Goety.common.blocks.SculpturedStatueBlock;
 import com.Polarice3.Goety.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -28,11 +29,15 @@ public class ModBlockTagsProvider extends IntrinsicHolderTagsProvider<Block> {
     @Override
     protected void addTags(HolderLookup.Provider p_255894_) {
         Collection<Block> plushie = new ArrayList<>();
+        Collection<Block> statue = new ArrayList<>();
         Collection<Block> ominous = new ArrayList<>();
         ModBlocks.BLOCKS.getEntries().stream().map(RegistryObject::get).forEach(block ->
         {
             if (block instanceof PlushieBlock){
                 plushie.add(block);
+            }
+            if (block instanceof SculpturedStatueBlock){
+                statue.add(block);
             }
             if (block.getDescriptionId().contains("ominous_stone")) {
                 ominous.add(block);
@@ -41,6 +46,11 @@ public class ModBlockTagsProvider extends IntrinsicHolderTagsProvider<Block> {
         if (!plushie.isEmpty()){
             for (Block block : plushie){
                 this.tag(ModTags.Blocks.PLUSHIE).add(block).replace(false);
+            }
+        }
+        if (!statue.isEmpty()){
+            for (Block block : statue){
+                this.tag(ModTags.Blocks.SCULPTURED_STATUE).add(block).replace(false);
             }
         }
         if (!ominous.isEmpty()) {

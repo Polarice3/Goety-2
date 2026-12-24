@@ -196,6 +196,9 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> ImperialGuardServantToughness;
     public static final ForgeConfigSpec.ConfigValue<Double> ImperialGuardServantRangeDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> ImperialGuardServantShield;
+    public static final ForgeConfigSpec.ConfigValue<Double> ExcavatorServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> ExcavatorServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> ExcavatorServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> VindicatorServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> VindicatorServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> VindicatorServantDamage;
@@ -325,6 +328,10 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> FlameConstructArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> FlameConstructDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> FlameConstructFollowRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> MudGolemHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> MudGolemArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> MudGolemDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> MudGolemFollowRange;
     public static final ForgeConfigSpec.ConfigValue<Double> IceGolemHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> IceGolemArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> IceGolemDamage;
@@ -852,6 +859,14 @@ public class AttributesConfig {
                 ImperialGuardServantShield = BUILDER.comment("Initially, how many hits until Shield is broken, Default: 1")
                         .defineInRange("imperialGuardServantShield", 1, 1, Integer.MAX_VALUE);
                 BUILDER.pop();
+                BUILDER.push("Excavator Servant");
+                ExcavatorServantHealth = BUILDER.comment("How much Max Health Excavator Servants have, Default: 24.0")
+                        .defineInRange("excavatorServantHealth", 24.0, 1.0, Double.MAX_VALUE);
+                ExcavatorServantArmor = BUILDER.comment("How much natural armor points Excavator Servants have, Default: 0.0")
+                        .defineInRange("excavatorServantArmor", 0.0, 0.0, Double.MAX_VALUE);
+                ExcavatorServantDamage = BUILDER.comment("How much damage Excavator Servants deals, Default: 5.0")
+                        .defineInRange("excavatorServantDamage", 5.0, 1.0, Double.MAX_VALUE);
+                BUILDER.pop();
                 BUILDER.push("Vindicator Servant");
                 VindicatorServantHealth = BUILDER.comment("How much Max Health Vindicator Servants have, Default: 24.0")
                         .defineInRange("vindicatorServantHealth", 24.0, 1.0, Double.MAX_VALUE);
@@ -1211,6 +1226,16 @@ public class AttributesConfig {
                         .defineInRange("flameConstructDamage", 5.0, 1.0, Double.MAX_VALUE);
                 FlameConstructFollowRange = BUILDER.comment("How much following/detection range Flame Constructs have, Default: 10.0")
                         .defineInRange("flameConstructFollowRange", 10.0, 1.0, 2048.0);
+                BUILDER.pop();
+                BUILDER.push("Mud Golem");
+                MudGolemHealth = BUILDER.comment("How much Max Health Mud Golems have, Default: 12.0")
+                        .defineInRange("mudGolemHealth", 12.0, 1.0, Double.MAX_VALUE);
+                MudGolemArmor = BUILDER.comment("How much natural armor points Mud Golems have, Default: 0.0")
+                        .defineInRange("mudGolemArmor", 0.0, 0.0, Double.MAX_VALUE);
+                MudGolemDamage = BUILDER.comment("How much damage Mud Golems deals, Default: 3.0")
+                        .defineInRange("mudGolemDamage", 3.0, 1.0, Double.MAX_VALUE);
+                MudGolemFollowRange = BUILDER.comment("How much following/detection range Ice Golems have, Default: 16.0")
+                        .defineInRange("mudGolemFollowRange", 16.0, 1.0, 2048.0);
                 BUILDER.pop();
                 BUILDER.push("Ice Golem");
                 IceGolemHealth = BUILDER.comment("How much Max Health Ice Golems have, Default: 60.0")

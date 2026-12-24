@@ -555,9 +555,9 @@ public class GraveMonstrosityMold implements IMold {
     public boolean spawnServant(Player player, ItemStack stack, Level level, BlockPos blockPos){
         if (!level.isClientSide) {
             if (level.getBlockState(blockPos).is(ModBlocks.MONSTROUS_CORE.get())) {
-                if (SEHelper.getSoulsAmount(player, MobsConfig.MonstrositySoulCost.get())) {
+                if (SEHelper.getSoulsAmount(player, MobsConfig.MonstrositySoulCost.get()) || player.isCreative()) {
                     if (checkBlocks(level, blockPos)) {
-                        if (SEHelper.hasResearch(player, ResearchList.WARRED) && SEHelper.hasResearch(player, ResearchList.TERMINUS)) {
+                        if (SEHelper.hasResearch(player, ResearchList.HAUNTING) && SEHelper.hasResearch(player, ResearchList.TERMINUS)) {
                             if (conditionsMet(level, player)) {
                                 GraveMonstrosity monstrosity = ModEntityType.GRAVE_MONSTROSITY.get().create(level);
                                 if (monstrosity != null) {
@@ -568,7 +568,9 @@ public class GraveMonstrosityMold implements IMold {
                                         if (level instanceof ServerLevel serverLevel) {
                                             serverLevel.sendParticles(ModParticleTypes.MAGIC_RUNES.get(), monstrosity.getX(), monstrosity.getY() + 1.0F, monstrosity.getZ(), 0, 0.24F, 0.0F, 1.0F, 1.0);
                                         }
-                                        SEHelper.decreaseSoulsNoDiscount(player, MobsConfig.MonstrositySoulCost.get());
+                                        if (!player.isCreative()) {
+                                            SEHelper.decreaseSoulsNoDiscount(player, MobsConfig.MonstrositySoulCost.get());
+                                        }
                                         removeBlocks(level, blockPos);
                                         stack.shrink(1);
                                         if (player instanceof ServerPlayer serverPlayer) {

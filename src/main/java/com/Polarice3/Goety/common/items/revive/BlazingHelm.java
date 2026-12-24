@@ -56,6 +56,7 @@ public class BlazingHelm extends ReviveServantItem{
                         wildfire.lookAt(EntityAnchorArgument.Anchor.EYES, player.position());
                         if (level.addFreshEntity(wildfire)) {
                             wildfire.spawnAnim();
+                            wildfire.onConversion(target);
                             if (level instanceof ServerLevel serverLevel) {
                                 for (int i = 0; i < 8; ++i) {
                                     ServerParticleUtil.addParticlesAroundSelf(serverLevel, ModParticleTypes.BIG_FIRE.get(), wildfire);

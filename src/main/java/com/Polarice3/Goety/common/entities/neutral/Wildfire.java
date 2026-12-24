@@ -464,7 +464,7 @@ public class Wildfire extends Summoned {
             FlyingItem flyingItem = new FlyingItem(ModEntityType.FLYING_ITEM.get(), this.level, this.getX(), this.getY(), this.getZ());
             flyingItem.setOwner(this.getTrueOwner());
             flyingItem.setItem(itemStack);
-            flyingItem.setParticle(ModParticleTypes.SMALL_FIRE.get());
+            flyingItem.setParticle(ModParticleTypes.SMALL_FIRE_REVERSIBLE.get());
             flyingItem.setSecondsCool(ItemConfig.ReviveSecondsCool.get());
             this.level.addFreshEntity(flyingItem);
         }

@@ -5,8 +5,10 @@ import com.Polarice3.Goety.api.items.magic.ITotem;
 import com.Polarice3.Goety.common.items.handler.FocusBagItemHandler;
 import com.Polarice3.Goety.common.items.magic.FocusBag;
 import com.Polarice3.Goety.compat.curios.CuriosLoaded;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
@@ -109,5 +111,18 @@ public class TotemFinder {
             }
         }
         return foundStack;
+    }
+
+    public static ItemStack findTotemUndyingInTotemSlot(LivingEntity livingEntity){
+        if (CuriosLoaded.CURIOS.isLoaded()) {
+            return CuriosApi.getCuriosInventory(livingEntity)
+                    .resolve()
+                    .flatMap(curios -> curios.findCurios("totem")
+                            .stream()
+                            .map(SlotResult::stack)
+                            .filter(stack -> stack.is(Items.TOTEM_OF_UNDYING)).findFirst())
+                    .orElse(ItemStack.EMPTY);
+        }
+        return ItemStack.EMPTY;
     }
 }

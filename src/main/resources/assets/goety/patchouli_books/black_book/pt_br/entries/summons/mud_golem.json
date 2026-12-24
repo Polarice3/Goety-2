@@ -1,0 +1,37 @@
+{
+  "name": "Golems de Lama",
+  "icon": "minecraft:mud",
+  "category": "goety:summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Você construiu um golem que pode colher e plantar culturas nas fazendas próximas para você, além de fertilizar culturas quando recebe Farinha de Osso."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:mud_golem",
+      "scale": 0.5,
+      "text": "Conceito, modelo e textura por Caon"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goety:mud_golem",
+      "text": "Clique com o botão direito na Lama central com um Núcleo de Animação."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Eles podem ser reparados clicando com o botão direito neles com Lama. Também podem receber sementes e Farinha de Osso diretamente clicando com o botão direito neles com esses itens. Você também pode dar um chapéu a ele clicando com o botão direito com um Fardo de Feno, e removê-lo com tesoura."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "Interação com Baú",
+      "text": "Clicar com o botão direito em um Golem de Lama com uma Pedra da Orientação que leva a um Baú destrancado fará com que ele registre o baú como um contêiner válido para pegar sementes e farinha de osso, ou armazenar as hortas e sementes excedentes, quando estiverem por perto."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:raiding_chest",
+      "text": "Um Golem de Lama também pode usar este baú para depositar quaisquer hortas ou sementes excedentes e não pegar itens dele."
+    }
+  ]
+}

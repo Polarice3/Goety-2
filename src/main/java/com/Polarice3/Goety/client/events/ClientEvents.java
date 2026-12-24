@@ -7,6 +7,7 @@ import com.Polarice3.Goety.api.blocks.entities.ITrainingBlock;
 import com.Polarice3.Goety.api.blocks.entities.IWaystoneBlock;
 import com.Polarice3.Goety.api.entities.IEnchanter;
 import com.Polarice3.Goety.api.entities.IOwned;
+import com.Polarice3.Goety.api.entities.ally.INotice;
 import com.Polarice3.Goety.api.items.IPosHolder;
 import com.Polarice3.Goety.api.items.IShowOutlines;
 import com.Polarice3.Goety.api.items.magic.IWand;
@@ -56,6 +57,7 @@ import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.common.items.WaystoneItem;
 import com.Polarice3.Goety.common.items.curios.GloveItem;
 import com.Polarice3.Goety.common.items.curios.TargetingMonocleItem;
+import com.Polarice3.Goety.common.items.magic.ExcavationPlan;
 import com.Polarice3.Goety.common.items.magic.PatrolPlan;
 import com.Polarice3.Goety.common.magic.spells.abyss.PrismaBeamSpell;
 import com.Polarice3.Goety.common.magic.spells.abyss.WaterJetSpell;
@@ -95,12 +97,14 @@ import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -137,6 +141,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
+import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
@@ -293,8 +298,8 @@ public class ClientEvents {
                         playPreBossMusic(ModSounds.ENDERMAN_THEME_PRE.get(), ModSounds.ARENA_END.get(), wight, 0.75F, 1.0F, 64, true);
                     }
                     if ((MiscCapHelper.getMobTarget(livingEntity) instanceof Player)
-                    || (MiscCapHelper.getMobTarget(livingEntity) instanceof OwnableEntity ownable && ownable.getOwner() instanceof Player)
-                    || entity.getType().is(ModTags.EntityTypes.GLOBAL_MUSIC_BOSS)) {
+                            || (MiscCapHelper.getMobTarget(livingEntity) instanceof OwnableEntity ownable && ownable.getOwner() instanceof Player)
+                            || entity.getType().is(ModTags.EntityTypes.GLOBAL_MUSIC_BOSS)) {
                         if (entity instanceof Apostle apostle && !apostle.isNoAi()) {
                             playBossMusic(ModSounds.APOSTLE_THEME.get(), ModSounds.APOSTLE_THEME_POST.get(), apostle);
                         }
@@ -849,6 +854,7 @@ public class ClientEvents {
     }
 
     public static ColorUtil CUBE_COLOR = new ColorUtil(ChatFormatting.GOLD);
+    public static ColorUtil CUBE_COLOR_2 = new ColorUtil(ChatFormatting.LIGHT_PURPLE);
 
     @SubscribeEvent
     public static void RenderWorldLast(RenderLevelStageEvent event) {
@@ -892,6 +898,49 @@ public class ClientEvents {
                                     for (GlobalPos pos : PatrolPlan.getList(stack)) {
                                         if (pos.dimension() == world.dimension()) {
                                             renderCubes.put(pos.pos(), CUBE_COLOR);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (stack.getItem() instanceof ExcavationPlan) {
+                            if (stack.getTag() != null) {
+                                GlobalPos loc = ExcavationPlan.getPosition(stack);
+                                if (loc != null) {
+                                    if (loc.dimension() == world.dimension()) {
+                                        List<BlockPos> list = new ArrayList<>();
+                                        if (ExcavationPlan.getAreaRadius(stack.getTag()) > 0) {
+                                            ExcavationPlan.ExcavationMode mode = ExcavationPlan.getMode(stack.getTag());
+                                            int area = ExcavationPlan.sanitizeArea(ExcavationPlan.getAreaRadius(stack.getTag()), mode);
+                                            int radius = area / 2;
+                                            if (mode == ExcavationPlan.ExcavationMode.TUNNEL) {
+                                                Direction direction = ExcavationPlan.getDirection(stack.getTag());
+                                                if (direction == null || !direction.getAxis().isHorizontal()) {
+                                                    direction = Direction.NORTH;
+                                                }
+                                                Direction side = direction.getClockWise();
+                                                int height = Math.max(2, area);
+                                                for (int i = -radius; i <= radius; ++i) {
+                                                    for (int j = 0; j < height; ++j) {
+                                                        list.add(loc.pos().relative(side, i).above(j));
+                                                    }
+                                                }
+                                            } else {
+                                                for (int i = -radius; i <= radius; ++i) {
+                                                    for (int j = -radius; j <= radius; ++j) {
+                                                        list.add(loc.pos().offset(i, 0, j));
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (!list.isEmpty()) {
+                                            for (BlockPos blockPos : list) {
+                                                if (BlockFinder.samePos(loc.pos(), blockPos)) {
+                                                    renderCubes.put(blockPos, CUBE_COLOR);
+                                                } else {
+                                                    renderCubes.put(blockPos, CUBE_COLOR_2);
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -1095,6 +1144,53 @@ public class ClientEvents {
         RenderSystem.disableBlend();
         RenderSystem.setShaderTexture(0, CUSTOM_HEARTS);
     }
+
+    private static final Map<String, Optional<ResourceLocation>> ICON_CACHE = new HashMap<>();
+
+    @SubscribeEvent
+    public static void renderNotice(RenderLivingEvent.Post<?, ?> event) {
+        LivingEntity entity = event.getEntity();
+        if (entity instanceof INotice notice) {
+            String id = notice.getNotice();
+            if (id != null && !id.isEmpty() && Minecraft.renderNames()) {
+                Minecraft minecraft = Minecraft.getInstance();
+                if (minecraft.player != null && !entity.isInvisibleTo(minecraft.player)) {
+                    ResourceLocation texture = getIcon(id);
+                    if (texture != null) {
+                        EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
+                        if (dispatcher.distanceToSqr(entity) <= 4096.0D) {
+                            PoseStack poseStack = event.getPoseStack();
+                            poseStack.pushPose();
+                            poseStack.translate(0.0D, entity.getBbHeight() + 0.8D, 0.0D);
+                            poseStack.mulPose(dispatcher.cameraOrientation());
+                            poseStack.scale(-0.025F, -0.025F, 0.025F);
+
+                            Matrix4f pose = poseStack.last().pose();
+                            VertexConsumer consumer = event.getMultiBufferSource().getBuffer(ModRenderType.entityIcon(texture));
+                            consumer.vertex(pose, -5, 0, 0).uv(0, 0).endVertex();
+                            consumer.vertex(pose, -5, 10, 0).uv(0, 1).endVertex();
+                            consumer.vertex(pose, 5, 10, 0).uv(1, 1).endVertex();
+                            consumer.vertex(pose, 5, 0, 0).uv(1, 0).endVertex();
+
+                            poseStack.popPose();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static ResourceLocation getIcon(String id) {
+        return ICON_CACHE.computeIfAbsent(id, key -> {
+            ResourceLocation parsed = ResourceLocation.tryParse(key.indexOf(':') >= 0 ? key : Goety.MOD_ID + ":" + key);
+            if (parsed == null) {
+                Goety.LOGGER.warn("Invalid notice icon id: {}", key);
+                return Optional.empty();
+            }
+            return Optional.of(new ResourceLocation(parsed.getNamespace(), "textures/gui/icons/" + parsed.getPath() + ".png"));
+        }).orElse(null);
+    }
+
 
     private static boolean prevJumpBindState = false;
 

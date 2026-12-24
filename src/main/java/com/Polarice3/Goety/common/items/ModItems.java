@@ -149,6 +149,7 @@ public class ModItems {
     public static final RegistryObject<Item> TRANSFER_SCROLL = ITEMS.register("transfer_scroll", TransferScroll::new);
     public static final RegistryObject<Item> ARCA_COMPASS = ITEMS.register("arca_compass", ArcaCompassItem::new);
     public static final RegistryObject<Item> PATROL_PLAN = ITEMS.register("patrol_plan", PatrolPlan::new);
+    public static final RegistryObject<Item> EXCAVATION_PLAN = ITEMS.register("excavation_plan", ExcavationPlan::new);
     public static final RegistryObject<Item> GRIMOIRE_OF_GRUDGES = ITEMS.register("grimoire_of_grudges", GrudgeGrimoire::new);
     public static final RegistryObject<Item> GRIMOIRE_OF_GOODWILL = ITEMS.register("grimoire_of_goodwill", GoodwillGrimoire::new);
     public static final RegistryObject<Item> GRIMOIRE_OF_GROUNDING = ITEMS.register("grimoire_of_grounding", GroundGrimoire::new);

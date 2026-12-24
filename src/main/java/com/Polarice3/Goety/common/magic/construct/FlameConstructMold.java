@@ -1,6 +1,7 @@
 package com.Polarice3.Goety.common.magic.construct;
 
 import com.Polarice3.Goety.api.magic.IMold;
+import com.Polarice3.Goety.client.particles.ModParticleTypes;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.golem.FlameConstruct;
 import com.Polarice3.Goety.common.research.ResearchList;
@@ -43,6 +44,9 @@ public class FlameConstructMold implements IMold {
                                 construct.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(construct.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
                                 construct.moveTo((double) blockPos.getX() + 0.5D, (double) blockPos.below().getY() + 0.05D, (double) blockPos.getZ() + 0.5D, 0.0F, 0.0F);
                                 if (level.addFreshEntity(construct)) {
+                                    if (level instanceof ServerLevel serverLevel) {
+                                        serverLevel.sendParticles(ModParticleTypes.MAGIC_RUNES.get(), construct.getX(), construct.getY() + 1.0F, construct.getZ(), 0, 0.24F, 0.0F, 1.0F, 1.0);
+                                    }
                                     removeBlocks(level, blockPos);
                                     stack.shrink(1);
                                     if (player instanceof ServerPlayer serverPlayer) {

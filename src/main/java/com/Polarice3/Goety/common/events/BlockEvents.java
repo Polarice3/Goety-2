@@ -42,6 +42,7 @@ public class BlockEvents {
             if (mob.level.isClientSide) {
                 PlinthHooks.freezeClient(mob);
             }
+            PlinthHooks.holdStill(mob);
             event.setCanceled(true);
         } else if (mob.level.isClientSide) {
             PlinthHooks.thawClient(mob);

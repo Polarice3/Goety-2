@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "__comment": "blocks that Excavators cannot mine",
+  "values": [
+    "#goety:crypt_blocks",
+    "#goety:charnel_blocks",
+    "goety:arca",
+    "goety:lofty_chest",
+    "goety:reinforced_redstone_block",
+    "goety:monstrous_core",
+    "goety:void_spawner",
+    "goety:void_vault",
+    "goety:void_frame",
+    "goety:void_shrine",
+    "minecraft:barrier",
+    "minecraft:bedrock",
+    "minecraft:end_portal",
+    "minecraft:end_portal_frame",
+    "minecraft:end_gateway",
+    "minecraft:command_block",
+    "minecraft:repeating_command_block",
+    "minecraft:chain_command_block",
+    "minecraft:structure_block",
+    "minecraft:jigsaw",
+    "minecraft:moving_piston",
+    "minecraft:light",
+    "minecraft:reinforced_deepslate"
+  ]
+}

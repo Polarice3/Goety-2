@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.crafting;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonSyntaxException;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -29,16 +30,19 @@ public class CursedInfuserRecipeSerializer<T extends CursedInfuserRecipes> imple
             grim = GsonHelper.getAsBoolean(pJson, "grim");
         }
         if (!pJson.has("result")) {
-            throw new com.google.gson.JsonSyntaxException("Missing result, expected to find a string or object");
+            throw new JsonSyntaxException("Missing result, expected to find a string or object");
         }
         ItemStack itemstack;
         if (pJson.get("result").isJsonObject()) {
             itemstack = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(pJson, "result"));
         } else {
             String s1 = GsonHelper.getAsString(pJson, "result");
-            ResourceLocation resourcelocation = new ResourceLocation(s1);
+            ResourceLocation resourcelocation = ResourceLocation.tryParse(s1);
+            if (resourcelocation == null) {
+                throw new JsonSyntaxException("Invalid item id '" + s1 + "'");
+            }
             itemstack = new ItemStack(BuiltInRegistries.ITEM.getOptional(resourcelocation).orElseThrow(() -> {
-                return new IllegalStateException("Item: " + s1 + " does not exist");
+                return new JsonSyntaxException("Unknown item '" + s1 + "'");
             }));
         }
         int i = GsonHelper.getAsInt(pJson, "cookingTime", this.defaultCookingTime);

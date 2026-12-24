@@ -7,6 +7,7 @@ import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.config.MainConfig;
 import com.Polarice3.Goety.utils.CuriosFinder;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.Polarice3.Goety.utils.ModUUIDUtil;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
@@ -60,6 +62,13 @@ public class NecroGarbs extends SingleStackItem implements INamelessDyeable {
             }
 
             super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
+        }
+
+        @Override
+        public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext slotContext, UUID uuid, ItemStack stack) {
+            Multimap<Attribute, AttributeModifier> map = HashMultimap.create();
+            map.put(Attributes.ARMOR, new AttributeModifier(ModUUIDUtil.createUUID("item.goety.necro_crown.armor"), "Necro Crown Armor", 2.0F, AttributeModifier.Operation.ADDITION));
+            return map;
         }
     }
 

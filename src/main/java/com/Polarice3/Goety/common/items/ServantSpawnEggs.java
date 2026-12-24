@@ -238,6 +238,9 @@ public class ServantSpawnEggs {
     public static final RegistryObject<ServantSpawnEggItem> FLAME_CONSTRUCT_SPAWN_EGG = ITEMS.register("flame_construct_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.FLAME_CONSTRUCT, 0x878d99, 0x8c310d, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> MUD_GOLEM_SPAWN_EGG = ITEMS.register("mud_golem_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.MUD_GOLEM, 0xf5de5a, 0x2a201f, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> ICE_GOLEM_SPAWN_EGG = ITEMS.register("ice_golem_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.ICE_GOLEM, 0x22806a, 0x94daff, egg()));
 
@@ -300,6 +303,9 @@ public class ServantSpawnEggs {
 
     public static final RegistryObject<ServantSpawnEggItem> SIGNALER_SERVANT_SPAWN_EGG = ITEMS.register("signaler_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.SIGNALER_SERVANT, 0x32663c, 0x525858, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> EXCAVATOR_SERVANT_SPAWN_EGG = ITEMS.register("excavator_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.EXCAVATOR_SERVANT, 0x48374f, 0xffddab, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> VINDICATOR_SERVANT_SPAWN_EGG = ITEMS.register("vindicator_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.VINDICATOR_SERVANT, 0x959b9b, 0x32494e, egg()));

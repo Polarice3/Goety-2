@@ -27,6 +27,9 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -37,6 +40,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -59,6 +63,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.PathNavigationRegion;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
@@ -78,6 +83,7 @@ public class BlackBeast extends Summoned{
     private static final EntityDataAccessor<Boolean> DATA_INTERESTED_ID = SynchedEntityData.defineId(BlackBeast.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ANIM_STATE = SynchedEntityData.defineId(BlackBeast.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<Optional<UUID>> PREY_ID = SynchedEntityData.defineId(BlackBeast.class, EntityDataSerializers.OPTIONAL_UUID);
+    public static String INTRO = "intro";
     public static String IDLE = "idle";
     public static String ATTACK = "attack";
     public static String WALK = "walk";
@@ -89,6 +95,7 @@ public class BlackBeast extends Summoned{
     public boolean leftSwiped = true;
     private float interestedAngle;
     private float interestedAngleO;
+    private int introTick;
     private int invisibleCool;
     public int attackTick;
     public int summonTick;
@@ -98,10 +105,12 @@ public class BlackBeast extends Summoned{
     private int pathFindTick;
     public int isSittingDown;
     public int isStandingUp;
+    public long lifeAge;
     public int deathTime = 0;
     public float deathRotation = 0.0F;
     @Nullable
     public Path path;
+    public AnimationState introAnimationState = new AnimationState();
     public AnimationState idleAnimationState = new AnimationState();
     public AnimationState attackAnimationState = new AnimationState();
     public AnimationState walkAnimationState = new AnimationState();
@@ -164,21 +173,38 @@ public class BlackBeast extends Summoned{
         this.entityData.define(PREY_ID, Optional.empty());
     }
 
+    public Packet<ClientGamePacketListener> getAddEntityPacket() {
+        return new ClientboundAddEntityPacket(this, this.hasPose(Pose.EMERGING) ? 1 : 0);
+    }
+
+    public void recreateFromPacket(ClientboundAddEntityPacket p_219420_) {
+        super.recreateFromPacket(p_219420_);
+        if (p_219420_.getData() == 1) {
+            this.setPose(Pose.EMERGING);
+        }
+
+    }
+
     public void addAdditionalSaveData(CompoundTag pCompound) {
         super.addAdditionalSaveData(pCompound);
         if (this.getPreyId() != null) {
             pCompound.putUUID("Prey", this.getPreyId());
         }
+        pCompound.putInt("IntroTick", this.introTick);
         pCompound.putInt("InvisibleCool", this.invisibleCool);
         pCompound.putInt("SummonTick", this.summonTick);
         pCompound.putInt("SummonCool", this.summonCool);
         pCompound.putInt("HeadTick", this.headTick);
+        pCompound.putLong("LifeAge", this.lifeAge);
     }
 
     public void readAdditionalSaveData(CompoundTag pCompound) {
         super.readAdditionalSaveData(pCompound);
         if (pCompound.contains("Prey")) {
             this.setPreyId(pCompound.getUUID("Prey"));
+        }
+        if (pCompound.contains("IntroTick")) {
+            this.introTick = pCompound.getInt("IntroTick");
         }
         if (pCompound.contains("InvisibleCool")) {
             this.invisibleCool = pCompound.getInt("InvisibleCool");
@@ -191,6 +217,9 @@ public class BlackBeast extends Summoned{
         }
         if (pCompound.contains("HeadTick")){
             this.headTick = pCompound.getInt("HeadTick");
+        }
+        if (pCompound.contains("LifeAge")){
+            this.lifeAge = pCompound.getLong("LifeAge");
         }
     }
 
@@ -260,6 +289,8 @@ public class BlackBeast extends Summoned{
             return 7;
         } else if (Objects.equals(animation, "death")){
             return 8;
+        } else if (Objects.equals(animation, "intro")){
+            return 9;
         } else {
             return 0;
         }
@@ -320,6 +351,10 @@ public class BlackBeast extends Summoned{
                         this.deathAnimationState.start(this.tickCount);
                         this.stopMostAnimation(this.deathAnimationState);
                         break;
+                    case 9:
+                        this.introAnimationState.startIfStopped(this.tickCount);
+                        this.stopMostAnimation(this.introAnimationState);
+                        break;
                 }
             }
         }
@@ -329,6 +364,7 @@ public class BlackBeast extends Summoned{
 
     public List<AnimationState> getAnimations(){
         List<AnimationState> animationStates = new ArrayList<>();
+        animationStates.add(this.introAnimationState);
         animationStates.add(this.idleAnimationState);
         animationStates.add(this.attackAnimationState);
         animationStates.add(this.roarAnimationState);
@@ -354,7 +390,11 @@ public class BlackBeast extends Summoned{
     }
 
     protected boolean isImmobile() {
-        return super.isImmobile() || this.isSummoning();
+        return super.isImmobile() || this.isSummoning() || this.isActivating();
+    }
+
+    public boolean hasLineOfSight(Entity p_149755_) {
+        return !this.isActivating() && super.hasLineOfSight(p_149755_);
     }
 
     @Override
@@ -383,6 +423,30 @@ public class BlackBeast extends Summoned{
     @Override
     protected void playStepSound(BlockPos p_20135_, BlockState p_20136_) {
         this.playSound(ModSounds.BLACK_BEAST_STEP.get(), 0.15F, 1.0F);
+    }
+
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData, @Nullable CompoundTag pDataTag) {
+        if (pReason == MobSpawnType.MOB_SUMMONED || pReason == MobSpawnType.CONVERSION){
+            this.startIntro();
+        }
+        return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
+    }
+
+    @Override
+    public void onConversion(Entity originalEntity) {
+        this.startIntro();
+    }
+
+    public void startIntro() {
+        this.introTick = 0;
+        this.setPose(Pose.EMERGING);
+        this.getNavigation().stop();
+    }
+
+    private boolean isActivating() {
+        return this.hasPose(Pose.EMERGING);
     }
 
     public boolean isSummoning(){
@@ -517,11 +581,12 @@ public class BlackBeast extends Summoned{
                     if (!target.hasEffect(GoetyEffects.DOOM.get()) && target.canBeAffected(doom) && !MobUtil.isInSunlightNoRain(this)) {
                         int regenAmp = 2;
                         if (MobsConfig.BlackBeastDayStrength.get()) {
-                            if (this.level.dayTime() >= MathHelper.minecraftDayToTicks(50)) {
+                            long time = MobsConfig.BlackBeastDayTimeBase.get() ? this.level.dayTime() : this.lifeAge;
+                            if (time >= MathHelper.minecraftDayToTicks(50)) {
                                 regenAmp += 1;
                             }
 
-                            if (this.level.dayTime() >= MathHelper.minecraftDayToTicks(100)) {
+                            if (time >= MathHelper.minecraftDayToTicks(100)) {
                                 regenAmp += 1;
                             }
                         }
@@ -567,8 +632,19 @@ public class BlackBeast extends Summoned{
                 --this.happyCool;
             }
         }
+        if (this.hasPose(Pose.EMERGING)){
+            ++this.introTick;
+            this.setAnimationState(INTRO);
+            if (this.introTick == 10) {
+                this.playSound(ModSounds.BLACK_BEAST_ROAR.get(), this.getSoundVolume() + 3.0F, this.getVoicePitch() - 0.25F);
+            }
+            if (this.introTick > 40){
+                this.setPose(Pose.STANDING);
+            }
+        }
         if (!this.level.isClientSide()) {
-            if (!this.isDeadOrDying()) {
+            if (!this.isDeadOrDying() && !this.isActivating()) {
+                ++this.lifeAge;
                 if (!this.isMeleeAttacking() && !this.isSummoning()) {
                     if (this.isStaying()) {
                         this.isStandingUp = MathHelper.secondsToTicks(1);
@@ -604,15 +680,16 @@ public class BlackBeast extends Summoned{
                     }
                 }
                 if (MobsConfig.BlackBeastDayStrength.get()) {
+                    long time = MobsConfig.BlackBeastDayTimeBase.get() ? this.level.dayTime() : this.lifeAge;
                     int boostAmp = 1;
                     int resistAmp = 0;
 
-                    if (this.level.dayTime() >= MathHelper.minecraftDayToTicks(100)) {
+                    if (time >= MathHelper.minecraftDayToTicks(100)) {
                         boostAmp = 2;
                         resistAmp = 2;
                     }
 
-                    if (this.level.dayTime() >= MathHelper.minecraftDayToTicks(50) && !MobUtil.isInSunlightNoRain(this)) {
+                    if (time >= MathHelper.minecraftDayToTicks(50) && !MobUtil.isInSunlightNoRain(this)) {
                         this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20, boostAmp, false, false));
                         this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20, resistAmp, false, false));
                     }
@@ -693,12 +770,14 @@ public class BlackBeast extends Summoned{
             }
         }
 
-        boolean shouldCrouch = !this.level.getBlockState(this.blockPosition().above().relative(this.getDirection())).isAir() && this.level.getBlockState(this.blockPosition().relative(this.getDirection())).isAir();
+        if (!this.isActivating()) {
+            boolean shouldCrouch = !this.level.getBlockState(this.blockPosition().above().relative(this.getDirection())).isAir() && this.level.getBlockState(this.blockPosition().relative(this.getDirection())).isAir();
 
-        if (!shouldCrouch && !this.isInWall()) {
-            this.setPose(Pose.STANDING);
-        } else {
-            this.setPose(Pose.CROUCHING);
+            if (!shouldCrouch && !this.isInWall()) {
+                this.setPose(Pose.STANDING);
+            } else {
+                this.setPose(Pose.CROUCHING);
+            }
         }
     }
 

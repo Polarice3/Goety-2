@@ -1020,6 +1020,10 @@ public class MobUtil {
                         releaseAllPois(villager);
                     }
 
+                    if (newEntity instanceof IOwned owned) {
+                        owned.onConversion(originalEntity);
+                    }
+
                     originalMob.level.addFreshEntity(newEntity);
                     if (originalMob.isPassenger()) {
                         Entity entity = originalMob.getVehicle();

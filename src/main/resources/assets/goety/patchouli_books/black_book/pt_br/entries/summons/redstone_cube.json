@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Usando um $(l:crafts/cores)Núcleo de Animação$(), você pode animar um Bloco de Redstone em um servo leal. O Cubo é imune a chamas e lava e atacará qualquer inimigo que detectar."
+      "text": "Usando um $(l:crafts/cores)Núcleo de Animação$(), você é capaz de animar um Bloco de Redstone em um servo leal. O Cubo é imune ao fogo e a lava e dará cabeçadas em qualquer inimigo que detectar."
     },
     {
       "type": "patchouli:entity",
@@ -14,7 +14,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O cubo também possui uma habilidade útil para mineração. Clicar nele com um minério, metal ou bloco minerável enquanto agachado fará com que ele o detecte, brilhando em amarelo quando estiver próximo ao bloco registrado. Clique nele com a mão vazia enquanto agachado para cancelar o registro."
+      "text": "Há também outra característica do cubo que o torna imensamente útil para mineração. Clicar com o botão direito enquanto agacha com um minério, metal ou bloco minerável com picareta fará com que ele o registre, o que o fará começar a brilhar em amarelo quanto mais perto estiver daquele bloco específico. Clique com o botão direito enquanto agacha com a mão vazia para desregistrar o bloco."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cubos de Redstone podem fazer parte de um $(l:goety:mutations/illager_servants)grupo de ataque$(), embora não possam ser líderes."
     }
   ]
 }

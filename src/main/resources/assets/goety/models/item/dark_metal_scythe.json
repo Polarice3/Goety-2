@@ -1,6 +1,24 @@
 {
-  "parent": "goety:item/scythe",
-  "textures": {
-    "layer0": "goety:item/dark_scythe"
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "goety:item/scythe",
+    "textures": {
+      "layer0": "goety:item/dark_scythe"
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "item/generated",
+      "textures": {
+        "layer0": "goety:item/dark_scythe_inventory"
+      }
+    },
+    "fixed": {
+      "parent": "item/generated",
+      "textures": {
+        "layer0": "goety:item/dark_scythe_inventory"
+      }
+    }
   }
 }

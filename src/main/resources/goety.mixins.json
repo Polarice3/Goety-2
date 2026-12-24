@@ -15,6 +15,7 @@
     "CampfireBlockMixin",
     "ChorusFlowerBlockMixin",
     "ChorusPlantBlockMixin",
+    "CompoundContainerAccessor",
     "EnchantmentHelperMixin",
     "EnchantRandomlyFunctionMixin",
     "EnderDragonMixin",
@@ -22,6 +23,7 @@
     "FireBlockAccessor",
     "FlowingFluidMixin",
     "FrogMixin",
+    "HopperBlockEntityMixin",
     "ItemEntityMixin",
     "LevelMixin",
     "LivingEntityAccessor",
@@ -37,8 +39,11 @@
     "SlimePredicateMixin",
     "StructureProcessorAccessor",
     "StructureTemplateMixin",
+    "TadpoleAccessor",
     "VillagerMixin",
     "WitherBossMixin",
+    "compat.InvWrapperMixin",
+    "compat.SidedInvWrapperMixin",
     "compat.SiphonEnchantmentMixin"
   ],
   "injectors": {
@@ -54,8 +59,12 @@
     "LocalPlayerMixin",
     "MinecraftMixin",
     "MouseHandlerMixin",
+    "MusicManagerAccessor",
+    "MusicManagerMixin",
     "PlayerRendererAccessor",
     "ScreenEffectRendererMixin",
+    "SoundEngineAccessor",
+    "SoundManagerAccessor",
     "SpinAttackEffectLayerMixin"
   ]
 }

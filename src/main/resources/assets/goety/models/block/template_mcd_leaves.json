@@ -6,6 +6,7 @@
 		"2": "#leaves",
 		"particle": "#leaves"
 	},
+	"ambientocclusion": false,
 	"render_type": "cutout",
 	"elements": [
 		{

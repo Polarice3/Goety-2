@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#goety:charnel_stone",
+    "goety:charnel_stone_slab",
+    "goety:charnel_stone_stairs",
+    "goety:charnel_stone_polished_slab",
+    "goety:charnel_stone_polished_stairs",
+    "goety:charnel_stone_polished_wall",
+    "goety:charnel_brick_slab",
+    "goety:charnel_brick_stairs",
+    "goety:charnel_brick_wall",
+    "goety:charnel_tile_slab",
+    "goety:charnel_tile_stairs",
+    "goety:charnel_tile_wall",
+    "goety:cracked_charnel_tiles",
+    "goety:charnel_plinth",
+    "goety:cracked_charnel_plinth",
+    "goety:charnel_pillar",
+    "goety:chiseled_charnel_pillar",
+    "goety:charnel_lamp"
+  ]
+}

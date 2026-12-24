@@ -1,7 +1,9 @@
 package com.Polarice3.Goety.common.entities.neutral;
 
 import com.Polarice3.Goety.api.entities.IOwned;
+import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.utils.EntityFinder;
+import com.Polarice3.Goety.utils.ServantUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -191,4 +193,13 @@ public class VampireBat extends Bat implements IOwned {
         }
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level.isClientSide) {
+            if (this.tickCount % 20 == 0) {
+                ServantUtil.syncTeam(this, this.getTrueOwner(), this.getOwnerId() == null || this.hasEffect(GoetyEffects.WILD_RAGE.get()));
+            }
+        }
+    }
 }

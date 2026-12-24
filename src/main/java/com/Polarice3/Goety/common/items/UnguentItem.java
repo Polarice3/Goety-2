@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UnguentItem extends Item {
-    public List<MobEffectInstance> instances = new ArrayList<>();
+    public List<MobEffectInstance> instances;
 
     public UnguentItem(MobEffectInstance... instances) {
         this(List.of(instances));
@@ -30,7 +30,7 @@ public class UnguentItem extends Item {
 
     public UnguentItem(Properties properties, List<MobEffectInstance> instances) {
         super(properties);
-        this.instances = instances;
+        this.instances = new ArrayList<>(instances);
     }
 
     public UnguentItem addEffect(MobEffectInstance instance) {
@@ -48,7 +48,7 @@ public class UnguentItem extends Item {
         if (!p_41349_.isClientSide) {
             if (!this.instances.isEmpty()) {
                 for (MobEffectInstance instance : this.instances) {
-                    p_41350_.addEffect(instance);
+                    p_41350_.addEffect(new MobEffectInstance(instance));
                 }
             }
         }

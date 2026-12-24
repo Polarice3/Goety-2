@@ -84,6 +84,14 @@ public class ModIllagerType implements ITrainIllager {
                 && checker.hasBlocks(blockState -> blockState.getBlock() instanceof BedBlock, 4)
                 && checker.hasBlocks(blockState -> blockState.getBlock() instanceof BarrelBlock, 4)) {
             return ModEntityType.SIGNALER_SERVANT.get();
+        } else if (checker.hasBlocks(blockState -> blockState.getBlock() instanceof BarrelBlock, 4)
+                && checker.hasBlocks(blockState -> blockState.is(Tags.Blocks.ORES), 8)
+                && checker.hasBlocks(blockState -> blockState.getBlock() instanceof LanternBlock, 4)
+                && checker.hasBlocks(blockState -> blockState.getBlock().getDescriptionId().contains("deepslate"), 64)
+                && checker.hasBlocks(blockState -> blockState.getBlock() instanceof FurnaceBlock || blockState.getBlock() instanceof BlastFurnaceBlock, 2)
+                && checker.hasBlocks(blockState -> blockState.getBlock() instanceof CraftingTableBlock || blockState.is(ModTags.Blocks.CRAFTING_TABLE), 1)
+                && checker.hasBlocks(blockState -> blockState.getBlock() instanceof CampfireBlock, 1)){
+            return ModEntityType.EXCAVATOR_SERVANT.get();
         } else if (checker.hasBlocks(blockState -> blockState.is(BlockTags.BANNERS), 1)
                 && checker.hasBlocks(blockState -> blockState.is(BlockTags.PLANKS), 64)
                 && checker.hasBlocks(blockState -> blockState.getBlock().getDescriptionId().contains("bricks"), 60)

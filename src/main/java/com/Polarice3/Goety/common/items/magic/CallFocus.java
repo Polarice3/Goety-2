@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.items.magic;
 
 import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.api.entities.ally.IServant;
+import com.Polarice3.Goety.api.magic.ISummonSpell;
 import com.Polarice3.Goety.common.events.ArcaTeleporter;
 import com.Polarice3.Goety.common.magic.ModSpells;
 import com.Polarice3.Goety.common.network.ModNetwork;
@@ -10,6 +11,7 @@ import com.Polarice3.Goety.common.network.server.SPlayWorldSoundPacket;
 import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.Polarice3.Goety.utils.ServerParticleUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -102,7 +104,7 @@ public class CallFocus extends MagicFocus{
                     if (!livingEntity.isDeadOrDying()) {
                         BlockPos blockPos = BlockFinder.SummonRadius(player.blockPosition(), livingEntity, serverLevel);
                         if (livingEntity.level.dimension() == player.level.dimension()) {
-                            net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(livingEntity, blockPos.getX(), blockPos.getY(), blockPos.getZ());
+                            net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(livingEntity, blockPos.getX() + 0.5D, blockPos.getY(), blockPos.getZ() + 0.5D);
                             if (event.isCanceled()) {
                                 return;
                             }
@@ -116,16 +118,20 @@ public class CallFocus extends MagicFocus{
                             if (livingEntity instanceof IServant servant){
                                 servant.setFollowing();
                             }
+                            ServerParticleUtil.summonUndeadParticles(serverLevel, livingEntity, ISummonSpell.VOID_SUMMON, 0xcc00fa, 0xe079fa);
                         } else if (player.getServer() != null) {
                             ServerLevel serverWorld = player.getServer().getLevel(player.level.dimension());
                             if (serverWorld != null) {
                                 blockPos = BlockFinder.SummonRadius(player.blockPosition(), livingEntity, serverWorld);
-                                Vec3 vec3 = new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ());
-                                net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(livingEntity, blockPos.getX(), blockPos.getY(), blockPos.getZ());
+                                Vec3 vec3 = new Vec3(blockPos.getX() + 0.5D, blockPos.getY(), blockPos.getZ() + 0.5D);
+                                net.minecraftforge.event.entity.EntityTeleportEvent.EnderEntity event = net.minecraftforge.event.ForgeEventFactory.onEnderTeleport(livingEntity, blockPos.getX() + 0.5D, blockPos.getY(), blockPos.getZ() + 0.5D);
                                 if (event.isCanceled()) {
                                     return;
                                 }
-                                livingEntity.changeDimension(serverWorld, new ArcaTeleporter(vec3));
+                                if (!(livingEntity.changeDimension(serverWorld, new ArcaTeleporter(vec3)) instanceof LivingEntity moved)) {
+                                    return;
+                                }
+                                livingEntity = moved;
                                 livingEntity.teleportTo(event.getTargetX(), event.getTargetY(), event.getTargetZ());
                                 MobUtil.moveDownToGround(livingEntity);
                                 ModNetwork.sendToALL(new SPlayWorldSoundPacket(player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F));
@@ -135,6 +141,7 @@ public class CallFocus extends MagicFocus{
                                 if (livingEntity instanceof IServant servant){
                                     servant.setFollowing();
                                 }
+                                ServerParticleUtil.summonUndeadParticles(serverLevel, livingEntity, ISummonSpell.VOID_SUMMON, 0xcc00fa, 0xe079fa);
                             }
                         }
                     }

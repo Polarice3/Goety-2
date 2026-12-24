@@ -19,6 +19,7 @@ public enum GolemType implements net.minecraftforge.common.IExtensibleEnum {
     NONE(null, null),
     WHISPERER(Blocks.MOSS_BLOCK::defaultBlockState, new WhispererMold()),
     LEAPLEAF(ModBlocks.OVERGROWN_ROOTS.get()::defaultBlockState, new LeapleafMold()),
+    MUD_GOLEM(Blocks.MUD::defaultBlockState, new MudGolemMold()),
     FLAME_CONSTRUCT(Blocks.MAGMA_BLOCK::defaultBlockState, new FlameConstructMold()),
     GRAVE_CUBE(Blocks.BONE_BLOCK::defaultBlockState, new GraveCubeMold()),
     ICE_GOLEM(Blocks.BLUE_ICE::defaultBlockState, new IceGolemMold()),

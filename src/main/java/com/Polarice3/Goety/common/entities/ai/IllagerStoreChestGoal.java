@@ -10,7 +10,7 @@ public abstract class IllagerStoreChestGoal<T extends RaiderServant & ILooter> e
     }
 
     protected boolean findNearestBlock() {
-        if (this.illager.getDumpChestPos() != null) {
+        if (this.hasDumpChest() && this.illager.getDumpChestPos() != null) {
             this.blockPos = this.illager.getDumpChestPos();
             if (this.blockPos != null){
                 return this.illager.distanceToSqr(this.blockPos.getX() + 0.5F, this.blockPos.getY() + 0.5F, this.blockPos.getZ() + 0.5F) <= Mth.square(this.searchRange);

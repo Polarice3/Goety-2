@@ -22,6 +22,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.*;
 
@@ -77,7 +78,7 @@ public interface IPoise {
                                 increase += 32;
                             } else if (itemStack.is(ModTags.Items.GLAIVES) || livingDirect instanceof VanguardServant) {
                                 increase += 25;
-                            } else if (itemStack.is(ModTags.Items.CLAWS) || livingDirect instanceof BlackWolf || livingDirect instanceof BlackBeast) {
+                            } else if (itemStack.is(ModTags.Items.CLAWS) || livingDirect instanceof Wolf || livingDirect instanceof BlackWolf || livingDirect instanceof BlackBeast) {
                                 increase += 13;
                             } else if (itemStack.is(ModTags.Items.HAMMERS) || itemStack.getItem() instanceof HammerItem || livingDirect instanceof Crusher || livingDirect instanceof CrusherServant) {
                                 increase += 34;

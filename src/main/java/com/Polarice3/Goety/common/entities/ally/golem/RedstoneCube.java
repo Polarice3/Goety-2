@@ -47,7 +47,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
-public class RedstoneCube extends AbstractGolemServant{
+public class RedstoneCube extends RaiderGolemServant{
     private static final EntityDataAccessor<Integer> ANIM_STATE = SynchedEntityData.defineId(RedstoneCube.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(RedstoneCube.class, EntityDataSerializers.BYTE);
     public static String IDLE = "idle";
@@ -68,8 +68,7 @@ public class RedstoneCube extends AbstractGolemServant{
         this.setPathfindingMalus(BlockPathTypes.DAMAGE_FIRE, 0.0F);
     }
 
-    protected void registerGoals() {
-        super.registerGoals();
+    public void miscGoal() {
         this.goalSelector.addGoal(8, new SeekBlockGoal(this));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
@@ -416,7 +415,7 @@ public class RedstoneCube extends AbstractGolemServant{
         return InteractionResult.PASS;
     }
 
-    public static class SeekBlockGoal extends WanderGoal<RedstoneCube> {
+    public static class SeekBlockGoal extends RaiderWanderGoal<RedstoneCube> {
         private final RedstoneCube redstoneCube;
 
         public SeekBlockGoal(RedstoneCube cube){

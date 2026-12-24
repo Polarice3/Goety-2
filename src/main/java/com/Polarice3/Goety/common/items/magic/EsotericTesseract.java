@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.items.magic;
 
 import com.Polarice3.Goety.api.entities.ally.IServant;
 import com.Polarice3.Goety.api.items.IPersist;
+import com.Polarice3.Goety.api.magic.ISummonSpell;
 import com.Polarice3.Goety.common.network.ModNetwork;
 import com.Polarice3.Goety.common.network.server.SPlayPlayerSoundPacket;
 import com.Polarice3.Goety.config.ItemConfig;
@@ -13,7 +14,6 @@ import com.Polarice3.Goety.utils.ServerParticleUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -391,7 +391,7 @@ public class EsotericTesseract extends Item implements IPersist {
                                 if (servant instanceof IServant servant1) {
                                     servant1.setFollowing();
                                 }
-                                ServerParticleUtil.addParticlesAroundMiddleSelf(serverLevel, ParticleTypes.PORTAL, servant);
+                                ServerParticleUtil.summonUndeadParticles(serverLevel, servant, ISummonSpell.VOID_SUMMON, 0xcc00fa, 0xe079fa);
                             }
                             if (!stack.isEmpty()) {
                                 stack.getTag().remove(tagInfo);

@@ -1,0 +1,46 @@
+{
+  "name": "Escavadores",
+  "icon": "minecraft:iron_pickaxe",
+  "category": "goety:mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Armados com Picaretas, estes $(l:goety:mutations/illager_servants)Illagers$() estão prontos para minerar os recursos da terra."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Escavadores só começarão a escavar após preencher um Plano de Escavação e clicar com o botão direito neles com o Plano. Se o Escavador for um $(l:goety:mutations/illager_servants#captain)capitão$(), ele chamará Escavadores próximos para se juntar à escavação também. Eles também param de escavar quando sua postura de movimento muda ou quando alcançam a bedrock ou a borda do mundo."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:excavation_plan",
+      "text": "Clique com o botão direito no chão ou na parede para começar o planejamento. Clique com o botão direito enquanto agacha para limpá-lo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "O plano pode ser definido como modo Pedreira ou Túnel, o que faz os Escavadores minerarem para baixo ou em uma direção, com o raio de área ditando o tamanho do túnel ou pedreira quadrado e a profundidade ditando até onde para baixo ou em uma direção a escavação vai. Ao quebrar blocos, sua picareta se desgasta lentamente."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:chest",
+      "title": "Interação com Baú",
+      "text": "$(l:goety:mutations/illager_servants#chest)Assim como outros Illagers$(), quando vinculados a um baú, eles despejarão os blocos que coletaram quando seu inventário estiver cheio ou se sua escavação tiver terminado, ou quando pegarem uma nova picareta, se houver, quando a atual quebrar. Como outros Illagers, eles não pegarão nenhum item de Baús de Saque."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Eles podem parar de escavar e ficar ociosos durante uma escavação ativa se não estiverem segurando uma picareta, estiverem esperando que um dos outros Escavadores volte ao local se estiverem em grupo, seu inventário estiver cheio e eles não estiverem vinculados a um baú válido ou seu baú estiver cheio ou estiverem presos tentando alcançar seu baú."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fique avisado, a navegação deles não é ótima, então espere alguns contratempos enquanto tentam alcançar seu local de escavação designado, especialmente ao criar novos perto de locais antigos. Felizmente, eles, milagrosamente, eventualmente alcançarão seu destino após correr pela área ou ficarem presos em um lugar por um tempo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Assim como prisioneiros, o manuseio deles de picaretas não é tão bom quanto o seu ou de outros de sua espécie, pois sua picareta perde durabilidade no processo de quebrar um bloco muito duro. Ao terminar ou parar uma escavação, o Escavador líder terá um ícone de relatório acima da cabeça; clique com o botão direito nele para obter o relatório de como sua escavação terminou."
+    }
+  ]
+}

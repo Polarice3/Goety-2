@@ -24,6 +24,7 @@ public class PatchouliIntegration implements ICompatable {
         PatchouliAPI.get().registerMultiblock(Goety.location("whisperer"), WHISPERER.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("leapleaf"), LEAPLEAF.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("flame_construct"), FLAME_CONSTRUCT.get());
+        PatchouliAPI.get().registerMultiblock(Goety.location("mud_golem"), MUD_GOLEM.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("ice_golem"), ICE_GOLEM.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("squall_golem"), SQUALL_GOLEM.get());
         PatchouliAPI.get().registerMultiblock(Goety.location("redstone_golem"), REDSTONE_GOLEM.get());
@@ -119,6 +120,20 @@ public class PatchouliIntegration implements ICompatable {
                 'B', brazier,
                 'D', deepslate,
                 '0', magma
+        );
+    });
+
+    public static final Supplier<IMultiblock> MUD_GOLEM = Suppliers.memoize(() -> {
+        IStateMatcher mud = PatchouliAPI.get().predicateMatcher(Blocks.MUD,
+                state -> state.is(Blocks.MUD));
+        return PatchouliAPI.get().makeMultiblock(
+                new String[][] {
+                        {
+                                "M0M"
+                        }
+                },
+                'M', mud,
+                '0', mud
         );
     });
 

@@ -1,15 +1,13 @@
 package com.Polarice3.Goety.common.entities.hostile;
 
+import com.Polarice3.Goety.api.magic.ISummonSpell;
 import com.Polarice3.Goety.common.blocks.ModBlocks;
 import com.Polarice3.Goety.common.entities.neutral.AbstractNecromancer;
 import com.Polarice3.Goety.common.entities.neutral.AbstractWitherNecromancer;
 import com.Polarice3.Goety.common.network.ModServerBossInfo;
 import com.Polarice3.Goety.compat.iron.IronLoaded;
 import com.Polarice3.Goety.config.MainConfig;
-import com.Polarice3.Goety.utils.MathHelper;
-import com.Polarice3.Goety.utils.MiscCapHelper;
-import com.Polarice3.Goety.utils.MobUtil;
-import com.Polarice3.Goety.utils.ModLootTables;
+import com.Polarice3.Goety.utils.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -150,7 +148,7 @@ public class WitherNecromancer extends AbstractWitherNecromancer implements Enem
                 ally.teleportTo(blockPos.getX() + 0.5D, blockPos.getY(), blockPos.getZ() + 0.5D);
                 ally.getNavigation().stop();
                 ally.resetFallDistance();
-                this.callParticles(serverLevel, ally);
+                ServerParticleUtil.summonUndeadParticles(serverLevel, ally, ISummonSpell.DEFAULT_SUMMON, 0x17b0e0, 0xffffff);
             }
         }
         return true;

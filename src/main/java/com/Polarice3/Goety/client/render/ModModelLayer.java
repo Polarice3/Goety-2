@@ -63,6 +63,7 @@ public class ModModelLayer {
     public static final ModelLayerLocation DAMNED = register("damned");
     public static final ModelLayerLocation DAMNED_HUMAN = register("damned_human");
     public static final ModelLayerLocation ILLAGER_SERVANT = register("illager_servant");
+    public static final ModelLayerLocation EXCAVATOR = register("excavator");
     public static final ModelLayerLocation IMPERIAL_GUARD = register("imperial_guard");
     public static final ModelLayerLocation VINDICATOR_CHEF = register("vindicator_chef");
     public static final ModelLayerLocation MOUNTAINEER = register("mountaineer");
@@ -84,6 +85,7 @@ public class ModModelLayer {
     public static final ModelLayerLocation LEAPLEAF = register("leapleaf");
     public static final ModelLayerLocation MINISTROSITY = register("ministrosity");
     public static final ModelLayerLocation FLAME_CONSTRUCT = register("flame_construct");
+    public static final ModelLayerLocation MUD_GOLEM = register("mud_golem");
     public static final ModelLayerLocation ICE_GOLEM = register("ice_golem");
     public static final ModelLayerLocation SQUALL_GOLEM = register("squall_golem");
     public static final ModelLayerLocation REDSTONE_GOLEM = register("redstone_golem");
@@ -119,6 +121,7 @@ public class ModModelLayer {
     public static final ModelLayerLocation DROWNED_NECROMANCER = register("drowned_necromancer");
     public static final ModelLayerLocation WITHER_NECROMANCER = register("wither_necromancer");
     public static final ModelLayerLocation VANGUARD = register("vanguard");
+    public static final ModelLayerLocation VANGUARD_ORIGINAL = register("vanguard_original");
     public static final ModelLayerLocation BLACKGUARD = register("blackguard");
     public static final ModelLayerLocation ROGUEGUARD = register("rogueguard");
     public static final ModelLayerLocation WIGHT = register("wight");

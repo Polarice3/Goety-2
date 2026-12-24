@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.entities.ai;
 
 import com.Polarice3.Goety.common.blocks.entities.PlinthBlockEntity;
 import com.Polarice3.Goety.common.blocks.entities.PlinthHooks;
+import com.Polarice3.Goety.common.entities.ally.golem.FlameConstruct;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -24,7 +25,7 @@ public class PlinthReturnGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (this.mob.getTarget() != null || PlinthHooks.stopResting(this.mob) || PlinthHooks.isResting(this.mob)) {
+        if (this.mob.getTarget() != null || PlinthHooks.stopResting(this.mob) || PlinthHooks.isResting(this.mob) || this.isHunkered()) {
             this.idleTicks = 0;
             return false;
         }
@@ -37,7 +38,7 @@ public class PlinthReturnGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return this.mob.getTarget() == null && !PlinthHooks.isResting(this.mob) && !PlinthHooks.recentlyWoke(this.mob) && this.plinth() != null;
+        return this.mob.getTarget() == null && !PlinthHooks.isResting(this.mob) && !this.isHunkered() && !PlinthHooks.recentlyWoke(this.mob) && this.plinth() != null;
     }
 
     @Override
@@ -91,6 +92,10 @@ public class PlinthReturnGoal extends Goal {
             this.mob.getNavigation().moveTo(center.x - shift, center.y, center.z - shift, 1.0D);
             this.repathTicks = 40;
         }
+    }
+
+    private boolean isHunkered() {
+        return this.mob instanceof FlameConstruct construct && construct.isHunkered();
     }
 
     private PlinthBlockEntity plinth() {

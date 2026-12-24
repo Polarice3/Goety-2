@@ -1,5 +1,5 @@
 {
-  "name": "Constructo Flamejante",
+  "name": "Constructo de Chamas",
   "icon": "minecraft:magma_block",
   "category": "goety:summons",
   "advancement": "goety:goety/read_warred_scroll",
@@ -7,7 +7,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Os textos antigos registraram um método de criar uma estranha criatura semelhante a um golem feita de chamas e ardósia. A criatura se mostra mortal com seu sopro de fogo e saltos explosivos."
+      "text": "Os textos antigos anotaram um método de criar uma estranha criatura semelhante a um golem feita de chamas e ardósia profunda. A criatura se mostra mortal com seu sopro de fogo e saltos explosivos."
     },
     {
       "type": "patchouli:entity",
@@ -21,7 +21,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O Braseiro pode ser substituído por outros tipos de braseiros decorativos, e a Ardósia pode ser substituída por outros blocos completos que tenham Ardósia em seu nome. Eles podem ser reparados clicando com o botão direito neles com Blocos de Magma ou combustíveis de Fornalha. Quando estiver encolhido, clicar com o botão direito fará com que ele gire em sua direção, shift + clique com o botão direito fará com que ele se mova para o centro do bloco em que está."
+      "text": "O Braseiro pode ser substituído por outros tipos de braseiros decorativos, e a Ardósia Profunda pode ser substituída por outros blocos completos que tenham Ardósia Profunda no nome. Eles podem ser reparados clicando com o botão direito neles com Blocos de Magma ou combustíveis de Fornalha. Quando estiver encolhido, clicar com o botão direito fará com que ele gire em sua direção, clicar com o botão direito enquanto agacha fará com que ele se mova para o centro do bloco em que está."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Constructos de Chamas podem fazer parte de um $(l:goety:mutations/illager_servants)grupo de ataque$(), embora não possam ser líderes."
     }
   ]
 }

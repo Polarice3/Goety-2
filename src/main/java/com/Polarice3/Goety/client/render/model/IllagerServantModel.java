@@ -3,6 +3,7 @@ package com.Polarice3.Goety.client.render.model;
 import com.Polarice3.Goety.client.render.layer.HierarchicalArmor;
 import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
 import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieServant;
+import com.Polarice3.Goety.utils.MathHelper;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -123,6 +124,28 @@ public class IllagerServantModel<T extends LivingEntity> extends HierarchicalMod
                 } else {
                     AnimationUtils.swingWeaponDown(this.RightArm, this.LeftArm, servant, this.attackTime, ageInTicks);
                 }
+            } else if (armPose == AbstractIllagerServant.IllagerServantArmPose.BREAKING) {
+                if (entityIn.getMainHandItem().isEmpty()) {
+                    AnimationUtils.animateZombieArms(this.LeftArm, this.RightArm, true, this.attackTime, ageInTicks);
+                } else {
+                    float f = Mth.sin(this.attackTime * (float)Math.PI);
+                    float f1 = Mth.sin((1.0F - (1.0F - this.attackTime) * (1.0F - this.attackTime)) * (float)Math.PI);
+                    this.RightArm.zRot = 0.0F;
+                    this.LeftArm.zRot = 0.0F;
+                    this.RightArm.yRot = 0.15707964F;
+                    this.LeftArm.yRot = -0.15707964F;
+                    if (entityIn.getMainArm() == HumanoidArm.RIGHT) {
+                        this.RightArm.xRot = -1.8849558F + Mth.cos(ageInTicks * 0.09F) * 0.15F;
+                        this.RightArm.xRot += f * 2.2F - f1 * 0.4F;
+                        this.LeftArm.xRot = -MathHelper.modelDegrees(45.0F);
+                    } else {
+                        this.LeftArm.xRot = -1.8849558F + Mth.cos(ageInTicks * 0.09F) * 0.15F;
+                        this.LeftArm.xRot += f * 2.2F - f1 * 0.4F;
+                        this.RightArm.xRot = -MathHelper.modelDegrees(45.0F);
+                    }
+
+                    AnimationUtils.bobArms(this.RightArm, this.LeftArm, ageInTicks);
+                }
             } else if (armPose == AbstractIllagerServant.IllagerServantArmPose.SPELLCASTING) {
                 this.RightArm.z = 0.0F;
                 this.RightArm.x = -5.0F;
@@ -185,8 +208,11 @@ public class IllagerServantModel<T extends LivingEntity> extends HierarchicalMod
             }
             this.arms.visible = false;
         }
-        boolean flag2 = entityIn.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem
-                || entityIn.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof ArmorItem;
+        this.setClothes(entityIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+    }
+
+    public void setClothes(T entityIn, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        boolean flag2 = entityIn.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem || entityIn.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof ArmorItem;
         this.clothes.visible = !flag2;
     }
 

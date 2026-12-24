@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:torch",
+    "minecraft:soul_torch",
+    "minecraft:redstone_torch",
+    "goety:iron_dungeon_torch",
+    "goety:gold_dungeon_torch"
+  ]
+}

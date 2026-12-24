@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#goety:crypt_blocks",
+    "#goety:charnel_blocks",
     "minecraft:barrier",
     "minecraft:bedrock",
     "minecraft:end_portal",

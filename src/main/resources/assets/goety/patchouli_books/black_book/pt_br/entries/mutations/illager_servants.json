@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Após aprender mais sobre os Illagers, como eles surgiram de uma luta antiga onde seus ancestrais Aldeões pegaram em armas para se defender, você concebeu e encontrou uma maneira de introduzir violência nos corações dos Aldeões... junto com servidão."
+      "text": "Depois de aprender mais sobre os Illagers, como surgiram de uma antiga luta em que seus ancestrais Aldeões pegaram em armas para se defender, você concebeu e encontrou uma maneira de introduzir violência nos corações dos Aldeões... junto com a servidão."
     },
     {
       "type": "goety:ritual",
@@ -17,7 +17,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Embora você tenha conseguido voltar o Aldeão pacifista para a violência, tal ódio deve ser aprendido. Os Illagers não sabem instantaneamente atirar bestas e cortar com machados desde o início. Para fazer um Illager adequado, deve-se montar um $(l:goety:crafts/artifice/ominous_pyre)campo de treinamento adequado$() para que eles cresçam. Se alguém tiver uma $(l:goety:mutations/illager_servants#banner)bandeira registrada$(), dar a um Neollager qualquer bandeira que não seja já uma réplica e ter um Tear perto deles fará com que eles trabalhem para fazer uma bandeira replicada. Bebês Neollagers são mais rápidos para treinar."
+      "text": "Embora você tenha conseguido transformar o Aldeão pacifista em direção à violência, tal ódio deve ser aprendido. Os Illagers não sabem instantaneamente como atirar com suas bestas e cortar com machados desde o início. Para fazer um Illager adequado, é preciso montar um $(l:goety:crafts/artifice/ominous_pyre)campo de treinamento adequado$() para que eles cresçam. Se alguém tiver um $(l:goety:mutations/illager_servants#banner)estandarte registrado$(), dar a um Neollager qualquer estandarte que não seja já uma réplica e ter um Tear próximo fará com que ele trabalhe para fazer um estandarte replicado. Neollagers bebês treinam mais rápido."
     },
     {
       "type": "patchouli:entity",
@@ -25,7 +25,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Dito isto, nem todos os Illagers são iguais. Apenas aqueles nascidos com talento para magia podem esperar se tornar um conjurador de feitiços, que são convenientemente marcados por suas vestes roxas."
+      "text": "Dito isso, nem todos os Illagers são feitos iguais. Apenas aqueles nascidos com talento para magia podem esperar se tornar um conjurador, que são convenientemente marcados por suas vestes roxas."
     },
     {
       "type": "patchouli:entity",
@@ -33,7 +33,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Embora armados com a besta sofisticada, esses Illagers são bastante simples em sua abordagem ao combate. Felizmente, seus servos sabem recuar quando seu alvo se aproxima deles. Eles podem aceitar flechas personalizadas clicando com o botão direito neles com até uma pilha delas, que usarão ao atirar."
+      "text": "Embora armados com a sofisticada besta, estes Illagers são bastante simples em sua abordagem ao combate. Felizmente, seus servos sabem recuar quando seu alvo se aproxima deles. Eles podem aceitar flechas personalizadas clicando com o botão direito neles com até uma pilha delas, que usarão ao atirar."
     },
     {
       "type": "patchouli:entity",
@@ -44,7 +44,7 @@
     {
       "type": "patchouli:text",
       "advancement": "goety:goety/read_front_scroll",
-      "text": "Saqueadores altamente treinados para proteger seus superiores, bombardeando inimigos com flechas poderosas por trás de seus escudos. Você criou esta função através de pensamento criativo enquanto pesquisava os pergaminhos do deserto."
+      "text": "Saqueadores altamente treinados para proteger seus superiores bombardeando inimigos com flechas poderosas por trás de seus escudos. Você criou este papel através de pensamento criativo enquanto pesquisava pergaminhos do deserto."
     },
     {
       "type": "patchouli:entity",
@@ -54,7 +54,7 @@
     {
       "type": "patchouli:text",
       "advancement": "goety:goety/read_front_scroll",
-      "text": "Estes Illagers altamente treinados e disciplinados são capazes de esfaquear alvos mais distantes de sua posição."
+      "text": "Estes Illagers altamente treinados e disciplinados são capazes de apunhalar alvos mais distantes de sua posição."
     },
     {
       "type": "patchouli:entity",
@@ -62,7 +62,15 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Embora rejeitados por outros por sua falta de habilidades mágicas ou marciais, esses Illagers são altamente úteis para detectar ameaças à distância, especialmente quando empoleirados no alto, e soar um chifre que faz com que servos Guardiões em um grande raio ao seu redor os ataquem. Essas ameaças são um Jogador hostil, uma criatura hostil com o dobro da saúde máxima do Sinalizador ou uma horda de inimigos, cujo tamanho depende do que os compõe e se eles têm uma saúde máxima maior que a do Sinalizador."
+      "text": "Embora evitados por outros por sua falta de magia ou habilidades marciais, estes Illagers são altamente úteis para avistar ameaças se aproximando de longe, especialmente quando empoleirados no alto, e soar uma buzina que faz servos Guardas em um grande raio ao redor deles atacá-la. Essas ameaças são ou um Jogador hostil, um mob hostil com o dobro da vida máxima do Sinalizador ou uma horda de inimigos, cujo tamanho depende do que os compõe e se eles têm uma vida máxima maior que a do Sinalizador."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:excavator_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Illagers encarregados de minerar a terra em busca de recursos. Mais informações podem ser encontradas $(l:goety:mutations/excavator)aqui$()"
     },
     {
       "type": "patchouli:entity",
@@ -70,7 +78,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Um dos Illagers mais mortais agora sob seu comando, esses brutos podem desativar escudos com seus machados e causar uma tonelada de dano também. Você provavelmente não deveria nomeá-los 'Johnny' se quiser mantê-los obedientes."
+      "text": "Um dos Illagers mais mortais agora sob seu comando, estes brutamontes podem desativar escudos com seus machados e causar uma tonelada de dano também. Você provavelmente não deveria nomeá-los 'Johnny' se desejar mantê-los obedientes."
     },
     {
       "type": "patchouli:entity",
@@ -79,7 +87,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Um Vingador especializado que pode coletar ingredientes, como carne não cozida, e os cozinhará em um Defumador ou Fornalha próximo, ou os montará em uma Bancada de Trabalho próxima para formar uma refeição de verdade. Shift + clique com o botão direito com a mão vazia neles lhe dará a primeira comida em seu inventário."
+      "text": "Um Vingador especializado que pode coletar ingredientes, como carne crua, e os cozinhará em um Defumador ou Fornalha próximo, ou os montará em uma Mesa de Trabalho próxima em uma refeição de verdade. Clique com o botão direito enquanto agacha com a mão vazia neles para obter a primeira comida em seu inventário."
     },
     {
       "type": "patchouli:entity",
@@ -87,7 +95,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Estes escaladores de montanha são um pouco mais resistentes do que seus primos vingativos, tanto em saúde quanto em sua resistência a serem levados pelo vento."
+      "text": "Estes alpinistas são um pouco mais robustos que seus primos vingativos, tanto em vida quanto em sua resistência a serem soprados pelo vento."
     },
     {
       "type": "patchouli:entity",
@@ -96,7 +104,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Estes Illagers são geralmente os que forjam armas para outros Illagers, mas também podem esmagar seus inimigos com seu poderoso martelo. Eles também podem pegar minério de um baú ao qual estão vinculados e fundi-los em uma Fornalha ou Alto-forno próximo, e também forjarão armas para outros Illagers se de alguma forma estiverem privados delas, ou farão uma versão melhor se tiverem os recursos e o Illager em questão não tiver uma arma encantada. Eles também são capazes de criar Massas de Reparo, que usarão para reparar golens próximos danificados."
+      "text": "Estes Illagers geralmente são os que forjam armas para outros Illagers, mas também podem despedaçar seus inimigos com seu poderoso martelo. Eles também podem pegar minério de um baú ao qual estão vinculados e fundi-los em uma Fornalha ou Alto-Forno próximo, e também forjarão armas para outros Illagers se de alguma forma estiverem privados delas, ou fazer uma versão melhor se tiverem os recursos e o Illager em questão não tiver uma arma encantada. Eles também são capazes de criar Massas de Reparo, que usarão para reparar golems danificados próximos."
     },
     {
       "type": "patchouli:entity",
@@ -107,7 +115,7 @@
     {
       "type": "patchouli:text",
       "advancement": "goety:goety/read_front_scroll",
-      "text": "Illagers de alto escalão encarregados de guardar seus superiores através de intimidação e golpes poderosos de suas maças. Se estiverem sem escudo, clique com o botão direito neles com uma Barra de Ferro para devolver seu escudo quando não estiverem atacando."
+      "text": "Illagers de alto escalão encarregados de guardar seus superiores através de intimidação e golpes poderosos de suas maças. Se estiverem sem escudo, clique com o botão direito neles com um Lingote de Ferro para devolver o escudo quando não estiverem atacando."
     },
     {
       "type": "patchouli:entity",
@@ -115,7 +123,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Um praticante das artes sombrias, embora limitado a apenas dois feitiços, feitiços que ele executa muito bem. Em combate, eles adoram correr para evitar serem esfaqueados. Se seu mestre aprendeu $(l:rumors/ravaging)os caminhos da devastação$(), eles são capazes de transformar um Aldeão em um Assolado, ou um Saqueador em um Pisoteador, o que requer $(l:goety:focuses/command_focus)comandar$() um Invocador $(l:goety:mutations/illager_servants#banner)líder$() para um, ou um Aldeão próximo se os Aldeões como um todo forem $(l:goety:crafts/grimoire_of_grudges)inimigos$(), enquanto também tiver dois Invocadores por perto."
+      "text": "Um praticante das artes sombrias, embora limitado a apenas dois feitiços, feitiços que ele executa muito bem. Em combate, eles adoram correr por aí para evitar serem apunhalados. Se seu mestre aprendeu $(l:rumors/ravaging)os caminhos da devastação$(), eles são capazes de transformar um Aldeão em um Devastado, ou um Saqueador em um Pisoteador, o que requer $(l:goety:focuses/command_focus)comandar$() um Invocador $(l:goety:mutations/illager_servants#banner)líder$() até um, ou um Aldeão próximo se os Aldeões como um todo estiverem $(l:goety:crafts/grimoire_of_grudges)sob rancor$(), enquanto também tem dois Invocadores próximos."
     },
     {
       "type": "patchouli:entity",
@@ -123,7 +131,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Estes estudiosos têm a capacidade de encantar aliados próximos, quando confrontados com um inimigo, aumentando suas estatísticas e resistência a danos. Eles só podem manter seus vínculos por um tempo, e ele se romperá se o encantado se afastar muito do Encantador."
+      "text": "Estes estudiosos têm a habilidade de encantar aliados próximos, quando confrontados com um inimigo, aumentando seus atributos e resistência a dano. Eles só podem manter seus vínculos por um tempo, e ele se romperá se o encantado se afastar muito do Encantador."
     },
     {
       "type": "patchouli:entity",
@@ -131,7 +139,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Com a capacidade de manipular o próprio solo, estes conjuradores esfarrapados podem levantar pilares de pedra do chão para impedir o caminho do inimigo ou para explodi-los."
+      "text": "Com a habilidade de manipular o próprio solo, estes conjuradores esfarrapados podem erguer pilares de pedra do chão para impedir o caminho de seus inimigos ou explodi-los."
     },
     {
       "type": "patchouli:entity",
@@ -139,7 +147,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Estes conjuradores gélidos de gelo esmagarão a cabeça de seus inimigos com seus Pedaços de Gelo."
+      "text": "Estes arrepiantes conjuradores de gelo esmagarão a cabeça de seus inimigos com seus Pedaços de Gelo."
     },
     {
       "type": "patchouli:entity",
@@ -147,7 +155,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Sempre chorando, estes sacerdotes do frio podem exalar gelo, invocar paredes congeladas para atrapalhar seus inimigos e invocar nuvens de granizo acima deles."
+      "text": "Sempre chorando, estes sacerdotes do frio podem expirar geada, invocar paredes congeladas para impedir seus inimigos e invocar nuvens de granizo sobre eles."
     },
     {
       "type": "patchouli:entity",
@@ -158,7 +166,7 @@
     {
       "type": "patchouli:text",
       "advancement": "goety:goety/read_mistral_scroll",
-      "text": "Mestres dos céus, estes xamãs de cabelo grande podem arremessar seus inimigos para o céu ou afastá-los com o vento."
+      "text": "Mestres dos céus, estes xamãs de cabelo grande podem arremessar seus inimigos ao céu ou soprá-los para longe com o vento."
     },
     {
       "type": "patchouli:entity",
@@ -169,24 +177,24 @@
     {
       "type": "patchouli:text",
       "advancement": "goety:goety/read_mistral_scroll",
-      "text": "Quer estejam caçando tesouros ou mantendo-os seguros, estes illagers eletrocutarão impiedosamente seus inimigos até virar cinzas."
+      "text": "Quer estejam caçando tesouros ou mantendo-os seguros, estes Illagers eletrocutarão impiedosamente seus inimigos até virarem cinzas."
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:red_bed",
       "title": "Comida, Reprodução & Cura",
-      "text": "Os Illagers podem receber certos tipos de comida diretamente ou jogando-a neles, que eles comerão para regenerar a saúde quando machucados ou para se reproduzir. Se totalmente curados, não em combate, não no modo de seguir e com uma cama alcançável por perto, a comida pode ser usada para ajudá-los a se reproduzir uns com os outros, assim como os Aldeões, o que resultaria em um bebê Neollager."
+      "text": "Os Illagers podem receber certos tipos de comida diretamente ou arremessá-la neles, que eles comeriam para regenerar vida quando feridos ou para se reproduzir. Se totalmente curados, fora de combate, fora do modo de seguimento e com uma cama alcançável próxima, a comida pode ser usada para ajudá-los a se reproduzir uns com os outros, assim como Aldeões, o que resultaria em um Neollager bebê."
     },
     {
       "type": "patchouli:text",
-      "text": "Ter uma quantidade excessiva de comida em seu inventário fará com que eles compartilhem um pouco de comida com outros Illagers com menos comida. A comida que eles podem pegar é carne cozida, vegetais, frutas e Carne Podre, embora não comam a última, mas a usem para alimentar $(l:goety:mutations/ravaged)Assolados ou Devastadores feridos$(). Eles também podem receber armaduras para vestir e armas associadas para equipar."
+      "text": "Ter uma quantidade excessiva de comida em seu inventário fará com que eles compartilhem parte da comida com outros Illagers com menos comida. A comida que eles podem pegar é carne cozida, vegetais, frutas e Carne Podre, embora não comam esta última, mas a usam para alimentar $(l:goety:mutations/ravaged)Devastados ou Devastadores feridos$(). Eles também podem receber armadura para vestir e armas associadas para equipar."
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:black_banner",
       "anchor": "banner",
-      "title": "Bandeira Pessoal",
-      "text": "Embora os Illagers tenham sua própria bandeira sinistra, seria divertido e útil ter sua própria bandeira que significasse seu domínio. Para registrar sua própria bandeira pessoal, simplesmente coloque uma bandeira e clique nela com uma Varinha ou Cajado que não tenha um feitiço baseado em Bloco (ex., $(l:goety:focuses/geomancy/pulverize_focus)Pulverizar$())."
+      "title": "Estandarte Pessoal",
+      "text": "Embora os Illagers tenham seu próprio estandarte sinistro, seria tanto divertido quanto útil ter seu próprio estandarte que signifique seu domínio. Para registrar seu próprio estandarte pessoal, simplesmente coloque um estandarte e clique com o botão direito nele com uma Varinha ou Cajado que não tenha um feitiço baseado em Bloco (ou seja, $(l:goety:focuses/geomancy/pulverize_focus)Pulverizar$())."
     },
     {
       "type": "patchouli:entity",
@@ -194,63 +202,63 @@
       "anchor": "captain",
       "entity": "goety:pillager_servant{HandItems:[{Count:1,id:\"minecraft:crossbow\"},{}], ArmorItems:[{},{},{},{Count:1,id:\"minecraft:black_banner\"}]}",
       "scale": 0.5,
-      "text": "Illagers como Servos Saqueadores podem ser feitos capitães."
+      "text": "Illagers como Servos Saqueadores podem se tornar capitães."
     },
     {
       "type": "patchouli:text",
-      "text": "Se um Illager receber sua $(l:goety:mutations/illager_servants#banner)bandeira pessoal$(), ele se tornará um capitão. Usar um Foco de $(l:goety:focuses/command_focus)Comando$() / $(l:goety:focuses/order_focus)Ordem$() e comandar Illagers e certos outros servos de saque, como Devastadores domesticados, para um Illager líder fará com que eles o sigam em vez de você. Atualizar sua postura de movimento fará com que parem de seguir o Illager líder. Clicar com o botão direito no capitão com a mão vazia fará com que ele solte sua bandeira."
+      "text": "Se um Illager receber seu $(l:goety:mutations/illager_servants#banner)estandarte pessoal$(), ele se tornará um capitão. Usar um Foco de $(l:goety:focuses/command_focus)Comando$() / $(l:goety:focuses/order_focus)Ordem$() e comandar Illagers e certos outros servos de saque, como Devastadores domesticados, até um Illager líder fará com que sigam ele em vez de você. Atualizar sua postura de movimento os impedirá de seguir o Illager líder. Clicar com o botão direito no capitão com a mão vazia fará com que ele derrube seu estandarte."
     },
     {
       "type": "patchouli:text",
-      "text": "Clicar com o botão direito em um capitão com um Kit de Taglock, que tenha uma criatura Marcada nele, fará com que ele, e servos de saque próximos que estão seguindo o Illager, ou que não tenham um capitão, cacem a dita criatura antes de retornar ao seu mestre uma vez que matem sua presa. Se o grupo de caça contiver saqueadores que não seguiam nenhum Illager, eles começarão a seguir o capitão com quem vieram."
+      "text": "Clicar com o botão direito em um capitão com um Kit de Etiqueta, que tenha uma criatura Etiquetada nele, fará com que ele, e servos de saque próximos que estão seguindo o Illager, ou não têm um capitão, cacem a dita criatura antes de retornar ao seu mestre depois de matar sua presa. Se o grupo de caça contiver saqueadores que não estavam seguindo nenhum Illager, eles começarão a seguir o capitão com quem vieram."
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:waystone",
       "anchor": "raid",
-      "title": "Saqueando",
-      "text": "Clicar com o botão direito em um capitão Illager com uma Pedra da Orientação, que armazenou uma posição localizada em uma Aldeia com chunk carregado, com um Chifre de Cabra ou de Saque na mão secundária, fará com que eles realizem um saque na Aldeia, atacando todos os Aldeões não bebês. Muito parecido com o taglock, o capitão fará com que saqueadores próximos sem líder se juntem a eles."
+      "title": "Saque",
+      "text": "Clicar com o botão direito em um capitão Illager com uma Pedra de Caminho, que armazenou uma posição localizada em uma Vila com chunks carregados, com uma Buzina de Cabra, ou de Saque, na mão secundária, fará com que ele realize um saque na Vila, atacando todos os Aldeões não bebês. Assim como com a etiqueta, o capitão fará com que saqueadores próximos sem líder se juntem a ele."
     },
     {
       "type": "patchouli:text",
-      "text": "Se seu saque for bem-sucedido, eles retornarão ao seu mestre e deixarão pilhagem, pois os Illagers ganham Esmeraldas e outros saques ao matar Aldeões. Eles não realizarão um saque se seu mestre tiver armazenado Aldeões como um todo como $(l:goety:crafts/grimoire_of_goodwill)aliados$(). Para parar seu saque, registre os Aldeões como seus $(l:goety:crafts/grimoire_of_goodwill)aliados$() ou pressione a tecla de Cessar-fogo $(l)enquanto segura uma bandeira na mão principal ou secundária$()."
+      "text": "Se seu saque for bem-sucedido, eles retornarão ao seu mestre e deixarão o saque, pois os Illagers ganham Esmeraldas e outros saques ao matar Aldeões. Eles não realizarão um saque se seu mestre tiver armazenado Aldeões como um todo como $(l:goety:crafts/grimoire_of_goodwill)aliados$(). Para parar seu saque, registre os Aldeões como seus $(l:goety:crafts/grimoire_of_goodwill)aliados$() ou pressione a tecla Cessar-Fogo $(l)enquanto segura um estandarte na mão principal ou secundária$()."
     },
     {
       "type": "patchouli:text",
-      "text": "Todos os Illagers coletarão qualquer pilhagem de suas mortes e a jogarão em seu mestre quando estiverem perto dele e longe do combate, a menos que a pilhagem seja uma comida válida para eles comerem."
+      "text": "Todos os Illagers coletarão qualquer saque de suas mortes e o arremessarão em seu mestre quando estiverem perto dele e fora de combate, a menos que o saque seja uma comida válida para eles comerem."
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:ominous_shackles",
       "anchor": "capture",
-      "title": "Capturando",
-      "text": "Clicar com o botão direito em um Saqueador com Algemas Sinistras fará com que ele entre no Modo de Captura onde, em vez de matar Aldeões, eles os transformarão em $(l:goety:mutations/prisoners)Prisioneiros$() que seguirão seu captor e podem ser comandados por você. Clicar com o botão direito no saqueador em Captura com uma Tesoura fará com que ele pare de estar no Modo de Captura."
+      "title": "Captura",
+      "text": "Clicar com o botão direito em um Saqueador com Algemas Sinistras fará com que ele entre em Modo de Captura onde, em vez de matar Aldeões, eles os transformarão em $(l:goety:mutations/prisoners)Prisioneiros$() que seguirão seu captor e poderão ser comandados por você. Clicar com o botão direito no saqueador em Captura com Tesouras o impedirá de estar em Modo de Captura."
     },
     {
       "type": "patchouli:text",
-      "text": "Assim como tudo o mais, todos os saqueadores entrarão no Modo de Captura se seu capitão estiver nesse modo. Em Saques, se todos os Aldeões sobreviventes forem Prisioneiros, o saque é considerado um sucesso. O Prisioneiro pode ser acorrentado a você se você clicar com o botão direito nele, e pode ser acorrentado a um capitão clicando com o botão direito nele com a mão vazia. Há uma chance de que certos Aldeões não acabem sendo capturados e possam potencialmente morrer como de costume."
+      "text": "Assim como tudo o mais, todos os saqueadores entrarão em Modo de Captura se seu capitão estiver nesse modo. Em Saques, se todos os Aldeões sobreviventes forem Prisioneiros, o saque é considerado um sucesso. O Prisioneiro pode ser acorrentado a você se você clicar com o botão direito nele, e pode ser acorrentado a um capitão clicando com o botão direito nele com a mão vazia. Há uma chance de certos Aldeões não acabarem sendo capturados e potencialmente morrerem como de costume."
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:chest",
       "anchor": "chest",
       "title": "Interação com Baú",
-      "text": "Clicar com o botão direito em um Illager com uma Pedra da Orientação que leve a um Baú destrancado fará com que eles registrem o baú como um contêiner válido para tirar comida dele, ou armazenar comida e pilhagem em excesso, quando estiverem por perto. Se o Illager for um líder, seus seguidores registrarão o mesmo baú também."
+      "text": "Clicar com o botão direito em um Illager com uma Pedra de Caminho que leva a um Baú destrancado fará com que ele registre o baú como um contêiner válido para pegar comida dele, ou armazenar comida e saque excedentes, quando estiverem por perto. Se o Illager for um líder, seus seguidores também registrarão o mesmo baú."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "goety:raiding_chest",
-      "text": "Um Illager também pode registrar outro baú além dos comuns. Quando registrado neste, os Illagers tentarão depositar qualquer pilhagem que tenham nele, acima de seu outro baú, e não tirarão itens dele."
+      "text": "Um Illager também pode registrar outro baú além dos normais. Quando registrado a este, os Illagers tentarão depositar qualquer saque que tenham neste acima de seu outro baú e não pegarão itens dele."
     },
     {
       "type": "patchouli:text",
-      "text": "Illagers podem receber armaduras (se a configuração estiver definida como verdadeira) e podem receber um Totem da Imortalidade, desde que sua mão secundária esteja vazia. Clicar com o botão direito neles com um Graveto fará com que eles soltem seu Totem de sua Mão Secundária."
+      "text": "Os Illagers podem receber armadura (se a configuração estiver definida como verdadeira) e podem receber um Totem da Imortalidade desde que sua mão secundária esteja vazia. Clicar com o botão direito neles com um Graveto fará com que derrubem seu Totem da mão secundária."
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:soul_healer",
       "title": "Amuletos",
-      "text": "Alguns itens podem ser dados a um Illager que lhes concede habilidades adicionais. Simplesmente clique com o botão direito em um Illager para equipá-lo com um amuleto, clique com o botão direito neles com um Graveto para remover quaisquer amuletos que estejam equipados (se eles não estiverem mais/não estiverem segurando um Totem na mão secundária)."
+      "text": "Alguns itens podem ser dados a um Illager que lhes dá habilidades adicionais. Simplesmente clique com o botão direito em um Illager para equipá-lo com um amuleto, clique com o botão direito neles com um Graveto para remover quaisquer amuletos equipados (se não estiverem mais/não estiverem segurando um Totem na mão secundária)."
     }
   ]
 }

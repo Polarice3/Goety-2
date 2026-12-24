@@ -8,6 +8,7 @@ import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.ally.illager.MountaineerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.PillagerServant;
 import com.Polarice3.Goety.common.entities.ally.illager.VindicatorServant;
+import com.Polarice3.Goety.common.entities.ally.illager.raider.AllyTrampler;
 import com.Polarice3.Goety.common.entities.ally.illager.raider.ModRavager;
 import com.Polarice3.Goety.common.entities.ally.illager.raider.Prisoner;
 import com.Polarice3.Goety.common.entities.ally.illager.raider.RaiderServant;
@@ -16,6 +17,7 @@ import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieRavager;
 import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieServant;
 import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieVillagerServant;
 import com.Polarice3.Goety.common.entities.hostile.*;
+import com.Polarice3.Goety.common.entities.hostile.illagers.Trampler;
 import com.Polarice3.Goety.common.entities.neutral.ender.AbstractEnderling;
 import com.Polarice3.Goety.common.events.ArcaTeleporter;
 import com.Polarice3.Goety.config.MobsConfig;
@@ -40,6 +42,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.Team;
 import net.minecraftforge.common.IExtensibleEnum;
 import org.jetbrains.annotations.Nullable;
 
@@ -178,6 +183,8 @@ public class ServantUtil {
             summoned = target.convertTo(ModEntityType.SKELETON_PILLAGER_SERVANT.get(), keepLoot);
         } else if (target instanceof Ravager || target instanceof ModRavager){
             summoned = target.convertTo(ModEntityType.ZOMBIE_RAVAGER.get(), keepLoot);
+        } else if (target instanceof Trampler || target instanceof AllyTrampler){
+            summoned = target.convertTo(ModEntityType.SKELETON_TRAMPLER_SERVANT.get(), keepLoot);
         }
 
         if (summoned != null) {
@@ -515,6 +522,69 @@ public class ServantUtil {
         }
         return shouldClearTarget;
     }
+
+    private static final String AUTO_TEAM_KEY = "GoetyAutoTeam";
+
+    public static void syncTeam(Mob servant, @Nullable LivingEntity owner, boolean release) {
+        if (!servant.level.isClientSide && servant.isAlive()) {
+            Scoreboard scoreboard = servant.level.getScoreboard();
+            String name = servant.getScoreboardName();
+            PlayerTeam current = scoreboard.getPlayersTeam(name);
+            String autoTeam = servant.getPersistentData().getString(AUTO_TEAM_KEY);
+
+            if (current != null && !current.getName().equals(autoTeam)) {
+                if (!autoTeam.isEmpty()) {
+                    servant.getPersistentData().remove(AUTO_TEAM_KEY);
+                }
+                return;
+            }
+
+            if (owner != null || release) {
+                PlayerTeam desired = getOwnerTeam(servant, owner);
+                if (desired != null) {
+                    if (current != desired) {
+                        scoreboard.addPlayerToTeam(name, desired);
+                    }
+                    if (!desired.getName().equals(autoTeam)) {
+                        servant.getPersistentData().putString(AUTO_TEAM_KEY, desired.getName());
+                    }
+                } else {
+                    leaveAutoTeam(servant);
+                }
+            }
+        }
+    }
+
+    public static void leaveAutoTeam(Mob servant) {
+        if (!servant.level.isClientSide) {
+            String autoTeam = servant.getPersistentData().getString(AUTO_TEAM_KEY);
+            if (!autoTeam.isEmpty()) {
+                Scoreboard scoreboard = servant.level.getScoreboard();
+                String name = servant.getScoreboardName();
+                PlayerTeam current = scoreboard.getPlayersTeam(name);
+                if (current != null && current.getName().equals(autoTeam)) {
+                    scoreboard.removePlayerFromTeam(name);
+                }
+                servant.getPersistentData().remove(AUTO_TEAM_KEY);
+            }
+        }
+    }
+
+    @Nullable
+    private static PlayerTeam getOwnerTeam(Mob servant, @Nullable LivingEntity owner) {
+        if (owner == null || owner == servant) {
+            return null;
+        }
+        if (owner instanceof IOwned ownedOwner && ownedOwner.getTrueOwner() == servant) {
+            return null;
+        }
+        Team team = owner.getTeam();
+        if (team instanceof PlayerTeam playerTeam && servant.level.getScoreboard().getPlayerTeam(playerTeam.getName()) == playerTeam) {
+            return playerTeam;
+        }
+        return null;
+    }
+
 
     enum HealType implements IExtensibleEnum {
         ABYSS(

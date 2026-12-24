@@ -7,7 +7,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "goety:graveyard/graveyard_1_halloween",
+        "location": "goety:graveyard/graveyard_1_xmas",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -16,7 +16,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "goety:graveyard/graveyard_2_halloween",
+        "location": "goety:graveyard/graveyard_2_xmas",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -25,7 +25,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "goety:graveyard/graveyard_3_halloween",
+        "location": "goety:graveyard/graveyard_3_xmas",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -34,7 +34,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "goety:graveyard/graveyard_4_halloween",
+        "location": "goety:graveyard/graveyard_4_xmas",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -43,7 +43,7 @@
     {
       "weight": 10,
       "element": {
-        "location": "goety:graveyard/graveyard_big_halloween",
+        "location": "goety:graveyard/graveyard_big2",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

@@ -22,6 +22,10 @@
     {
       "type": "patchouli:text",
       "text": "The Brazier can be substituted with other types of decorative braziers, and the Deepslate can be substituted with other full blocks that have Deepslate in its name. They can be repaired by right-clicking on them with Magma Blocks or Furnace fuels. When it's hunkered down, right-clicking will cause it to rotate towards you, shift right-clicking will cause it to move to the center of the block it's on."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Flame Constructs can be part of a $(l:goety:mutations/illager_servants)raiding party$(), though they cannot be leaders."
     }
   ]
 }

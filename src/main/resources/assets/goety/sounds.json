@@ -3517,6 +3517,79 @@
     ],
     "subtitle": "subtitle.goety.bone_spider_death"
   },
+  "excavator_ambient": {
+    "sounds": [
+      {
+        "name": "goety:excavator/idle1"
+      },
+      {
+        "name": "goety:excavator/idle2"
+      },
+      {
+        "name": "goety:excavator/idle3"
+      }
+    ],
+    "subtitle": "subtitle.goety.excavator_ambient"
+  },
+  "excavator_hurt": {
+    "sounds": [
+      {
+        "name": "goety:excavator/hurt1"
+      },
+      {
+        "name": "goety:excavator/hurt2"
+      },
+      {
+        "name": "goety:excavator/hurt3"
+      }
+    ],
+    "subtitle": "subtitle.goety.excavator_hurt"
+  },
+  "excavator_celebrate": {
+    "sounds": [
+      {
+        "name": "goety:excavator/celebrate1"
+      },
+      {
+        "name": "goety:excavator/celebrate2"
+      }
+    ],
+    "subtitle": "subtitle.goety.excavator_celebrate"
+  },
+  "excavator_step": {
+    "sounds": [
+      {
+        "name": "goety:excavator/step1"
+      },
+      {
+        "name": "goety:excavator/step2"
+      },
+      {
+        "name": "goety:excavator/step3"
+      },
+      {
+        "name": "goety:excavator/step4"
+      },
+      {
+        "name": "goety:excavator/step5"
+      },
+      {
+        "name": "goety:excavator/step6"
+      },
+      {
+        "name": "goety:excavator/step7"
+      }
+    ],
+    "subtitle": "subtitle.goety.excavator_step"
+  },
+  "excavator_death": {
+    "sounds": [
+      {
+        "name": "goety:excavator/death"
+      }
+    ],
+    "subtitle": "subtitle.goety.excavator_death"
+  },
   "mountaineer_ambient": {
     "sounds": [
       {
@@ -4688,7 +4761,7 @@
         "name": "goety:flame_construct/hunker_down_vocal"
       }
     ],
-    "subtitle": "subtitle.goety.flame_construct_hunker_down"
+    "subtitle": "subtitle.goety.flame_construct_hunker_down_vocal"
   },
   "flame_construct_hunker_down": {
     "sounds": [
@@ -4823,6 +4896,34 @@
       }
     ],
     "subtitle": "subtitle.goety.flame_construct_death"
+  },
+  "mud_golem_hurt": {
+    "sounds": [
+      {
+        "name": "goety:slime/hurt1"
+      },
+      {
+        "name": "goety:slime/hurt2"
+      },
+      {
+        "name": "goety:slime/hurt3"
+      },
+      {
+        "name": "goety:slime/hurt4"
+      }
+    ],
+    "subtitle": "subtitle.goety.mud_golem_hurt"
+  },
+  "mud_golem_death": {
+    "sounds": [
+      {
+        "name": "goety:slime/death_medium1"
+      },
+      {
+        "name": "goety:slime/death_medium2"
+      }
+    ],
+    "subtitle": "subtitle.goety.mud_golem_death"
   },
   "ice_golem_hurt": {
     "sounds": [
@@ -10252,6 +10353,70 @@
     "sounds": [
       {
         "name": "goety:music/brood_mother_theme_disc",
+        "stream": true
+      }
+    ]
+  },
+  "royal_tribute_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/rune_room_organ",
+        "stream": true
+      }
+    ]
+  },
+  "spider_den_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/spider_cave",
+        "stream": true
+      }
+    ]
+  },
+  "graveyard_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/graveyard",
+        "stream": true
+      }
+    ]
+  },
+  "wind_shrine_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/windswept_peaks",
+        "stream": true
+      }
+    ]
+  },
+  "crypt_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/crypt",
+        "stream": true
+      }
+    ]
+  },
+  "final_terminal_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/obsidian_gate_tower",
+        "stream": true
+      }
+    ]
+  },
+  "ancient_city_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/deep_dark_amethyst",
+        "stream": true
+      }
+    ]
+  },
+  "stronghold_music": {
+    "sounds": [
+      {
+        "name": "goety:music/bgm/stronghold",
         "stream": true
       }
     ]

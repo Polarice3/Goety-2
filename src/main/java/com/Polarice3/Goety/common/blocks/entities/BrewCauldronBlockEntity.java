@@ -8,10 +8,7 @@ import com.Polarice3.Goety.common.crafting.BrewingRecipe;
 import com.Polarice3.Goety.common.crafting.CauldronRecipe;
 import com.Polarice3.Goety.common.crafting.ModRecipeSerializer;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
-import com.Polarice3.Goety.common.effects.brew.BrewEffect;
-import com.Polarice3.Goety.common.effects.brew.BrewEffectInstance;
-import com.Polarice3.Goety.common.effects.brew.BrewEffects;
-import com.Polarice3.Goety.common.effects.brew.PotionBrewEffect;
+import com.Polarice3.Goety.common.effects.brew.*;
 import com.Polarice3.Goety.common.effects.brew.modifiers.BrewModifier;
 import com.Polarice3.Goety.common.effects.brew.modifiers.CapacityModifier;
 import com.Polarice3.Goety.common.items.ModItems;
@@ -347,7 +344,7 @@ public class BrewCauldronBlockEntity extends BlockEntity implements WorldlyConta
     }
 
     private int getFirstEmptySlot() {
-        for (int i = 0; i < this.getCapacity(); i++) {
+        for (int i = 0; i < this.getContainerSize(); i++) {
             if (this.getItem(i).isEmpty() && this.getSacrificed(i) == null) {
                 return i;
             }
@@ -448,7 +445,7 @@ public class BrewCauldronBlockEntity extends BlockEntity implements WorldlyConta
             boolean activate = brewModifier instanceof CapacityModifier && brewModifier.getLevel() == 0;
             int firstEmpty = getFirstEmptySlot();
             if (firstEmpty != -1 && this.mode != Mode.CRAFTING) {
-                if (this.mode == Mode.BREWING && !this.freeModifier(brewModifier) && !activate) {
+                if (this.mode == Mode.BREWING && !activate && !isDye(itemStack)) {
                     if (this.getOccupiedSlots() >= this.getCapacity()) {
                         return fail();
                     }
@@ -495,6 +492,9 @@ public class BrewCauldronBlockEntity extends BlockEntity implements WorldlyConta
                     }
 
                     if (brewModifier != null) {
+                        if (!(brewModifier instanceof CapacityModifier) && this.getCapacityUsed() > this.getCapacity()) {
+                            return this.fail();
+                        }
                         if (BrewUtils.hasEffect(this.getBrew())) {
                             if (brewModifier.getId().equals(BrewModifier.HIDDEN) || brewModifier.getId().equals(BrewModifier.SPLASH) || brewModifier.getId().equals(BrewModifier.LINGERING) || brewModifier.getId().equals(BrewModifier.GAS)) {
                                 if (brewModifier.getId().equals(BrewModifier.HIDDEN)) {
@@ -759,7 +759,7 @@ public class BrewCauldronBlockEntity extends BlockEntity implements WorldlyConta
             List<MobEffectInstance> effects = new ArrayList<>();
             List<BrewEffectInstance> blockEffects = new ArrayList<>();
             int hidden = 0;
-            for (int i = 0; i < this.getCapacity(); i++) {
+            for (int i = 0; i < this.getContainerSize(); i++) {
                 ItemStack itemStack = this.getItem(i);
                 Item item = itemStack.getItem();
                 BrewModifier brewModifier = new BrewEffects().getModifier(item);
@@ -887,17 +887,22 @@ public class BrewCauldronBlockEntity extends BlockEntity implements WorldlyConta
 
     public boolean freeModifier(BrewModifier brewModifier) {
         return brewModifier != null && (brewModifier.getId().equals(BrewModifier.HIDDEN) ||
-                        brewModifier.getId().equals(BrewModifier.SPLASH) ||
-                        brewModifier.getId().equals(BrewModifier.LINGERING)||
-                        brewModifier.getId().equals(BrewModifier.GAS) ||
-                        brewModifier.getId().equals(BrewModifier.AQUATIC) ||
-                        brewModifier.getId().equals(BrewModifier.FIRE_PROOF));
+                brewModifier.getId().equals(BrewModifier.SPLASH) ||
+                brewModifier.getId().equals(BrewModifier.LINGERING)||
+                brewModifier.getId().equals(BrewModifier.GAS) ||
+                brewModifier.getId().equals(BrewModifier.AQUATIC) ||
+                brewModifier.getId().equals(BrewModifier.FIRE_PROOF));
+    }
+
+    public static boolean isDye(ItemStack itemStack) {
+        return !itemStack.isEmpty() && BrewEffects.INSTANCE.getEffectFromCatalyst(itemStack.getItem()) instanceof BrewColorEffect;
     }
 
     public int getOccupiedSlots() {
         int count = 0;
-        for (int i = 0; i < this.getCapacity(); i++) {
-            if (!this.getItem(i).isEmpty() || this.getSacrificed(i) != null) {
+        for (int i = 0; i < this.getContainerSize(); i++) {
+            ItemStack itemStack = this.getItem(i);
+            if ((!itemStack.isEmpty() && !isDye(itemStack)) || this.getSacrificed(i) != null) {
                 count++;
             }
         }

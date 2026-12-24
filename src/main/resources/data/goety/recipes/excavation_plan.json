@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "tag": "forge:feathers"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:iron_pickaxe"
+    }
+  ],
+  "result":
+  {
+    "item": "goety:excavation_plan"
+  }
+}

@@ -31,6 +31,7 @@ public class EnchantLayer<T extends LivingEntity, M extends EntityModel<T>> exte
     private static final float OUTER_SPEED = 0.01F;
     private static final float INNER_SPEED = 0.02F;
     private static final Map<ResourceLocation, int[]> SIZES = new HashMap<>();
+    private static final Map<ResourceLocation, Boolean> EYES_EXIST = new HashMap<>();
     private final LivingEntityRenderer<T, M> renderer;
 
     public EnchantLayer(LivingEntityRenderer<T, M> renderer) {
@@ -66,6 +67,9 @@ public class EnchantLayer<T extends LivingEntity, M extends EntityModel<T>> exte
     private void renderEyes(T entity, PoseStack poseStack, MultiBufferSource buffer) {
         String string = entity.getType().getDescriptionId().replace("entity.", "").replace(".", "/");
         ResourceLocation eyeLocation = Goety.location("textures/entity/enchant_eyes/" + string + ".png");
+        if (!EYES_EXIST.computeIfAbsent(eyeLocation, rl -> Minecraft.getInstance().getResourceManager().getResource(rl).isPresent())) {
+            return;
+        }
         VertexConsumer consumer = buffer.getBuffer(RenderType.eyes(eyeLocation));
         this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
     }

@@ -36,6 +36,9 @@ public class IllagerLootFoodChestGoal<T extends AbstractIllagerServant> extends 
         if (!this.isChestRaidable(this.illager.level, this.illager.getChestPos())){
             return false;
         }
+        if (this.hasNoRoomForLoot()) {
+            return false;
+        }
         return super.canUse();
     }
 
@@ -43,8 +46,7 @@ public class IllagerLootFoodChestGoal<T extends AbstractIllagerServant> extends 
     public void chestInteract(Container container) {
         for (ItemStack itemStack : this.getItems(container)) {
             if (this.illager.getInventory().canAddItem(itemStack) && this.illager.wantsMoreFood()){
-                this.illager.getInventory().addItem(itemStack.split(12));
-                container.setChanged();
+                this.takeFromChest(container, itemStack, 12);
             }
         }
     }

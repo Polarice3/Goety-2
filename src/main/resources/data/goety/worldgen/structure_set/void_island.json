@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "goety:void_island",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1256518145,
+    "spacing": 64,
+    "separation": 32,
+    "type": "minecraft:random_spread"
+  }
+}

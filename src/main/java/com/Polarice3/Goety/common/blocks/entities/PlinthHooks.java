@@ -154,6 +154,13 @@ public final class PlinthHooks {
         }
     }
 
+    public static void holdStill(Mob mob) {
+        if (mob.getDeltaMovement().lengthSqr() > 0.0D) {
+            mob.setDeltaMovement(Vec3.ZERO);
+        }
+        mob.fallDistance = 0.0F;
+    }
+
     public static void thawClient(Mob mob) {
         CompoundTag data = mob.getPersistentData();
         if (data.getBoolean(TAG_FROZEN)) {
@@ -407,6 +414,8 @@ public final class PlinthHooks {
         mob.setNoAi(false);
         mob.setSilent(false);
         setResting(mob, false);
+        holdStill(mob);
+        mob.hurtMarked = true;
         CompoundTag data = mob.getPersistentData().getCompound(TAG_PLINTH);
         data.putLong(TAG_WOKE, mob.level.getGameTime());
         mob.getPersistentData().put(TAG_PLINTH, data);

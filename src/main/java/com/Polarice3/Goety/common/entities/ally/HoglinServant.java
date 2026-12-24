@@ -441,7 +441,7 @@ public class HoglinServant extends AnimalSummon implements HoglinBase, PlayerRid
                 }
                 pPlayer.swing(pHand);
                 return InteractionResult.SUCCESS;
-            } else if (!pPlayer.isCrouching()) {
+            } else if (!pPlayer.isCrouching() && pPlayer.getMainHandItem().isEmpty()) {
                 if (!this.isBaby()) {
                     if (this.getFirstPassenger() != null && this.getFirstPassenger() != pPlayer) {
                         this.getFirstPassenger().stopRiding();

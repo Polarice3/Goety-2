@@ -15,6 +15,10 @@
     {
       "type": "patchouli:text",
       "text": "There's also another feature of the cube that makes it immensely helpful for mining. Shift-right clicking on them with an ore, metal or pickaxe-able blocks will cause them register it, which will cause them to start glowing yellow the closer they are to that specific block. Shift-right click on them with an empty hand to unregister their block."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Redstone Cubes can be part of a $(l:goety:mutations/illager_servants)raiding party$(), though they cannot be leaders."
     }
   ]
 }

@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix4f;
+import org.lwjgl.opengl.GL11;
 
 import java.util.function.Function;
 
@@ -269,6 +270,41 @@ public class ModRenderType {
             return source("translucent_no_depth");
         }
     };
+
+    //Stolen from @minecolonies:https://github.com/ldtteam/minecolonies/blob/release/1.20/src/main/java/com/minecolonies/coremod/client/render/worldevent/RenderTypes.java
+    //From here:
+    protected static final RenderStateShard.ShaderStateShard POSITION_TEX_SHADER = new RenderStateShard.ShaderStateShard(GameRenderer::getPositionTexShader);
+    private static final RenderStateShard.DepthTestStateShard ALWAYS_DEPTH_TEST = new AlwaysDepthTestStateShard();
+
+    private static final Function<ResourceLocation, RenderType> ENTITY_ICON = Util.memoize((p_173202_) -> {
+        return RenderType.create(source("entity_icon"),
+                DefaultVertexFormat.POSITION_TEX,
+                VertexFormat.Mode.QUADS,
+                1024,
+                false,
+                true,
+                RenderType.CompositeState.builder()
+                        .setShaderState(POSITION_TEX_SHADER)
+                        .setTextureState(new RenderStateShard.TextureStateShard(p_173202_, false, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setDepthTestState(ALWAYS_DEPTH_TEST)
+                        .createCompositeState(false));
+    });
+
+    public static RenderType entityIcon(final ResourceLocation resLoc) {
+        return ENTITY_ICON.apply(resLoc);
+    }
+
+    private static class AlwaysDepthTestStateShard extends RenderStateShard.DepthTestStateShard {
+        private AlwaysDepthTestStateShard() {
+            super("true_always", -1);
+            this.setupState = () -> {
+                RenderSystem.enableDepthTest();
+                RenderSystem.depthFunc(GL11.GL_ALWAYS);
+            };
+        }
+    }
+    //To Here
 
     protected static final RenderStateShard.ShaderStateShard RENDERTYPE_ENCHANTED_BEAM_SHADER = new RenderStateShard.ShaderStateShard(ModShaders::getEnchantBeamShader);
 

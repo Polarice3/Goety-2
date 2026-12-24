@@ -92,6 +92,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
     public static String SUPER_SMASH = "super_smash";
     public static String UNLEASH = "unleash";
     public static String SUMMON = "summon";
+    public static String DEATH = "death";
     private final ModServerBossInfo bossInfo;
     public int screamTick;
     public int attackTick;
@@ -118,6 +119,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
     public AnimationState unleashAnimationState = new AnimationState();
     public AnimationState summonAnimationState = new AnimationState();
     public AnimationState superSmashAnimationState = new AnimationState();
+    public AnimationState deathAnimationState = new AnimationState();
 
     public Wight(EntityType<? extends Owned> type, Level worldIn) {
         super(type, worldIn);
@@ -272,18 +274,20 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
     }
 
     public int getAnimationState(String animation) {
-        if (Objects.equals(animation, "idle")){
+        if (Objects.equals(animation, IDLE)){
             return 1;
-        } else if (Objects.equals(animation, "attack")){
+        } else if (Objects.equals(animation, ATTACK)){
             return 2;
-        } else if (Objects.equals(animation, "smash")){
+        } else if (Objects.equals(animation, SMASH)){
             return 3;
-        } else if (Objects.equals(animation, "unleash")){
+        } else if (Objects.equals(animation, UNLEASH)){
             return 4;
-        } else if (Objects.equals(animation, "summon")){
+        } else if (Objects.equals(animation, SUMMON)){
             return 5;
-        } else if (Objects.equals(animation, "super_smash")){
+        } else if (Objects.equals(animation, SUPER_SMASH)){
             return 6;
+        } else if (Objects.equals(animation, DEATH)){
+            return 7;
         } else {
             return 0;
         }
@@ -297,6 +301,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
         animationStates.add(this.unleashAnimationState);
         animationStates.add(this.summonAnimationState);
         animationStates.add(this.superSmashAnimationState);
+        animationStates.add(this.deathAnimationState);
         return animationStates;
     }
 
@@ -342,6 +347,10 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
                         this.superSmashAnimationState.start(this.tickCount);
                         this.stopMostAnimation(this.superSmashAnimationState);
                         break;
+                    case 7:
+                        this.deathAnimationState.start(this.tickCount);
+                        this.stopMostAnimation(this.deathAnimationState);
+                        break;
                 }
             }
         }
@@ -367,6 +376,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
         if (this.isHallucination()){
             this.hallucinateVanish();
         } else if (this.deathTime > 0) {
+            this.setAnimationState(DEATH);
             super.die(cause);
         }
     }
@@ -688,23 +698,25 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
         }
         this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
 
-        BlockPos standPos0 = this.blockPosition().offset(0, 2, 0);
-        BlockPos standPos1 = this.blockPosition().offset(0, 1, 0);
+        if (!this.isDeadOrDying()) {
+            BlockPos standPos0 = this.blockPosition().offset(0, 2, 0);
+            BlockPos standPos1 = this.blockPosition().offset(0, 1, 0);
 
-        boolean frontStand = this.level.getBlockState(standPos0.relative(this.getDirection())).getCollisionShape(this.level, standPos0.relative(this.getDirection())).isEmpty()
-                && this.level.getBlockState(standPos1.relative(this.getDirection())).getCollisionShape(this.level, standPos1.relative(this.getDirection())).isEmpty();
+            boolean frontStand = this.level.getBlockState(standPos0.relative(this.getDirection())).getCollisionShape(this.level, standPos0.relative(this.getDirection())).isEmpty()
+                    && this.level.getBlockState(standPos1.relative(this.getDirection())).getCollisionShape(this.level, standPos1.relative(this.getDirection())).isEmpty();
 
-        boolean shouldStand = this.level.getBlockState(standPos0).getCollisionShape(this.level, standPos0).isEmpty()
-                && this.level.getBlockState(standPos1).getCollisionShape(this.level, standPos1).isEmpty();
+            boolean shouldStand = this.level.getBlockState(standPos0).getCollisionShape(this.level, standPos0).isEmpty()
+                    && this.level.getBlockState(standPos1).getCollisionShape(this.level, standPos1).isEmpty();
 
-        if ((frontStand && shouldStand && !this.isInWall()) || this.isClimbing()) {
-            this.setPose(Pose.STANDING);
-        } else {
-            this.setPose(Pose.CROUCHING);
-        }
+            if ((frontStand && shouldStand && !this.isInWall()) || this.isClimbing()) {
+                this.setPose(Pose.STANDING);
+            } else {
+                this.setPose(Pose.CROUCHING);
+            }
 
-        if (this.isClimbing()){
-            this.walkAnimation.setSpeed(this.walkAnimation.speed() + 0.8F);
+            if (this.isClimbing()) {
+                this.walkAnimation.setSpeed(this.walkAnimation.speed() + 0.8F);
+            }
         }
     }
 

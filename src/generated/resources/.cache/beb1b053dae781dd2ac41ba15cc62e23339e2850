@@ -1,3 +1,4 @@
-// 1.20.1	2026-11-14T10:26:57.8984198	Tags for minecraft:block mod id goety
+// 1.20.1	2026-12-24T21:43:42.3223167	Tags for minecraft:block mod id goety
 a2397fde8ab99431a0067c79525afa77cc2b9193 data/goety/tags/blocks/ominous_blocks.json
-b633c4af65a3bd2df2ae513388892692f9af45fd data/goety/tags/blocks/plushie.json
+18aa206f1d1f4eccf0541e97d16efcc22619b98d data/goety/tags/blocks/plushie.json
+78f8b0edda35dc8d4ac57603525f5dd4b40e5c50 data/goety/tags/blocks/sculptured_statue.json

@@ -60,6 +60,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         plushie(ModBlocks.PLUSHIE_15.get());
         plushie(ModBlocks.PLUSHIE_16.get());
         plushie(ModBlocks.PLUSHIE_17.get());
+        plushie(ModBlocks.PLUSHIE_18.get());
 
         sculpturedStatue(ModBlocks.SCULPTURED_STATUE.get());
         sculpturedStatue(ModBlocks.STATUE_1.get());
@@ -93,6 +94,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         simpleBlockWithItem(ModBlocks.SOILED_SPRUCE_PLANKS.get());
         simpleBlockWithItem(ModBlocks.SOILED_SPRUCE_PLANKS_HEAVY.get());
+
+        simpleBlockWithItem(ModBlocks.CHARNEL_STONE_POLISHED_BLOCK.get());
+        simpleBlockWithItem(ModBlocks.CHARNEL_BRICKS_BLOCK.get());
+        simpleBlockWithItem(ModBlocks.CHARNEL_TILES_BLOCK.get());
+        simpleBlockWithItem(ModBlocks.CRACKED_CHARNEL_TILES_BLOCK.get());
 
         simpleBlockWithItem(ModBlocks.CRAGROCKS_BLOCK.get());
         simpleBlockWithItem(ModBlocks.MOSSY_CRAGROCKS_SLIGHT_BLOCK.get());
@@ -235,6 +241,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         cubeColumn(ModBlocks.MARSH_BOOKSHELF.get(), Goety.location("block/marsh_bookshelf"), Goety.location("block/marsh_planks"));
 
+        sideBottomTopBlock(ModBlocks.CHARNEL_STONE_BLOCK.get(), Goety.location("block/charnel_stone_top"), Goety.location("block/charnel_stone"), Goety.location("block/charnel_stone_top"));
+        sideBottomTopBlock(ModBlocks.CHARNEL_PLINTH_BLOCK.get(), Goety.location("block/charnel_plinth_top"), Goety.location("block/charnel_plinth"), Goety.location("block/charnel_plinth_top"));
+        sideBottomTopBlock(ModBlocks.CRACKED_CHARNEL_PLINTH_BLOCK.get(), Goety.location("block/cracked_charnel_plinth_top"), Goety.location("block/cracked_charnel_plinth"), Goety.location("block/cracked_charnel_plinth_top"));
+        sideBottomTopBlock(ModBlocks.CHARNEL_LAMP_BLOCK.get(), Goety.location("block/charnel_lamp_top"), Goety.location("block/charnel_lamp"), Goety.location("block/charnel_lamp_top"));
         sideBottomTopBlock(ModBlocks.CHISELED_POLISHED_OMINOUS_STONE_BLOCK.get(), Goety.location("block/chiseled_polished_ominous_stone_top"), Goety.location("block/chiseled_polished_ominous_stone"), Goety.location("block/chiseled_polished_ominous_stone_top"));
         sideBottomTopBlock(ModBlocks.TOP_SOILED_END_BASALT.get(), Goety.location("block/end_soil"), Goety.location("block/top_soiled_end_basalt"), Goety.location("block/end_basalt_top"));
         sideBottomTopBlock(ModBlocks.BOTTOM_SOILED_END_BASALT.get(), Goety.location("block/end_basalt_top"), Goety.location("block/bottom_soiled_end_basalt"), Goety.location("block/end_soil"));
@@ -256,6 +266,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         logBlockWithItem((RotatedPillarBlock) ModBlocks.STRIPPED_MARSH_LOG.get());
         logBlockWithItem((RotatedPillarBlock) ModBlocks.STRIPPED_WINDSWEPT_LOG.get());
         logBlockWithItem((RotatedPillarBlock) ModBlocks.STRIPPED_PINE_LOG.get());
+
+        logBlockWithItem((RotatedPillarBlock) ModBlocks.CHARNEL_PILLAR_BLOCK.get());
+        logBlockWithItem((RotatedPillarBlock) ModBlocks.CHISELED_CHARNEL_PILLAR_BLOCK.get());
 
         logBlockWithItem((RotatedPillarBlock) ModBlocks.RED_SILTSTONE_PILLAR_BLOCK.get());
         logBlockWithItem((RotatedPillarBlock) ModBlocks.BLUE_SILTSTONE_PILLAR_BLOCK.get());
@@ -313,6 +326,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         slabBlockWithItem((SlabBlock) ModBlocks.CHORUS_SLAB.get(), Goety.location("block/chorus_planks"));
         slabBlockWithItem((SlabBlock) ModBlocks.CHORUS_WOOD_SLAB.get(), Goety.location("block/chorus_wood"), Goety.location("block/chorus_log"), Goety.location("block/chorus_log"));
         slabBlockWithItem((SlabBlock) ModBlocks.CORRUPT_CHORUS_SLAB.get(), Goety.location("block/corrupt_chorus_planks"));
+
+        slabBlockWithItem((SlabBlock) ModBlocks.CHARNEL_STONE_SLAB_BLOCK.get(), Goety.location("block/charnel_stone"), Goety.location("block/charnel_stone"), Goety.location("block/charnel_stone_top"));
+        slabBlockWithItem((SlabBlock) ModBlocks.CHARNEL_STONE_POLISHED_SLAB_BLOCK.get(), Goety.location("block/charnel_stone_polished"));
+        slabBlockWithItem((SlabBlock) ModBlocks.CHARNEL_BRICK_SLAB_BLOCK.get(), Goety.location("block/charnel_bricks"));
+        slabBlockWithItem((SlabBlock) ModBlocks.CHARNEL_TILE_SLAB_BLOCK.get(), Goety.location("block/charnel_tiles"));
 
         slabBlockWithItem((SlabBlock) ModBlocks.CRACKED_MARBLE_SLAB.get(), Goety.location("block/cracked_marble"));
         slabBlockWithItem((SlabBlock) ModBlocks.SMOOTH_MARBLE_SLAB.get(), Goety.location("block/marble"));
@@ -385,6 +403,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         stairsBlockWithItem((StairBlock) ModBlocks.CHORUS_WOOD_STAIRS.get(), Goety.location("block/chorus_log"));
         stairsBlockWithItem((StairBlock) ModBlocks.CORRUPT_CHORUS_STAIRS.get(), Goety.location("block/corrupt_chorus_planks"));
 
+        stairsBlockWithItem((StairBlock) ModBlocks.CHARNEL_STONE_STAIRS_BLOCK.get(), Goety.location("block/charnel_stone"));
+        stairsBlockWithItem((StairBlock) ModBlocks.CHARNEL_STONE_POLISHED_STAIRS_BLOCK.get(), Goety.location("block/charnel_stone_polished"));
+        stairsBlockWithItem((StairBlock) ModBlocks.CHARNEL_BRICK_STAIRS_BLOCK.get(), Goety.location("block/charnel_bricks"));
+        stairsBlockWithItem((StairBlock) ModBlocks.CHARNEL_TILE_STAIRS_BLOCK.get(), Goety.location("block/charnel_tiles"));
+
         stairsBlockWithItem((StairBlock) ModBlocks.MARBLE_STAIRS_BLOCK.get(), Goety.location("block/marble"));
         stairsBlockWithItem((StairBlock) ModBlocks.SLATE_MARBLE_STAIRS_BLOCK.get(), Goety.location("block/slate_marble"));
 
@@ -434,6 +457,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         trapdoorBlockWithRenderType((TrapDoorBlock) ModBlocks.PINE_TRAPDOOR.get(), Goety.location("block/pine_trapdoor"), false, "cutout");
         trapdoorBlockWithRenderType((TrapDoorBlock) ModBlocks.CHORUS_TRAPDOOR.get(), Goety.location("block/chorus_trapdoor"), false, "cutout");
         trapdoorBlockWithRenderType((TrapDoorBlock) ModBlocks.CORRUPT_CHORUS_TRAPDOOR.get(), Goety.location("block/corrupt_chorus_trapdoor"), false, "cutout");
+
+        wallBlockWithItem((WallBlock) ModBlocks.CHARNEL_STONE_POLISHED_WALL_BLOCK.get(), Goety.location("block/charnel_stone_polished"));
+        wallBlockWithItem((WallBlock) ModBlocks.CHARNEL_BRICK_WALL_BLOCK.get(), Goety.location("block/charnel_bricks"));
+        wallBlockWithItem((WallBlock) ModBlocks.CHARNEL_TILE_WALL_BLOCK.get(), Goety.location("block/charnel_tiles"));
 
         wallBlockWithItem((WallBlock) ModBlocks.CRAGROCKS_WALL_BLOCK.get(), Goety.location("block/cragrocks"));
         wallBlockWithItem((WallBlock) ModBlocks.CRAG_TILE_WALL_BLOCK.get(), Goety.location("block/crag_tiles"));

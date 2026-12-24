@@ -677,6 +677,7 @@ public class Goety {
         event.put(ModEntityType.IMPERIAL_GUARD_SERVANT.get(), ImperialGuardServant.setCustomAttributes().build());
         event.put(ModEntityType.PIKER_SERVANT.get(), PikerServant.setCustomAttributes().build());
         event.put(ModEntityType.SIGNALER_SERVANT.get(), SignalerServant.setCustomAttributes().build());
+        event.put(ModEntityType.EXCAVATOR_SERVANT.get(), ExcavatorServant.setCustomAttributes().build());
         event.put(ModEntityType.VINDICATOR_SERVANT.get(), VindicatorServant.setCustomAttributes().build());
         event.put(ModEntityType.VINDICATOR_CHEF_SERVANT.get(), VindicatorChefServant.setCustomAttributes().build());
         event.put(ModEntityType.MOUNTAINEER_SERVANT.get(), MountaineerServant.setCustomAttributes().build());
@@ -721,6 +722,7 @@ public class Goety {
         event.put(ModEntityType.STONE_MINISTROSITY.get(), StoneMinistrosity.setCustomAttributes().build());
         event.put(ModEntityType.REDSTONE_MINISTROSITY.get(), RedstoneMinistrosity.setCustomAttributes().build());
         event.put(ModEntityType.FLAME_CONSTRUCT.get(), FlameConstruct.setCustomAttributes().build());
+        event.put(ModEntityType.MUD_GOLEM.get(), MudGolem.setCustomAttributes().build());
         event.put(ModEntityType.ICE_GOLEM.get(), IceGolem.setCustomAttributes().build());
         event.put(ModEntityType.SQUALL_GOLEM.get(), SquallGolem.setCustomAttributes().build());
         event.put(ModEntityType.REDSTONE_GOLEM.get(), RedstoneGolem.setCustomAttributes().build());

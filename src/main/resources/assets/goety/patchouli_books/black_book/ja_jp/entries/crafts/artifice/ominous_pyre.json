@@ -25,12 +25,18 @@
     {
       "type": "patchouli:text",
       "title": "パイカーの従者",
+      "advancement": "goety:goety/read_front_scroll",
       "text": "$(o)注:$(l:goety:rumors/desert)前線のスクロール$()を読む必要がある$()$(br)必要: $(li)ネオラジャー $(li)2 砥石 $(li)2 鍛冶台 $(li)16 木のフェンス $(li)32 原木 $(li)4 樽 $(li)4 ベッド $(li)2 金床"
     },
     {
       "type": "patchouli:text",
       "title": "シグナラーの従者",
       "text": "必要: $(li)ネオラジャー $(li)2 焚き火 $(li)4 ベッド $(li)4 樽"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "エクスカベーターの従者",
+      "text": "必要: $(li)ネオラジャー $(li)4 樽 $(li)8 あらゆる鉱石ブロック $(li)4 ランタン $(li)64 あらゆる深層岩 $(li)2 かまど $(li)1 作業台 $(li)1 焚き火"
     },
     {
       "type": "patchouli:text",

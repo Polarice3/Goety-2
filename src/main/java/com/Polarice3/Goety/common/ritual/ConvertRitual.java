@@ -46,6 +46,9 @@ public class ConvertRitual extends Ritual {
         EntityType<?> entityType = this.recipe.getEntityToConvertInto();
         if (entityType != null && tileEntity.getConvertEntity != null) {
             Entity entity = MobUtil.convertTo(tileEntity.getConvertEntity, entityType, true, this.newEquip, this.tame ? castingPlayer : null);
+            if (tileEntity.getConvertEntity != null && entity instanceof LivingEntity outcome) {
+                net.minecraftforge.event.ForgeEventFactory.onLivingConvert(tileEntity.getConvertEntity, outcome);
+            }
             if (entity instanceof Mob mob){
                 mob.spawnAnim();
             }

@@ -139,7 +139,7 @@ public class BurningHoglin extends Summoned implements ICharger, HoglinBase {
             double d0 = serverLevel.getRandom().nextGaussian() * 0.02D;
             double d1 = serverLevel.getRandom().nextGaussian() * 0.02D;
             double d2 = serverLevel.getRandom().nextGaussian() * 0.02D;
-            serverLevel.sendParticles(ModParticleTypes.SMALL_FIRE.get(), this.getRandomX(0.5D), this.getRandomY(), this.getRandomZ(0.5D), 0, d0, d1, d2, 1.0F);
+            serverLevel.sendParticles(ModParticleTypes.SMALL_FIRE_REVERSIBLE.get(), this.getRandomX(0.5D), this.getRandomY(), this.getRandomZ(0.5D), 0, d0, d1, d2, 1.0F);
         }
     }
 
