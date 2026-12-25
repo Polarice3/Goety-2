@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:ghost_sickness",
+      "required": false
+    }
+  ]
+}

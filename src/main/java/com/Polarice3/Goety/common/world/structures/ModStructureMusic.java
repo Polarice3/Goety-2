@@ -19,15 +19,15 @@ import java.util.function.Supplier;
 public class ModStructureMusic {
     private static final Map<ResourceLocation, StructureMusic> REGISTRY = new LinkedHashMap<>();
 
-    public static final StructureMusic ROYAL_TRIBUTE = register("royal_tribute", ModSounds.ROYAL_TRIBUTE_MUSIC, 0.05F, false);
+    public static final StructureMusic ROYAL_TRIBUTE = register("royal_tribute", ModSounds.ROYAL_TRIBUTE_MUSIC, 0.5F, false);
     public static final StructureMusic SPIDER_DEN = register("spider_den", ModSounds.SPIDER_DEN_MUSIC, 0.5F, true);
     public static final StructureMusic GRAVEYARD = register("graveyard", ModSounds.GRAVEYARD_MUSIC, 0.25F, true);
-    public static final StructureMusic WIND_SHRINE = register("wind_shrine", ModSounds.WIND_SHRINE_MUSIC, 1.0F, true);
+    public static final StructureMusic WIND_SHRINE = register("wind_shrine", ModSounds.WIND_SHRINE_MUSIC, 0.5F, true);
     public static final StructureMusic CRYPT = register("crypt", ModSounds.CRYPT_MUSIC, 1.0F, true);
     public static final StructureMusic FINAL_TERMINAL = register("final_terminal", ModSounds.FINAL_TERMINAL_MUSIC, 0.5F, true);
 
-    public static final StructureMusic ANCIENT_CITY = register("ancient_city", ModSounds.ANCIENT_CITY_MUSIC, 1.0F, true);
-    public static final StructureMusic STRONGHOLD = register("stronghold", ModSounds.STRONGHOLD_MUSIC, 0.5F, true);
+    public static final StructureMusic ANCIENT_CITY = register("ancient_city", ModSounds.ANCIENT_CITY_MUSIC, 0.5F, true);
+    public static final StructureMusic STRONGHOLD = register("stronghold", ModSounds.STRONGHOLD_MUSIC, 0.1F, true);
 
     public static StructureMusic register(String name, Supplier<SoundEvent> sound, float volume, boolean loop) {
         ResourceLocation id = Goety.location(name);

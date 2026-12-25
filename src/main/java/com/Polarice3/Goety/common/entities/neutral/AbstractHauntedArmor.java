@@ -8,6 +8,8 @@ import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.init.ModTags;
+import com.Polarice3.Goety.utils.EffectsUtil;
 import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
@@ -331,7 +333,7 @@ public abstract class AbstractHauntedArmor extends Summoned implements CrossbowA
 
     @Override
     public boolean canBeAffected(MobEffectInstance pPotioneffect) {
-        return pPotioneffect.getEffect().getAttributeModifiers().containsKey(Attributes.ARMOR);
+        return pPotioneffect.getEffect().getAttributeModifiers().containsKey(Attributes.ARMOR) || EffectsUtil.is(pPotioneffect.getEffect(), ModTags.Effects.HAUNTED_ARMOR_VULNERABLE);
     }
 
     @Override

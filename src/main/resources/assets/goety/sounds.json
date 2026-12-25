@@ -10400,7 +10400,7 @@
   "final_terminal_music": {
     "sounds": [
       {
-        "name": "goety:music/bgm/obsidian_gate_tower",
+        "name": "goety:music/bgm/broken_citadel",
         "stream": true
       }
     ]
@@ -10416,7 +10416,7 @@
   "stronghold_music": {
     "sounds": [
       {
-        "name": "goety:music/bgm/stronghold",
+        "name": "goety:music/bgm/stronghold_vault",
         "stream": true
       }
     ]

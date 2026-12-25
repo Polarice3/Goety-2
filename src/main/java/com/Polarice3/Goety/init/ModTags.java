@@ -136,6 +136,7 @@ public class ModTags {
 
         public static final TagKey<MobEffect> LICH_IMMUNE = tag("lich_immune");
         public static final TagKey<MobEffect> UNPURIFIABLE = tag("unpurifiable");
+        public static final TagKey<MobEffect> HAUNTED_ARMOR_VULNERABLE = tag("haunted_armor_vulnerable");
 
         private static TagKey<MobEffect> tag(String name) {
             return TagKey.create(Registries.MOB_EFFECT, Goety.location(name));
