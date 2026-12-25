@@ -46,6 +46,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -157,7 +158,12 @@ public class MudGolem extends RaiderGolemServant implements ILooter, IAnimated {
     }
 
     public float getWalkTargetValue(BlockPos p_34516_, LevelReader p_34517_) {
-        return p_34517_.getBlockState(p_34516_.below()).getBlock() instanceof FarmBlock ? 10.0F : 0.0F;
+        return isFarmland(p_34517_, p_34516_.below()) ? 10.0F : 0.0F;
+    }
+
+    public static boolean isFarmland(BlockGetter level, BlockPos pos) {
+        BlockState blockState = level.getBlockState(pos);
+        return blockState.getBlock() instanceof FarmBlock || blockState.canSustainPlant(level, pos, Direction.UP, (net.minecraftforge.common.IPlantable) Blocks.WHEAT);
     }
 
     @Nullable
@@ -318,7 +324,10 @@ public class MudGolem extends RaiderGolemServant implements ILooter, IAnimated {
     }
 
     public static boolean validSeed(ItemStack stack) {
-        return stack.is(Tags.Items.SEEDS);
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return stack.is(Tags.Items.SEEDS) || stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof CropBlock;
     }
 
     public static int getSupplyLimit(ItemStack stack) {
@@ -862,11 +871,17 @@ public class MudGolem extends RaiderGolemServant implements ILooter, IAnimated {
             if (!validSeed(itemstack)) {
                 return false;
             }
+            BlockPos below = pos.below();
+            BlockState soil = level.getBlockState(below);
             if (itemstack.getItem() instanceof BlockItem blockitem) {
                 Block block = blockitem.getBlock();
-                return block instanceof CropBlock || block.defaultBlockState().canSurvive(level, pos);
+                if (block instanceof net.minecraftforge.common.IPlantable plantable) {
+                    return soil.canSustainPlant(level, below, Direction.UP, plantable);
+                }
+                return block.defaultBlockState().canSurvive(level, pos);
             } else if (itemstack.getItem() instanceof net.minecraftforge.common.IPlantable plantable) {
-                return plantable.getPlantType(level, pos) == net.minecraftforge.common.PlantType.CROP;
+                return plantable.getPlantType(level, pos) == net.minecraftforge.common.PlantType.CROP
+                        && soil.canSustainPlant(level, below, Direction.UP, plantable);
             }
             return false;
         }
@@ -941,7 +956,7 @@ public class MudGolem extends RaiderGolemServant implements ILooter, IAnimated {
         }
 
         private boolean isEmptyFarmland(Level level, BlockPos pos) {
-            return level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).getBlock() instanceof FarmBlock;
+            return level.getBlockState(pos).isAir() && isFarmland(level, pos.below());
         }
 
         private boolean isStemFruit(Level level, BlockPos pos) {

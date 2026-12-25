@@ -2,6 +2,7 @@ package com.Polarice3.Goety.common.entities.ally.illager;
 
 import com.Polarice3.Goety.api.entities.IMobCrafter;
 import com.Polarice3.Goety.common.entities.ai.IllagerChestGoal;
+import com.Polarice3.Goety.common.entities.ai.IllagerPutFoodChestGoal;
 import com.Polarice3.Goety.common.entities.ai.MobCraftingGoal;
 import com.Polarice3.Goety.common.entities.ai.MobFurnaceGoal;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
@@ -186,9 +187,22 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
     public boolean validLootToStore(ItemStack itemStack) {
         boolean flag = super.validLootToStore(itemStack);
         if (this.level instanceof ServerLevel serverLevel) {
-            return flag && !isCraftingIngredient(itemStack, serverLevel);
+            return flag && !validCook(itemStack, serverLevel) && !isCraftingIngredient(itemStack, serverLevel);
         }
         return flag;
+    }
+
+    @Override
+    public boolean isExcessFood(ItemStack itemStack) {
+        return super.isExcessFood(itemStack)
+                && !(this.level instanceof ServerLevel serverLevel && validCook(itemStack, serverLevel));
+    }
+
+    public void addOrDrop(ItemStack itemStack) {
+        ItemStack remainder = this.getInventory().addItem(itemStack);
+        if (!remainder.isEmpty()) {
+            this.spawnAtLocation(remainder);
+        }
     }
 
     @Nullable
@@ -314,9 +328,7 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
             Optional<ItemStack> optional = this.mob.itemsInInv(itemStack -> validCook(itemStack, serverLevel)).stream().findFirst();
             if (optional.isPresent()){
                 ItemStack itemStack = smelt(optional.get().split(1), serverLevel);
-                if (this.mob.getInventory().canAddItem(itemStack)) {
-                    this.mob.getInventory().addItem(itemStack);
-                }
+                this.mob.addOrDrop(itemStack);
             }
         }
 
@@ -382,9 +394,7 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
                                 if (slot.isEmpty()) {
                                     inv.setItem(i, remainder);
                                 } else if (!remainder.isEmpty()) {
-                                    if (inv.canAddItem(remainder)) {
-                                        inv.addItem(remainder);
-                                    }
+                                    this.mob.addOrDrop(remainder);
                                 }
                                 break;
                             }
@@ -392,10 +402,8 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
                     }
                     inv.setChanged();
 
-                    if (inv.canAddItem(result)) {
-                        inv.addItem(result);
-                        serverLevel.playSound(null, this.mob.blockPosition(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, this.mob.getSoundSource(), 0.5F, 1.0F);
-                    }
+                    this.mob.addOrDrop(result);
+                    serverLevel.playSound(null, this.mob.blockPosition(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, this.mob.getSoundSource(), 0.5F, 1.0F);
                 }
             }
         }
@@ -424,6 +432,37 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
             return true;
         }
 
+        public int getCarryLimit(ItemStack itemStack) {
+            if (this.illager.isExcessFood(itemStack)) {
+                return IllagerPutFoodChestGoal.getKeptAmount(itemStack);
+            }
+            return Math.max(itemStack.getMaxStackSize(), 9);
+        }
+
+        public int getAmountToTake(ItemStack itemStack) {
+            if (itemStack.isEmpty() || !this.illager.getInventory().canAddItem(itemStack)) {
+                return 0;
+            }
+            int limit = this.getCarryLimit(itemStack);
+            int carried = this.illager.getInventory().countItem(itemStack.getItem());
+            if (carried > limit / 2) {
+                return 0;
+            }
+            return Math.min(limit - carried, itemStack.getCount());
+        }
+
+        public boolean hasAnythingToTake() {
+            Container container = this.getChest(this.illager.level, this.illager.getChestPos());
+            if (container != null) {
+                for (ItemStack itemStack : this.getItems(container)) {
+                    if (this.getAmountToTake(itemStack) > 0) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
         @Override
         public boolean canUse() {
             if (this.illager.getChestPos() == null) {
@@ -442,12 +481,7 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
             if (!this.isChestRaidable(this.illager.level, this.illager.getChestPos())){
                 return false;
             }
-            if (this.hasNoRoomForLoot()) {
-                return false;
-            }
-            if (this.illager.itemsInInv(itemStack ->
-                    this.illager.level instanceof ServerLevel serverLevel
-                            && (validCook(itemStack, serverLevel) || isCraftingIngredient(itemStack, serverLevel))).size() >= 24) {
+            if (!this.hasAnythingToTake()) {
                 return false;
             }
             return super.canUse();
@@ -456,13 +490,7 @@ public class VindicatorChefServant extends VindicatorServant implements IMobCraf
         @Override
         public void chestInteract(Container container) {
             for (ItemStack itemStack : this.getItems(container)) {
-                if (itemStack.isEmpty()) {
-                    continue;
-                }
-                if (!this.illager.getInventory().canAddItem(itemStack)) {
-                    continue;
-                }
-                this.takeFromChest(container, itemStack, itemStack.getCount());
+                this.takeFromChest(container, itemStack, this.getAmountToTake(itemStack));
             }
         }
     }

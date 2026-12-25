@@ -605,7 +605,15 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
     }
 
     public boolean hasExcessFood() {
-        return this.countFoodInInventory() > 24;
+        return this.countExcessFood() > 24;
+    }
+
+    public boolean isExcessFood(ItemStack itemStack) {
+        return this.validFood(itemStack) && this.canEat(itemStack);
+    }
+
+    public int countExcessFood() {
+        return this.itemsInInv(this::isExcessFood).stream().mapToInt(ItemStack::getCount).sum();
     }
 
     public boolean canHaveMoreFood() {
@@ -954,6 +962,10 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
         public Predicate<ItemStack> predicate = itemStack -> false;
         public Predicate<LivingEntity> targetPredicate = living -> false;
         public int throwTime;
+        public int chaseTime;
+        @Nullable
+        public LivingEntity unreachable;
+        public int retryTick;
 
         public ThrowItemGoal(AbstractIllagerServant illager){
             this.illager = illager;
@@ -969,9 +981,9 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
                     && !this.illager.isCelebrating()
                     && this.hasItem()){
                 this.target = this.getThrowTarget();
-                if (this.target != null) {
+                if (this.target != null && this.isReachable(this.target)) {
                     if (this.illager.isStaying()) {
-                        return this.illager.isWithinThrowingDistance(this.target) && this.illager.hasLineOfSight(this.target);
+                        return this.isWithinThrowingDistance() && this.illager.hasLineOfSight(this.target);
                     }
                     return this.target.distanceTo(this.illager) <= 8.0D && this.illager.hasLineOfSight(this.target);
                 }
@@ -983,6 +995,11 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
         public void stop() {
             this.target = null;
             this.throwTime = 0;
+            this.chaseTime = 0;
+        }
+
+        public boolean isReachable(LivingEntity living) {
+            return living != this.unreachable || this.illager.tickCount >= this.retryTick;
         }
 
         public boolean isWithinThrowingDistance() {
@@ -995,21 +1012,28 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
         public void tick() {
             if (this.target == null){
                 this.stop();
+                return;
             }
             this.illager.getLookControl().setLookAt(this.target, 10.0F, (float)this.illager.getMaxHeadXRot());
             if (this.isWithinThrowingDistance()){
+                this.chaseTime = 0;
                 this.illager.getNavigation().stop();
+                if (this.target instanceof Mob mob) {
+                    mob.getLookControl().setLookAt(this.illager);
+                    mob.getNavigation().stop();
+                }
                 ++this.throwTime;
                 if (this.throwTime > 20){
                     this.throwItem();
                     this.throwTime = 0;
                 }
+            } else if (++this.chaseTime > 200) {
+                this.unreachable = this.target;
+                this.retryTick = this.illager.tickCount + 200;
+                this.chaseTime = 0;
+                this.illager.getNavigation().stop();
             } else {
                 this.illager.getNavigation().moveTo(this.target, 0.6F);
-            }
-            if (this.target instanceof Mob mob) {
-                mob.getLookControl().setLookAt(this.illager);
-                mob.getNavigation().stop();
             }
         }
 
@@ -1030,17 +1054,17 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
         public LivingEntity getThrowTarget() {
             List<LivingEntity> list = this.illager.level.getEntitiesOfClass(LivingEntity.class, this.illager.getBoundingBox().inflate(16.0D));
             list.sort(Comparator.comparingDouble(this.illager::distanceToSqr));
-            LivingEntity illagerServant = null;
 
             for(LivingEntity servant : list) {
                 if (servant != this.illager
+                        && this.isReachable(servant)
                         && this.targetPredicate.test(servant)
                         && this.illager.hasLineOfSight(servant)) {
-                    illagerServant = servant;
+                    return servant;
                 }
             }
 
-            return illagerServant;
+            return null;
         }
 
         @Override
@@ -1078,10 +1102,34 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
                     (living instanceof AbstractIllagerServant servant1
                             && servant1.getTrueOwner() == illager.getTrueOwner()
                             && servant1.wantsMoreFood()
-                            && !servant1.isBaby()) ||
+                            && !servant1.isBaby()
+                            && this.canGiveTo(living)) ||
                             (living instanceof Prisoner prisoner
                                     && prisoner.getTrueOwner() == illager.getTrueOwner()
-                                    && prisoner.wantsMoreFood());
+                                    && prisoner.wantsMoreFood()
+                                    && this.canGiveTo(living));
+        }
+
+        public boolean canGive(ItemStack itemStack) {
+            return this.illager.isExcessFood(itemStack) && this.predicate.test(itemStack);
+        }
+
+        public boolean canReceive(LivingEntity living, ItemStack itemStack) {
+            if (living instanceof AbstractIllagerServant servant) {
+                return servant.validFood(itemStack) && servant.canEat(itemStack) && servant.getInventory().canAddItem(itemStack);
+            } else if (living instanceof Prisoner prisoner) {
+                return prisoner.validFood(itemStack) && prisoner.getInventory().canAddItem(itemStack);
+            }
+            return true;
+        }
+
+        public boolean canGiveTo(LivingEntity living) {
+            return !this.illager.itemsInInv(itemStack -> this.canGive(itemStack) && this.canReceive(living, itemStack)).isEmpty();
+        }
+
+        @Override
+        public boolean hasItem() {
+            return !this.illager.itemsInInv(this::canGive).isEmpty();
         }
 
         @Override
@@ -1103,41 +1151,31 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
 
         public void throwItem() {
             if (this.target == null){
-                this.stop();
+                return;
             }
-            SimpleContainer simpleContainer = this.illager.getInventory();
-            List<ItemStack> list = new ArrayList<>();
-            for (int i = 0; i < simpleContainer.getContainerSize(); ++i){
-                ItemStack itemstack1 = simpleContainer.getItem(i);
-                Item item = itemstack1.getItem();
-                if (!itemstack1.isEmpty()) {
-                    if (item.isEdible()) {
-                        int j = 0;
-                        if (itemstack1.getCount() > itemstack1.getMaxStackSize() / 2) {
-                            j = itemstack1.getCount() / 2;
-                        }
-
-                        if (itemstack1.getCount() > 24) {
-                            j = itemstack1.getCount() - 24;
-                        }
-
-                        if (j > 0) {
-                            list.add(itemstack1.split(j));
-                        }
-                    }
+            int excess = this.illager.countExcessFood() - 24;
+            boolean received = false;
+            for (ItemStack itemStack : this.illager.itemsInInv(this::canGive)) {
+                if (excess <= 0) {
+                    break;
                 }
+                if (!this.canReceive(this.target, itemStack)) {
+                    continue;
+                }
+                int amount = Math.min(itemStack.getCount(), excess);
+                if (this.target instanceof InventoryCarrier carrier) {
+                    ItemStack remainder = carrier.getInventory().addItem(itemStack.copyWithCount(amount));
+                    amount -= remainder.getCount();
+                    itemStack.shrink(amount);
+                    received |= amount > 0;
+                } else {
+                    BehaviorUtils.throwItem(this.illager, itemStack.split(amount), this.target.position());
+                }
+                excess -= amount;
             }
-            if (!list.isEmpty()) {
-                for (ItemStack itemStack : list) {
-                    if (this.target instanceof InventoryCarrier carrier) {
-                        if (carrier.getInventory().canAddItem(itemStack)){
-                            carrier.getInventory().addItem(itemStack.copyAndClear());
-                            this.target.playSound(SoundEvents.ITEM_PICKUP);
-                        }
-                    } else {
-                        BehaviorUtils.throwItem(this.illager, itemStack.copyAndClear(), this.target.position());
-                    }
-                }
+            this.illager.getInventory().setChanged();
+            if (received) {
+                this.target.playSound(SoundEvents.ITEM_PICKUP);
             }
         }
     }

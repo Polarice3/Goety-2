@@ -1151,6 +1151,10 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public Predicate<ItemStack> predicate = itemStack -> false;
         public Predicate<LivingEntity> targetPredicate = living -> false;
         public int throwTime;
+        public int chaseTime;
+        @Nullable
+        public LivingEntity unreachable;
+        public int retryTick;
 
         public ThrowItemGoal(Prisoner prisoner){
             this.prisoner = prisoner;
@@ -1161,9 +1165,9 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public boolean canUse() {
             if (this.hasItem()){
                 this.target = this.getThrowTarget();
-                if (this.target != null) {
+                if (this.target != null && this.isReachable(this.target)) {
                     if (this.prisoner.isStaying()) {
-                        return this.prisoner.isWithinThrowingDistance(this.target) && this.prisoner.hasLineOfSight(this.target);
+                        return this.isWithinThrowingDistance() && this.prisoner.hasLineOfSight(this.target);
                     }
                     return this.target.distanceTo(this.prisoner) <= 8.0D && this.prisoner.hasLineOfSight(this.target);
                 }
@@ -1175,6 +1179,11 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public void stop() {
             this.target = null;
             this.throwTime = 0;
+            this.chaseTime = 0;
+        }
+
+        public boolean isReachable(LivingEntity living) {
+            return living != this.unreachable || this.prisoner.tickCount >= this.retryTick;
         }
 
         public boolean isWithinThrowingDistance() {
@@ -1187,21 +1196,28 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public void tick() {
             if (this.target == null){
                 this.stop();
+                return;
             }
             this.prisoner.getLookControl().setLookAt(this.target, 10.0F, (float)this.prisoner.getMaxHeadXRot());
             if (this.isWithinThrowingDistance()){
+                this.chaseTime = 0;
                 this.prisoner.getNavigation().stop();
+                if (this.target instanceof Mob mob) {
+                    mob.getLookControl().setLookAt(this.prisoner);
+                    mob.getNavigation().stop();
+                }
                 ++this.throwTime;
                 if (this.throwTime > 20){
                     this.throwItem();
                     this.throwTime = 0;
                 }
+            } else if (++this.chaseTime > 200) {
+                this.unreachable = this.target;
+                this.retryTick = this.prisoner.tickCount + 200;
+                this.chaseTime = 0;
+                this.prisoner.getNavigation().stop();
             } else {
                 this.prisoner.getNavigation().moveTo(this.target, 0.6F);
-            }
-            if (this.target instanceof Mob mob) {
-                mob.getLookControl().setLookAt(this.prisoner);
-                mob.getNavigation().stop();
             }
         }
 
@@ -1222,17 +1238,17 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
         public LivingEntity getThrowTarget() {
             List<LivingEntity> list = this.prisoner.level.getEntitiesOfClass(LivingEntity.class, this.prisoner.getBoundingBox().inflate(16.0D));
             list.sort(Comparator.comparingDouble(this.prisoner::distanceToSqr));
-            LivingEntity target = null;
 
             for(LivingEntity servant : list) {
                 if (servant != this.prisoner
+                        && this.isReachable(servant)
                         && this.targetPredicate.test(servant)
                         && this.prisoner.hasLineOfSight(servant)) {
-                    target = servant;
+                    return servant;
                 }
             }
 
-            return target;
+            return null;
         }
 
         @Override
@@ -1252,7 +1268,7 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
                             && !servant1.inventoryFull()
                             && !servant1.isBaby()) ||
                             (prisoner.getTrueOwner() instanceof Player
-                            && living == prisoner.getTrueOwner());
+                                    && living == prisoner.getTrueOwner());
         }
 
         @Override
@@ -1274,28 +1290,21 @@ public class Prisoner extends RaiderServant implements VillagerDataHolder, ILoot
 
         public void throwItem() {
             if (this.target == null) {
-                this.stop();
+                return;
             }
-            SimpleContainer simpleContainer = this.prisoner.getInventory();
-            List<ItemStack> list = new ArrayList<>();
-            for (int i = 0; i < simpleContainer.getContainerSize(); ++i){
-                ItemStack itemstack1 = simpleContainer.getItem(i);
-                if (this.predicate.test(itemstack1)) {
-                    list.add(itemstack1.copyAndClear());
-                }
-            }
-            if (!list.isEmpty()) {
-                for (ItemStack itemStack : list) {
-                    if (this.target instanceof InventoryCarrier carrier) {
-                        if (carrier.getInventory().canAddItem(itemStack)){
-                            carrier.getInventory().addItem(itemStack.copyAndClear());
-                            this.target.playSound(SoundEvents.ITEM_PICKUP);
-                        }
-                    } else {
-                        BehaviorUtils.throwItem(this.prisoner, itemStack.copyAndClear(), this.target.position());
+            for (ItemStack itemStack : this.prisoner.itemsInInv(this.predicate)) {
+                if (this.target instanceof InventoryCarrier carrier) {
+                    int count = itemStack.getCount();
+                    ItemStack remainder = carrier.getInventory().addItem(itemStack.copy());
+                    if (remainder.getCount() < count) {
+                        itemStack.setCount(remainder.getCount());
+                        this.target.playSound(SoundEvents.ITEM_PICKUP);
                     }
+                } else {
+                    BehaviorUtils.throwItem(this.prisoner, itemStack.copyAndClear(), this.target.position());
                 }
             }
+            this.prisoner.getInventory().setChanged();
         }
     }
 

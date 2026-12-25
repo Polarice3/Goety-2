@@ -11,8 +11,12 @@ public class IllagerPutFoodChestGoal<T extends AbstractIllagerServant> extends I
 
     public IllagerPutFoodChestGoal(T illager) {
         super(illager);
-        this.predicate = illager::canEat;
+        this.predicate = itemStack -> illager.isExcessFood(itemStack) && itemStack.getCount() > getKeptAmount(itemStack);
         this.chestPredicate = itemStack -> true;
+    }
+
+    public static int getKeptAmount(ItemStack itemStack) {
+        return Math.max(1, Math.min(24, itemStack.getMaxStackSize() / 2));
     }
 
     @Override
