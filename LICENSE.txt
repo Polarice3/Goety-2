@@ -1,3 +1,3 @@
 All Rights Reserved
 
-All Rights Reserved unless otherwise explicitly stated. Addons are allowed. Custom Art Assets requires permission.
+All Rights Reserved unless otherwise explicitly stated. Making addons are allowed. You're allowed to use art assets for addons that have Goety as a dependency. If not, you need permission from all the contributors.
