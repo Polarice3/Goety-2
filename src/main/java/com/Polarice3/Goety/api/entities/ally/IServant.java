@@ -261,22 +261,42 @@ public interface IServant extends IOwned, IChunkLoader {
             if (MobsConfig.ServantOwnedServantPlayerBenefit.get()) {
                 owner = this.getMasterOwner();
             }
+            boolean matched = false;
+            boolean upgraded = false;
             if (ServantUtil.isNecroHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasUndeadCape(owner) || this.getTrueOwner() instanceof AbstractNecromancer);
-            } else if (ServantUtil.isWildHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasWildRobe(owner));
-            } else if (ServantUtil.isFrostHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasFrostRobes(owner));
-            } else if (ServantUtil.isAbyssHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasAbyssRobes(owner));
-            } else if (ServantUtil.isNetherHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasNetherRobe(owner));
-            } else if (ServantUtil.isWindHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasWindRobes(owner));
-            } else if (ServantUtil.isVoidHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasVoidRobe(owner));
-            } else if (ServantUtil.isGeoHeal(mob)) {
-                this.setUpgraded(CuriosFinder.hasGeoRobe(owner));
+                matched = true;
+                upgraded |= CuriosFinder.hasUndeadCape(owner) || this.getTrueOwner() instanceof AbstractNecromancer;
+            }
+            if (ServantUtil.isWildHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasWildRobe(owner);
+            }
+            if (ServantUtil.isFrostHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasFrostRobes(owner);
+            }
+            if (ServantUtil.isAbyssHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasAbyssRobes(owner);
+            }
+            if (ServantUtil.isNetherHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasNetherRobe(owner);
+            }
+            if (ServantUtil.isWindHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasWindRobes(owner);
+            }
+            if (ServantUtil.isVoidHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasVoidRobe(owner);
+            }
+            if (ServantUtil.isGeoHeal(mob)) {
+                matched = true;
+                upgraded |= CuriosFinder.hasGeoRobe(owner);
+            }
+            if (matched) {
+                this.setUpgraded(upgraded);
             }
         }
     }

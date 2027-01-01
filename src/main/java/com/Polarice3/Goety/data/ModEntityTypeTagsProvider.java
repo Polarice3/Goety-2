@@ -118,6 +118,7 @@ public class ModEntityTypeTagsProvider extends IntrinsicHolderTagsProvider<Entit
                 ModEntityType.BROOD_MOTHER_SERVANT.get(),
                 ModEntityType.STORM_CASTER.get(),
                 ModEntityType.STONE_MINISTROSITY.get(),
+                ModEntityType.COPPER_MINISTROSITY.get(),
                 ModEntityType.REDSTONE_MINISTROSITY.get(),
                 ModEntityType.FLAME_CONSTRUCT.get(),
                 ModEntityType.MUD_GOLEM.get(),

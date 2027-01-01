@@ -8,6 +8,7 @@ import com.Polarice3.Goety.common.network.ModNetwork;
 import com.Polarice3.Goety.common.network.server.SPlayLoopSoundPacket;
 import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.init.ModTags;
 import com.Polarice3.Goety.utils.*;
 import com.google.common.collect.Maps;
 import net.minecraft.Util;
@@ -172,7 +173,7 @@ public class VoidRift extends CastSpellTrap {
                     ServerParticleUtil.gatheringParticles(ParticleTypes.PORTAL, this, serverWorld, (int)range);
                 }
                 for (Entity entity : this.level.getEntitiesOfClass(Entity.class, this.getBoundingBox().inflate(range))) {
-                    if (!(entity instanceof Endermite)) {
+                    if (!entity.getType().is(ModTags.EntityTypes.RIFT_IMMUNE) && !(entity instanceof Endermite)) {
                         if (entity instanceof ModFallingBlock modFallingBlock && modFallingBlock.getMode() == ModFallingBlock.FallingBlockMode.DEBRIS){
                             targets.add(entity);
                             if (entity.distanceTo(this) <= 1.0F){

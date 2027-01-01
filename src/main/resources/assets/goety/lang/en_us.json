@@ -312,6 +312,7 @@
   "entity.goety.wavewhisperer":"Wavewhisperer",
   "entity.goety.leapleaf":"Leapleaf",
   "entity.goety.stone_ministrosity":"Stone Ministrosity",
+  "entity.goety.copper_ministrosity":"Copper Ministrosity",
   "entity.goety.redstone_ministrosity":"Redstone Ministrosity",
   "entity.goety.flame_construct":"Flame Construct",
   "entity.goety.mud_golem":"Mud Golem",
@@ -611,6 +612,7 @@
   "item.goety.wavewhisperer_spawn_egg": "Wavewhisperer Spawn Egg",
   "item.goety.leapleaf_spawn_egg": "Leapleaf Spawn Egg",
   "item.goety.stone_ministrosity_spawn_egg": "Stone Ministrosity Spawn Egg",
+  "item.goety.copper_ministrosity_spawn_egg": "Copper Ministrosity Spawn Egg",
   "item.goety.redstone_ministrosity_spawn_egg": "Redstone Ministrosity Spawn Egg",
   "item.goety.flame_construct_spawn_egg": "Flame Construct Spawn Egg",
   "item.goety.mud_golem_spawn_egg": "Mud Golem Spawn Egg",
@@ -2139,6 +2141,7 @@
   "block.goety.shade_gravestone": "Shade Gravestone",
   "block.goety.shade_ossuary": "Shade Ossuary",
   "block.goety.blazing_cage": "Blazing Cage",
+  "block.goety.fiery_crucible": "Fiery Crucible",
 
   "block.goety.ominous_pyre": "Ominous Pyre",
   "block.goety.ominous_idol": "Ominous Idol",

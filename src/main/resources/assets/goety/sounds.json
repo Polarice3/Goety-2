@@ -4553,6 +4553,20 @@
     ],
     "subtitle": "subtitle.goety.ministrosity_idle"
   },
+  "ministrosity_copper_idle": {
+    "sounds": [
+      {
+        "name": "goety:ministrosity/copper_idle1"
+      },
+      {
+        "name": "goety:ministrosity/copper_idle2"
+      },
+      {
+        "name": "goety:ministrosity/copper_idle3"
+      }
+    ],
+    "subtitle": "subtitle.goety.ministrosity_idle"
+  },
   "ministrosity_redstone_idle": {
     "sounds": [
       {
@@ -4603,6 +4617,84 @@
       }
     ],
     "subtitle": "subtitle.goety.ministrosity_hurt"
+  },
+  "ministrosity_copper_hurt": {
+    "sounds": [
+      {
+        "name": "goety:ministrosity/copper_hurt1"
+      },
+      {
+        "name": "goety:ministrosity/copper_hurt2"
+      },
+      {
+        "name": "goety:ministrosity/copper_hurt3"
+      }
+    ],
+    "subtitle": "subtitle.goety.ministrosity_hurt"
+  },
+  "ministrosity_copper_charge_1": {
+    "sounds": [
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_1_1",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_1_2",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_1_3",
+        "pitch": 1.25
+      }
+    ]
+  },
+  "ministrosity_copper_charge_2": {
+    "sounds": [
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_2_1",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_2_2",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_2_3",
+        "pitch": 1.25
+      }
+    ]
+  },
+  "ministrosity_copper_charge_3": {
+    "sounds": [
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_3_1",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_3_2",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_3_3",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_phase_3_4",
+        "pitch": 1.25
+      }
+    ]
+  },
+  "ministrosity_copper_full_charge": {
+    "sounds": [
+      {
+        "name": "goety:copper_monstrosity/static_charge_explode1",
+        "pitch": 1.25
+      },
+      {
+        "name": "goety:copper_monstrosity/static_charge_explode2",
+        "pitch": 1.25
+      }
+    ]
   },
   "ministrosity_step": {
     "sounds": [

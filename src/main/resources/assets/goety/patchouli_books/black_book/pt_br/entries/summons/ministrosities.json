@@ -18,6 +18,18 @@
     {
       "type": "patchouli:text",
       "text": "Pode-se invocar essas criaturas usando um $(l:focuses/geomancy/ministrous_focus)Foco Ministruosidade$(). Elas podem ser curadas clicando com Pedra nelas."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_copper_ministrosity_thrall"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:copper_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ao conjurar com um $(l:crafts/staff/storm_staff)Cajado da Tempestade$() ou por meio de rituais, convocarão esses Ministruosidades, que causam um pouco menos de dano do que suas contrapartes de pedra, mas carregam lentamente até ficarem totalmente carregadas, momento em que se movem e atacam mais rápido, porém também recebem mais dano. Elas também se curam com energia da alma se seu dono usar um $(l:crafts/garment/storm_robe)Túnica da Tempestade$() ou recebem lingotes de cobre."
     }
   ]
 }

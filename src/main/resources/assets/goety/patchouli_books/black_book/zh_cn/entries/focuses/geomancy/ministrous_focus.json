@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "用这个法术可以召唤一只$(l:summons/ministrosities)岩石小兽$()，这个简易的傀儡可以快速追击并咬伤你的敌人"
+      "text": "此法术能召唤一只$(l:summons/ministrosities)岩石小兽$()。这种构造简单的傀儡能飞快地扑向你的敌人，狠狠咬上一口。"
     },
     {
       "type": "patchouli:crafting",
@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "使用$(l:crafts/staff/geo_staff)地卜魔杖$()承载此聚晶施法时，一次可以召唤更多小兽作战"
+      "text": "使用$(l:crafts/staff/geo_staff)地卜魔杖$()施法能召唤更多的小兽。使用$(l:crafts/staff/storm_staff)风暴魔杖$()施法则会召唤铜小兽。身着$(l:crafts/garment/geo_robe)占卜长袍$()施法时，除非使用风暴魔杖，否则召唤出的便是红石小兽。"
     }
   ]
 }

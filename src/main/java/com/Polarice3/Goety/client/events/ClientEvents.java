@@ -380,6 +380,15 @@ public class ClientEvents {
         }
     }
 
+    private static void clearAbandonedBossMusic() {
+        if (BOSS_MUSIC instanceof BossLoopMusic boss && boss.isAbandoned()) {
+            BOSS_MUSIC = null;
+        }
+        if (PRE_BOSS_MUSIC instanceof PreBossLoopMusic pre && pre.isAbandoned()) {
+            PRE_BOSS_MUSIC = null;
+        }
+    }
+
     public static void playPreBossMusic(SoundEvent soundEvent, SoundEvent postBossMusic, Mob mob){
         playPreBossMusic(soundEvent, postBossMusic, mob, 1.0F, 1.0F, 0);
     }
@@ -398,6 +407,7 @@ public class ClientEvents {
 
     public static void playPreBossMusic(SoundEvent soundEvent, SoundEvent postBossMusic, Mob mob, float volume, float pitch, int withinRange, boolean mustSee){
         if (MainConfig.BossMusic.get()) {
+            clearAbandonedBossMusic();
             Minecraft minecraft = Minecraft.getInstance();
             boolean flag = true;
             if (mustSee) {
@@ -435,6 +445,7 @@ public class ClientEvents {
 
     public static void playBossMusic(SoundEvent soundEvent, SoundEvent postBossMusic, Mob mob, float volume, float pitch){
         if (MainConfig.BossMusic.get()) {
+            clearAbandonedBossMusic();
             Minecraft minecraft = Minecraft.getInstance();
             if (soundEvent != null && mob.isAlive()) {
                 if (isStale(BOSS_MUSIC)) {

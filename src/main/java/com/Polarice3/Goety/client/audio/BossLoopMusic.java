@@ -61,6 +61,10 @@ public class BossLoopMusic extends AbstractTickableSoundInstance {
         return this.isStopped() || minecraft.level == null || this.mobEntity.level() != minecraft.level;
     }
 
+    public boolean isAbandoned() {
+        return !this.mobEntity.isAlive() && !Minecraft.getInstance().getSoundManager().isActive(this);
+    }
+
     private void clear() {
         if (ClientEvents.BOSS_MUSIC == this) {
             ClientEvents.BOSS_MUSIC = null;

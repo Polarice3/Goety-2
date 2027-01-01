@@ -4144,5 +4144,8 @@
   "curios.identifier.focus_bag": "Bolsa de Focos",
   "curios.modifiers.focus_bag": "Quando equipado:",
   "block.goety.mixed_end_rock": "Rocha do End Misturada",
-  "info.goety.excavate.too_far": "O local da escavação fica muito longe!"
+  "info.goety.excavate.too_far": "O local da escavação fica muito longe!",
+  "entity.goety.copper_ministrosity": "Ministruosidade de Cobre",
+  "item.goety.copper_ministrosity_spawn_egg": "Ovo de Ministruosidade de Cobre",
+  "block.goety.fiery_crucible": "Cadinho Ardente"
 }

@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Conjurar com um $(l:crafts/staff/geo_staff)Cajado de Geomancia$() invocará Ministruosidades adicionais."
+      "text": "Elenco com $(l:crafts/staff/geo_staff)Cajado Geomântico$() convocará Ministruosidade adicionais. Elenco com $(l:crafts/staff/storm_staff)Cajado da Tempestade$() convocará os Ministruosidade de Cobre. Fundição enquanto usa $(l:crafts/garment/geo_robe)Túnica Geomântica$() e não com o Cajado da Tempestade, irá invocar Ministruosidade de Redstone em vez disso."
     }
   ]
 }

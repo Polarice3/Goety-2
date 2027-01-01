@@ -1356,8 +1356,8 @@ public class ModEvents {
             if (world.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)){
                 Entity entity = event.getSource().getDirectEntity();
                 if (entity instanceof Fangs){
-                    if (CuriosFinder.findRing(player).getItem() == ModItems.RING_OF_WANT.get()) {
-                        int enchantment = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRing(player));
+                    if (CuriosFinder.findRingOfWant(player).getItem() == ModItems.RING_OF_WANT.get()) {
+                        int enchantment = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRingOfWant(player));
                         if (enchantment >= 3) {
                             if (world.random.nextFloat() <= (enchantment / 9.0F)) {
                                 if (killed.getType() == EntityType.SKELETON) {
@@ -1449,9 +1449,9 @@ public class ModEvents {
                         player = event.getEntity().lastHurtByPlayer;
                     }
                     if (player != null) {
-                        if (CuriosFinder.findRing(player).getItem() == ModItems.RING_OF_WANT.get()) {
-                            if (CuriosFinder.findRing(player).isEnchanted()) {
-                                looting = CuriosFinder.findRing(player).getEnchantmentLevel(ModEnchantments.WANTING.get());
+                        if (CuriosFinder.findRingOfWant(player).getItem() == ModItems.RING_OF_WANT.get()) {
+                            if (CuriosFinder.findRingOfWant(player).isEnchanted()) {
+                                looting = CuriosFinder.findRingOfWant(player).getEnchantmentLevel(ModEnchantments.WANTING.get());
                             }
                         }
                         if (looting > event.getLootingLevel()) {

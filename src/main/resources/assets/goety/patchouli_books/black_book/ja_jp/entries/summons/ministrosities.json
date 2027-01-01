@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "興奮して走り回るだけでなく、石の口で敵を引き裂く小さなゴーレム。"
+      "text": "ミニモンスターは、興奮して走り回るだけでなく、石の顎で敵を引き裂く小さなゴーレムの総称です。"
     },
     {
       "type": "goety:ritual",
@@ -17,7 +17,31 @@
     },
     {
       "type": "patchouli:text",
-      "text": "これらは、$(l:focuses/geomancy/ministrous_focus)ミニモンスターのフォーカス$()を使って呼び出すことができます。また、右クリックで石を与えることで回復できます。"
+      "text": "これらは$(l:focuses/geomancy/ministrous_focus)ミニモンスターのフォーカス$()を使用することで呼び出すことができます。また、石を手に持って右クリックすると、回復させることが可能です。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_redstone_ministrosity_thrall"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:redstone_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:crafts/garment/geo_robe)地のローブ$()を着用した状態で、あるいは儀式を通じて召喚されるこれらの異形の存在は、石でできた同種の個体よりも強力であり、炎に対する耐性を持ちます。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_copper_ministrosity_thrall"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:copper_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:crafts/staff/storm_staff)嵐の杖$()を使用するか、あるいは儀式を行うことで、これらの異形の存在を召喚できます。これらは石でできた同種の個体と比べて与えるダメージがやや低いものの、召喚後に徐々にエネルギーを蓄積していきます。完全にチャージされた状態になると、移動速度と攻撃速度が向上しますが、同時に受けるダメージも増加します。また、銅のインゴットを手に持って右クリックすると、回復させることが可能です。召喚主が$(l:crafts/garment/storm_robe)嵐のローブ$()を着用している場合はソウルエネルギーによって回復できます。"
     }
   ]
 }

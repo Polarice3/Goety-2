@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "__comment": "entities immune to being pulled into Void Rifts",
+  "values": [
+    "goety:ender_keeper"
+  ]
+}

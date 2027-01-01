@@ -1,0 +1,26 @@
+{
+  "name": "炎の坩堝",
+  "icon": "goety:fiery_crucible",
+  "category": "goety:crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "あなたは魔法の石の坩堝(るつぼ)を作り出すことに成功した。適切な素材を投入すれば、大地の力によってミニモンスター(の従者)を成形し、生み出すことができる。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:fiery_crucible"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "坩堝に「石」を投入すると、石のミニモンスターが生成されます。また、レッドストーンブロックや銅ブロックを投入することで、亜種のミニモンスターを生成することも可能です。スパイダーネストと同様に、杖を持って右クリックすると、有効なターゲットが近くにいる場合にのみ、ミニモンスターが出現するよう設定できます。さらに、しゃがんだ状態で操作を行うと、出現した従者がそのブロックの周囲を警護するのか、それとも所有者にフォローするのかという挙動を切り替えることができます。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "frank mayonnaiseによって提案されました。"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:fiery_crucible": 1
+  }
+}

@@ -83,7 +83,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.Predicate;
 
-public class GraveMonstrosity extends AbstractGolemServant implements IAnimated, IPoise, IAutoRideable, IMonstrosity {
+public class GraveMonstrosity extends AbstractGolemServant implements PlayerRideable, IAnimated, IPoise, IAutoRideable, IMonstrosity {
     private static final EntityDataAccessor<Integer> ANIM_STATE = SynchedEntityData.defineId(GraveMonstrosity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> AUTO_MODE = SynchedEntityData.defineId(GraveMonstrosity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(GraveMonstrosity.class, EntityDataSerializers.BOOLEAN);

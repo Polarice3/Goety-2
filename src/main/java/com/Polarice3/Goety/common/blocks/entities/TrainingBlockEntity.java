@@ -262,7 +262,7 @@ public abstract class TrainingBlockEntity extends OwnedBlockEntity implements IT
     public boolean placeItem(ItemStack pStack) {
         if (this.level != null) {
             if (this.isFuel(pStack) && this.trainAmount < this.maxTrainAmount()) {
-                this.itemStack = pStack;
+                this.itemStack = pStack.copyWithCount(1);
                 this.startTraining(1, pStack);
                 if (pStack.hasCraftingRemainingItem()){
                     ItemHelper.addItemEntity(this.level, this.getBlockPos().above(), pStack.getCraftingRemainingItem());

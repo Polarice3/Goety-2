@@ -1532,6 +1532,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
         private int teleportTime;
         private final TargetingConditions startAggroTargetConditions;
         private final TargetingConditions continueAggroTargetConditions = TargetingConditions.forCombat().ignoreInvisibilityTesting().ignoreLineOfSight();
+        public Vec3 prevLoc = Vec3.ZERO;
 
         public WightLookForPlayerGoal(Wight wight, @Nullable Predicate<LivingEntity> predicate) {
             super(wight, Player.class, 10, false, false, predicate);
@@ -1561,6 +1562,7 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
             }
             this.wight.playSound(ModSounds.WIGHT_SCREAM.get(), 3.0F, 0.5F);
             this.teleportTime = 0;
+            this.prevLoc = this.wight.position();
         }
 
         public void stop() {
@@ -1579,7 +1581,14 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
 
         public void tick() {
             if (this.wight.getTarget() == null) {
-                super.setTarget((LivingEntity)null);
+                super.setTarget(null);
+            }
+
+            boolean isNearPrevLoc = false;
+            if (this.prevLoc.distanceTo(this.wight.position()) >= 2.0F) {
+                this.prevLoc = this.wight.position();
+            } else {
+                isNearPrevLoc = true;
             }
 
             if (this.pendingTarget != null) {
@@ -1589,10 +1598,12 @@ public class Wight extends Summoned implements Enemy, NeutralMob, IHiding {
                     super.start();
                 }
             } else {
-                if (this.target != null && !this.wight.isPassenger() && !this.wight.isMeleeAttacking()) {
-                    if ((this.target.distanceToSqr(this.wight) > 256.0D || !this.wight.hasLineOfSight(this.target)) && this.teleportTime++ >= this.adjustedTickDelay(MathHelper.secondsToTicks(3.5F)) && this.wight.teleportNearTo(this.target)) {
+                if (this.target != null && !this.wight.isPassenger() && !this.wight.isMeleeAttacking() && !this.wight.isHiding()) {
+                    if ((this.target.distanceToSqr(this.wight) > 256.0D || !this.wight.hasLineOfSight(this.target) || isNearPrevLoc) && this.teleportTime++ >= this.adjustedTickDelay(MathHelper.secondsToTicks(3.5F)) && this.wight.teleportNearTo(this.target)) {
                         this.teleportTime = 0;
                     }
+                } else {
+                    this.teleportTime = 0;
                 }
 
                 super.tick();

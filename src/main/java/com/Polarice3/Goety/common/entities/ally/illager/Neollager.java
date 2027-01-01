@@ -146,6 +146,15 @@ public class Neollager extends AbstractIllagerServant {
         return false;
     }
 
+    public boolean canWearArmor() {
+        return false;
+    }
+
+    @Override
+    public boolean canHaveWeapon() {
+        return false;
+    }
+
     public int getAge() {
         if (this.level().isClientSide) {
             return this.entityData.get(DATA_BABY_ID) ? -1 : 1;

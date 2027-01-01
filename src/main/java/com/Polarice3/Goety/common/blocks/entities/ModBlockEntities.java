@@ -125,6 +125,9 @@ public class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<BlazingCageBlockEntity>> BLAZING_CAGE = BLOCK_ENTITY.register("blazing_cage",
             () -> BlockEntityType.Builder.of(BlazingCageBlockEntity::new, ModBlocks.BLAZING_CAGE.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<FieryCrucibleBlockEntity>> FIERY_CRUCIBLE = BLOCK_ENTITY.register("fiery_crucible",
+            () -> BlockEntityType.Builder.of(FieryCrucibleBlockEntity::new, ModBlocks.FIERY_CRUCIBLE.get()).build(null));
+
     public static final RegistryObject<BlockEntityType<OminousPyreBlockEntity>> OMINOUS_PYRE = BLOCK_ENTITY.register("ominous_pyre",
             () -> BlockEntityType.Builder.of(OminousPyreBlockEntity::new, ModBlocks.OMINOUS_PYRE.get()).build(null));
 

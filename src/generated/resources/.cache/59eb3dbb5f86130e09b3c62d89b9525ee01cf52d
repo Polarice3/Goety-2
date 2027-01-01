@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-23T16:26:05.2263086	Loot Tables
+// 1.20.1	2026-12-29T17:13:51.3481786	Loot Tables
 1173ad0aef6067156a1c3161e3fe16b8e10b3f92 data/goety/loot_tables/blocks/animator.json
 3680f1ed64d6a43ffeb4318902cf373b057b8db4 data/goety/loot_tables/blocks/apparition_door.json
 975921a90d8fa8d7a0e12f961a5757e1b083ad87 data/goety/loot_tables/blocks/arca.json
@@ -259,6 +259,7 @@ d2792244a14bbbbe5eff9436f2d41e0c91ee0d10 data/goety/loot_tables/blocks/end_stone
 c8b80ae5c1a1d2aaee536364bc014698a2b2639e data/goety/loot_tables/blocks/end_stone_tile_slab.json
 5ffd8d6fdd0f47352c217cf998e0d25029ad6606 data/goety/loot_tables/blocks/end_stone_tile_stairs.json
 6bc8fb45e3d8fee8c8d0fee951ed5bff047ba384 data/goety/loot_tables/blocks/end_wall_lantern.json
+7fb6c7724a943c5316485e0eacab59d19a76e799 data/goety/loot_tables/blocks/fiery_crucible.json
 4b4f65e144f31daacee2f2739668aaa23b61b644 data/goety/loot_tables/blocks/firethorn.json
 e224c00e808f8c2c592ca7cde376c8a940d1d280 data/goety/loot_tables/blocks/forbidden_grass.json
 b6646b8e880b73a6c9665e0dff3275752d013708 data/goety/loot_tables/blocks/freezing_lamp.json

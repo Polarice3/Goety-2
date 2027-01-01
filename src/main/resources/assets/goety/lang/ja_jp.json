@@ -4005,5 +4005,8 @@
   "curios.identifier.focus_bag": "フォーカスバッグ",
   "curios.modifiers.focus_bag": "装備時:",
   "block.goety.mixed_end_rock": "ミックスされたエンドロック",
-  "info.goety.excavate.too_far": "発掘現場は遠すぎる！"
+  "info.goety.excavate.too_far": "発掘現場は遠すぎる！",
+  "entity.goety.copper_ministrosity": "銅のミニモンスター",
+  "item.goety.copper_ministrosity_spawn_egg": "銅のミニモンスターのスポーンエッグ",
+  "block.goety.fiery_crucible": "炎の坩堝"
 }

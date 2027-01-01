@@ -17,6 +17,7 @@ public class ColorUtil {
     public static ColorUtil DARK_PURPLE = new ColorUtil(ChatFormatting.DARK_PURPLE);
     public static ColorUtil LIGHT_PURPLE = new ColorUtil(ChatFormatting.LIGHT_PURPLE);
     public static ColorUtil AQUA = new ColorUtil(ChatFormatting.AQUA);
+    public static ColorUtil YELLOW = new ColorUtil(ChatFormatting.YELLOW);
     public float red;
     public float green;
     public float blue;

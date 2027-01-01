@@ -100,6 +100,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> SHADE_GRAVESTONE = register("shade_gravestone", GravestoneBlock::new);
     public static final RegistryObject<Block> SHADE_OSSUARY = register("shade_ossuary", OssuaryBlock::new);
     public static final RegistryObject<Block> BLAZING_CAGE = register("blazing_cage", BlazingCageBlock::new);
+    public static final RegistryObject<Block> FIERY_CRUCIBLE = register("fiery_crucible", FieryCrucibleBlock::new);
     public static final RegistryObject<Block> OMINOUS_PYRE = register("ominous_pyre", OminousPyreBlock::new);
     public static final RegistryObject<Block> OMINOUS_IDOL = register("ominous_idol", OminousIdolBlock::new, false, LootTableType.EMPTY);
     public static final RegistryObject<Block> OMINOUS_DECREE = register("ominous_decree", OminousDecreeBlock::new, false, LootTableType.EMPTY);

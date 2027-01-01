@@ -26,7 +26,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.CrossbowAttackMob;
 import net.minecraft.world.entity.monster.PatrollingMonster;
@@ -39,6 +38,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -46,6 +46,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -63,8 +65,7 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
 
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(2, new HoldGroundAttackGoal(this, 10.0F));
-        this.goalSelector.addGoal(3, new IllagerCrossbowGoal<>(this, 1.0D, 12.0F));
+        this.goalSelector.addGoal(2, new IllagerCrossbowGoal<>(this, 1.0D, 16.0F));
     }
 
     public static AttributeSupplier.Builder setCustomAttributes(){
@@ -219,7 +220,9 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
 
     public ItemStack getProjectile(ItemStack pShootable) {
         int difficulty = this.level.getCurrentDifficultyAt(this.blockPosition()).getDifficulty().getId();
-        return MobUtil.createFirework(difficulty * 2, DyeColor.values());
+        ItemStack firework = MobUtil.createFirework(difficulty * 2, DyeColor.values());
+        firework.getOrCreateTagElement("Fireworks").putByte("Flight", (byte) 1);
+        return firework;
     }
 
     public void applyRaidBuffs(int pWave, boolean p_213660_2_) {
@@ -247,12 +250,15 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
 
     //Improved codes based on @TeamAbnormal's codes: https://github.com/team-abnormals/savage-and-ravage/blob/1.20.x/src/main/java/com/teamabnormals/savage_and_ravage/common/entity/ai/goal/ImprovedCrossbowGoal.java
     public static class IllagerCrossbowGoal<T extends PathfinderMob & RangedAttackMob & CrossbowAttackMob> extends Goal {
+        private static final double BLAST_RADIUS = 5.0D;
         private final T mob;
         private CrossbowState crossbowState = CrossbowState.UNCHARGED;
         private final double speedModifier;
         private final float attackRadiusSqr;
         private int seeTime;
         private int attackDelay;
+        private boolean strafingRight;
+        private int strafingTime;
 
         public IllagerCrossbowGoal(T p_i50322_1_, double p_i50322_2_, float p_i50322_4_) {
             this.mob = p_i50322_1_;
@@ -280,25 +286,33 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
         public void start() {
             super.start();
             this.mob.setAggressive(true);
+            this.strafingTime = 0;
+            this.attackDelay = 0;
+            this.crossbowState = CrossbowItem.isCharged(this.getCrossbow()) ? CrossbowState.READY_TO_ATTACK : CrossbowState.UNCHARGED;
         }
 
         public void stop() {
             super.stop();
             this.mob.setAggressive(false);
-            this.mob.setTarget((LivingEntity)null);
+            this.mob.setXxa(0.0F);
+            if (!this.isValidTarget()) {
+                this.mob.setTarget(null);
+            }
             this.seeTime = 0;
             if (this.mob.isUsingItem()) {
                 this.mob.stopUsingItem();
                 this.mob.setChargingCrossbow(false);
-                CrossbowItem.setCharged(this.mob.getUseItem(), false);
             }
+        }
+
+        public boolean requiresUpdateEveryTick() {
+            return true;
         }
 
         public void tick() {
             LivingEntity livingentity = this.mob.getTarget();
             if (livingentity != null) {
                 boolean canSeeEnemy = this.mob.getSensing().hasLineOfSight(livingentity);
-                boolean noRaiders = livingentity.level.getEntitiesOfClass(Raider.class, livingentity.getBoundingBox().inflate(5.0D), (entity) -> entity != this.mob && this.mob.hasLineOfSight(entity) && !(entity instanceof Tormentor)).isEmpty();
 
                 if (canSeeEnemy) {
                     ++this.seeTime;
@@ -307,25 +321,36 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
                 }
 
                 double distanceSq = this.mob.distanceToSqr(livingentity);
-                double distance = Mth.sqrt((float) distanceSq);
-                if (distance <= 5.0F) {
-                    if (this.isWalkable()) {
-                        this.mob.getMoveControl().strafe(mob.isUsingItem() ? -0.5F : -3.0F, 0);
-                    }
-                }
+                this.mob.setXxa(0.0F);
+                boolean shouldMoveTowardsEnemy = (distanceSq > (double) this.attackRadiusSqr || this.seeTime < 5) && this.attackDelay <= 0;
+                boolean readyToShoot = this.crossbowState == CrossbowState.READY_TO_ATTACK && canSeeEnemy;
+                boolean safeToShoot = readyToShoot && this.isSafeToShoot(livingentity);
 
-                ItemStack activeStack = this.mob.getUseItem();
-                boolean shouldMoveTowardsEnemy = ((distanceSq > (double) this.attackRadiusSqr) || this.seeTime < 5) && this.attackDelay == 0;
-                if (shouldMoveTowardsEnemy) {
+                if (canSeeEnemy && distanceSq <= Mth.square(BLAST_RADIUS)) {
+                    this.mob.getNavigation().stop();
+                    this.strafe(livingentity, this.mob.isUsingItem() ? -0.5F : -1.0F, 0.0F);
+                } else if (shouldMoveTowardsEnemy) {
                     double speedChange = this.isCrossbowUncharged() ? this.speedModifier : this.speedModifier * 0.5D;
                     this.mob.getNavigation().moveTo(livingentity, speedChange);
                 } else {
                     this.mob.getNavigation().stop();
+                    if (readyToShoot && !safeToShoot) {
+                        if (++this.strafingTime >= 40) {
+                            this.strafingTime = 0;
+                            if (this.mob.getRandom().nextFloat() < 0.3F) {
+                                this.strafingRight = !this.strafingRight;
+                            }
+                        }
+                        if (!this.strafe(livingentity, 0.0F, this.strafingRight ? 0.5F : -0.5F)) {
+                            this.strafingRight = !this.strafingRight;
+                        }
+                    }
                 }
 
                 this.mob.getLookControl().setLookAt(livingentity, 30.0F, 30.0F);
 
-                if (this.crossbowState == CrossbowState.UNCHARGED && !CrossbowItem.isCharged(activeStack)) {
+                ItemStack activeStack = this.mob.getUseItem();
+                if (this.crossbowState == CrossbowState.UNCHARGED) {
                     if (canSeeEnemy) {
                         this.mob.startUsingItem(ProjectileUtil.getWeaponHoldingHand(this.mob, item -> item instanceof CrossbowItem));
                         this.crossbowState = CrossbowState.CHARGING;
@@ -334,36 +359,100 @@ public class Conquillager extends HuntingIllagerEntity implements CrossbowAttack
                 } else if (this.crossbowState == CrossbowState.CHARGING) {
                     if (!this.mob.isUsingItem()) {
                         this.crossbowState = CrossbowState.UNCHARGED;
-                    }
-
-                    int i = this.mob.getTicksUsingItem();
-                    if (i >= CrossbowItem.getChargeDuration(activeStack) || CrossbowItem.isCharged(activeStack)) {
-                        this.mob.releaseUsingItem();
-                        this.crossbowState = CrossbowState.CHARGED;
-                        this.attackDelay = 20 + this.mob.getRandom().nextInt(20);
-                        if (this.mob.getOffhandItem().getItem() instanceof FireworkRocketItem) {
-                            this.mob.startUsingItem(InteractionHand.OFF_HAND);
-                        }
                         this.mob.setChargingCrossbow(false);
+                    } else {
+                        int i = this.mob.getTicksUsingItem();
+                        if (i >= CrossbowItem.getChargeDuration(activeStack) || CrossbowItem.isCharged(activeStack)) {
+                            this.mob.releaseUsingItem();
+                            this.crossbowState = CrossbowState.CHARGED;
+                            this.attackDelay = 20 + this.mob.getRandom().nextInt(20);
+                            if (this.mob.getOffhandItem().getItem() instanceof FireworkRocketItem) {
+                                this.mob.startUsingItem(InteractionHand.OFF_HAND);
+                            }
+                            this.mob.setChargingCrossbow(false);
+                        }
                     }
                 } else if (this.crossbowState == CrossbowState.CHARGED) {
                     --this.attackDelay;
-                    if (this.attackDelay == 0) {
+                    if (this.attackDelay <= 0) {
+                        this.attackDelay = 0;
                         this.crossbowState = CrossbowState.READY_TO_ATTACK;
                     }
-                } else if (this.crossbowState == CrossbowState.READY_TO_ATTACK && canSeeEnemy && noRaiders) {
+                } else if (safeToShoot) {
                     this.mob.performRangedAttack(livingentity, 1.0F);
-                    CrossbowItem.setCharged(this.mob.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this.mob, item -> item instanceof CrossbowItem)), false);
+                    CrossbowItem.setCharged(this.getCrossbow(), false);
                     this.crossbowState = CrossbowState.UNCHARGED;
                 }
 
             }
         }
 
-        private boolean isWalkable() {
-            PathNavigation pathnavigator = this.mob.getNavigation();
-            NodeEvaluator nodeprocessor = pathnavigator.getNodeEvaluator();
-            return nodeprocessor.getBlockPathType(this.mob.level(), Mth.floor(this.mob.getX() + 1.0D), Mth.floor(this.mob.getY()), Mth.floor(this.mob.getZ() + 1.0D)) == BlockPathTypes.WALKABLE;
+        private ItemStack getCrossbow() {
+            return this.mob.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this.mob, item -> item instanceof CrossbowItem));
+        }
+
+        private boolean isAllyToAvoid(Entity entity, LivingEntity target) {
+            return entity instanceof Raider
+                    && !(entity instanceof Tormentor)
+                    && entity != target
+                    && entity.isAlive()
+                    && !entity.isPassengerOfSameVehicle(this.mob)
+                    && (this.mob.isAlliedTo(entity) || this.mob.getTeam() == entity.getTeam());
+        }
+
+        private boolean isSafeToShoot(LivingEntity target) {
+            Vec3 start = this.mob.getEyePosition();
+            Vec3 end = new Vec3(target.getX(), target.getY(0.5D), target.getZ());
+            Vec3 shot = end.subtract(start);
+            boolean multiShot = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.MULTISHOT, this.getCrossbow()) > 0;
+            AABB area = new AABB(start, end).inflate(BLAST_RADIUS);
+            for (Raider raider : this.mob.level().getEntitiesOfClass(Raider.class, area, entity -> this.isAllyToAvoid(entity, target))) {
+                AABB box = raider.getBoundingBox().inflate(0.6D);
+                if (isInPath(box, start, end)) {
+                    return false;
+                }
+                if (multiShot) {
+                    float angle = 10.0F * Mth.DEG_TO_RAD;
+                    if (isInPath(box, start, start.add(shot.yRot(angle))) || isInPath(box, start, start.add(shot.yRot(-angle)))) {
+                        return false;
+                    }
+                }
+                if (raider.distanceToSqr(end) <= Mth.square(BLAST_RADIUS) && this.isExposedToBlast(end, raider)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static boolean isInPath(AABB box, Vec3 start, Vec3 end) {
+            return box.contains(start) || box.clip(start, end).isPresent();
+        }
+
+        private boolean isExposedToBlast(Vec3 blastPos, Entity entity) {
+            for (int i = 0; i < 2; ++i) {
+                Vec3 point = new Vec3(entity.getX(), entity.getY(0.5D * (double) i), entity.getZ());
+                HitResult hitResult = this.mob.level().clip(new ClipContext(blastPos, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.mob));
+                if (hitResult.getType() == HitResult.Type.MISS) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private boolean strafe(LivingEntity target, float forward, float right) {
+            if (this.mob.isPassenger()) {
+                return true;
+            }
+            this.mob.lookAt(target, 30.0F, 30.0F);
+            float yRot = this.mob.getYRot() * Mth.DEG_TO_RAD;
+            double x = Math.signum(right) * Mth.cos(yRot) - Math.signum(forward) * Mth.sin(yRot);
+            double z = Math.signum(forward) * Mth.cos(yRot) + Math.signum(right) * Mth.sin(yRot);
+            NodeEvaluator nodeEvaluator = this.mob.getNavigation().getNodeEvaluator();
+            if (nodeEvaluator.getBlockPathType(this.mob.level(), Mth.floor(this.mob.getX() + x), this.mob.getBlockY(), Mth.floor(this.mob.getZ() + z)) != BlockPathTypes.WALKABLE) {
+                return false;
+            }
+            this.mob.getMoveControl().strafe(forward, right);
+            return true;
         }
 
         private boolean isCrossbowUncharged() {

@@ -109,8 +109,8 @@ public class Owned extends PathfinderMob implements IOwned, OwnableEntity, ICust
         if (this.getTrueOwner() != null) {
             float f = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
             float f1 = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
-            if (entity instanceof LivingEntity) {
-                f += EnchantmentHelper.getDamageBonus(this.getMainHandItem(), ((LivingEntity) entity).getMobType());
+            if (entity instanceof LivingEntity livingEntity) {
+                f += EnchantmentHelper.getDamageBonus(this.getMainHandItem(), livingEntity.getMobType());
                 f1 += (float) EnchantmentHelper.getKnockbackBonus(this);
             }
 
@@ -121,8 +121,8 @@ public class Owned extends PathfinderMob implements IOwned, OwnableEntity, ICust
 
             boolean flag = this.doHurtTarget(f, entity);
             if (flag) {
-                if (f1 > 0.0F && entity instanceof LivingEntity) {
-                    ((LivingEntity) entity).knockback((double) (f1 * 0.5F), (double) Mth.sin(this.getYRot() * ((float) Math.PI / 180F)), (double) (-Mth.cos(this.getYRot() * ((float) Math.PI / 180F))));
+                if (f1 > 0.0F && entity instanceof LivingEntity livingEntity) {
+                    livingEntity.knockback(f1 * 0.5F, Mth.sin(this.getYRot() * ((float) Math.PI / 180F)), -Mth.cos(this.getYRot() * ((float) Math.PI / 180F)));
                     this.setDeltaMovement(this.getDeltaMovement().multiply(0.6D, 1.0D, 0.6D));
                 }
 

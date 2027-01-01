@@ -1,10 +1,6 @@
 package com.Polarice3.Goety.config;
 
-import com.electronwill.nightconfig.core.file.CommentedFileConfig;
-import com.electronwill.nightconfig.core.io.WritingMode;
 import net.minecraftforge.common.ForgeConfigSpec;
-
-import java.io.File;
 
 public class AttributesConfig {
 
@@ -320,6 +316,10 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> StoneMinistrosityArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> StoneMinistrosityDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> StoneMinistrosityFollowRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> CopperMinistrosityHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> CopperMinistrosityArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> CopperMinistrosityDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> CopperMinistrosityFollowRange;
     public static final ForgeConfigSpec.ConfigValue<Double> RedstoneMinistrosityHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> RedstoneMinistrosityArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> RedstoneMinistrosityDamage;
@@ -1206,6 +1206,16 @@ public class AttributesConfig {
                         .defineInRange("stoneMinistrosityDamage", 4.0, 1.0, Double.MAX_VALUE);
                 StoneMinistrosityFollowRange = BUILDER.comment("How much following/detection range Stone Ministrosities have, Default: 16.0")
                         .defineInRange("stoneMinistrosityFollowRange", 16.0, 1.0, 2048.0);
+                BUILDER.pop();
+                BUILDER.push("Copper Ministrosity");
+                CopperMinistrosityHealth = BUILDER.comment("How much Max Health Copper Ministrosities have, Default: 10.0")
+                        .defineInRange("copperMinistrosityHealth", 10.0, 1.0, Double.MAX_VALUE);
+                CopperMinistrosityArmor = BUILDER.comment("How much natural armor points Copper Ministrosities have, Default: 0.0")
+                        .defineInRange("copperMinistrosityArmor", 0.0, 0.0, Double.MAX_VALUE);
+                CopperMinistrosityDamage = BUILDER.comment("How much damage Copper Ministrosities deals, Default: 3.0")
+                        .defineInRange("copperMinistrosityDamage", 3.0, 1.0, Double.MAX_VALUE);
+                CopperMinistrosityFollowRange = BUILDER.comment("How much following/detection range Copper Ministrosities have, Default: 16.0")
+                        .defineInRange("copperMinistrosityFollowRange", 16.0, 1.0, 2048.0);
                 BUILDER.pop();
                 BUILDER.push("Redstone Ministrosity");
                 RedstoneMinistrosityHealth = BUILDER.comment("How much Max Health Redstone Ministrosities have, Default: 15.0")

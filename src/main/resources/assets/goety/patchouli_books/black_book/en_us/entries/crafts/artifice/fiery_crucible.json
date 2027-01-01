@@ -1,0 +1,26 @@
+{
+  "name": "Fiery Crucible",
+  "icon": "goety:fiery_crucible",
+  "category": "goety:crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You've managed to create a magical stone crucible that, when fed with the right material, molds and creates $(l:goety:summons/ministrosities)Ministrosities$() through the power of the earth."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:fiery_crucible"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feeding Stone to the Crucible will cause it to create a Ministrosity. It can also be fed with Blocks of Redstone or Copper to create variations of said Ministrosity instead. Much like the Spider Nest, right-clicking the nest with a Wand or Staff will make it so that it will only spawn a servant if a valid target is near it. While crouching, however, it will change whether the servant will spawn guarding the block or following the owner."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Suggested by frank mayonnaise"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:fiery_crucible": 1
+  }
+}

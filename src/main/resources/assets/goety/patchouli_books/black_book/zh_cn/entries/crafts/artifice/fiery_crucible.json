@@ -1,0 +1,26 @@
+{
+  "name": "烈焰坩埚",
+  "icon": "goety:fiery_crucible",
+  "category": "goety:crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你设法制成了一口蕴含魔力的石制坩埚。只需投入合适的材料，它便能借大地之力塑造出$(l:goety:summons/ministrosities)小兽$()。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:fiery_crucible"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "往坩埚中投入石头，便能造出一只岩石小兽。若换成红石块或铜块，造出的便是红石小兽或铜小兽。与蜘蛛巢一样，手持魔杖或法杖右击坩埚，便可让它仅在附近有可攻击的目标时生成仆从。若在潜行时右击，则可决定新生成的仆从是留守坩埚，还是跟随主人。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "由 frank mayonnaise 提议。"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:fiery_crucible": 1
+  }
+}

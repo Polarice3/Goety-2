@@ -15,6 +15,7 @@
     }
   },
   "result": {
-    "item": "goety:thatched_pine_planks"
+    "item": "goety:thatched_pine_planks",
+    "count": 4
   }
 }

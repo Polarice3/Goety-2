@@ -4062,5 +4062,8 @@
   "curios.identifier.focus_bag": "聚晶包",
   "curios.modifiers.focus_bag": "佩戴聚晶包时：",
   "block.goety.mixed_end_rock": "混染末地岩",
-  "info.goety.excavate.too_far": "挖掘地点太远了！"
+  "info.goety.excavate.too_far": "挖掘地点太远了！",
+  "entity.goety.copper_ministrosity": "铜小兽",
+  "item.goety.copper_ministrosity_spawn_egg": "铜小兽刷怪蛋",
+  "block.goety.fiery_crucible": "烈焰坩埚"
 }

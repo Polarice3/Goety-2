@@ -396,8 +396,14 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> LEAPLEAF_DEATH = create("leapleaf_death");
 
     public static final RegistryObject<SoundEvent> MINISTROSITY_STONE_IDLE = create("ministrosity_stone_idle");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_IDLE = create("ministrosity_copper_idle");
     public static final RegistryObject<SoundEvent> MINISTROSITY_REDSTONE_IDLE = create("ministrosity_redstone_idle");
     public static final RegistryObject<SoundEvent> MINISTROSITY_HURT = create("ministrosity_hurt");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_HURT = create("ministrosity_copper_hurt");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_CHARGE_1 = create("ministrosity_copper_charge_1");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_CHARGE_2 = create("ministrosity_copper_charge_2");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_CHARGE_3 = create("ministrosity_copper_charge_3");
+    public static final RegistryObject<SoundEvent> MINISTROSITY_COPPER_FULL_CHARGE = create("ministrosity_copper_full_charge");
     public static final RegistryObject<SoundEvent> MINISTROSITY_STEP = create("ministrosity_step");
     public static final RegistryObject<SoundEvent> MINISTROSITY_DEATH = create("ministrosity_death");
 

@@ -1,0 +1,26 @@
+{
+  "name": "Cadinho Ardente",
+  "icon": "goety:fiery_crucible",
+  "category": "goety:crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Você conseguiu criar um cadinho de pedra mágico que, ao ser abastecido com o material adequado, molda e cria $(l:goety:summons/ministrosities)Ministrosidades$() por meio do poder da terra."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:fiery_crucible"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Alimentar o Crisol com Pedra fará com que ele crie uma Minisidade. Ele também pode ser alimentado com Blocos de Redstone ou Cobre para criar variações da Minisidade. Assim como no Ninho de Aranha, clicar com o botão direito do mouse no ninho com uma Varinha ou Cajado fará com que ele só gere um servo se um alvo válido estiver por perto. Enquanto estiver agachado, no entanto, o clique mudará se o servo surgirá guardando o bloco ou seguindo o dono."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sugestão de frank mayonnaise"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety:fiery_crucible": 1
+  }
+}

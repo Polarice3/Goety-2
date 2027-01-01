@@ -472,6 +472,7 @@ public class ClientInitEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.SHADE_GRAVESTONE.get(), TrainingBlockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SHADE_OSSUARY.get(), TrainingBlockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BLAZING_CAGE.get(), TrainingBlockRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FIERY_CRUCIBLE.get(), TrainingBlockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OMINOUS_PYRE.get(), BarracksBlockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OMINOUS_IDOL.get(), ModBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OMINOUS_DECREE.get(), OminousDecreeRenderer::new);
@@ -752,6 +753,7 @@ public class ClientInitEvents {
         event.registerEntityRenderer(ModEntityType.WAVEWHISPERER.get(), WhispererRenderer::new);
         event.registerEntityRenderer(ModEntityType.LEAPLEAF.get(), LeapleafRenderer::new);
         event.registerEntityRenderer(ModEntityType.STONE_MINISTROSITY.get(), StoneMinistrosityRenderer::new);
+        event.registerEntityRenderer(ModEntityType.COPPER_MINISTROSITY.get(), CopperMinistrosityRenderer::new);
         event.registerEntityRenderer(ModEntityType.REDSTONE_MINISTROSITY.get(), RedstoneMinistrosityRenderer::new);
         event.registerEntityRenderer(ModEntityType.FLAME_CONSTRUCT.get(), FlameConstructRenderer::new);
         event.registerEntityRenderer(ModEntityType.MUD_GOLEM.get(), MudGolemRenderer::new);

@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "一个喜欢奔跑撒欢的小小傀儡，会用石制的小嘴啃咬敌人"
+      "text": "别看这些小傀儡平日里只顾着兴冲冲地四处乱跑，一遇上你的敌人，它们便会张开岩石巨口，将其撕成碎片！"
     },
     {
       "type": "goety:ritual",
@@ -17,7 +17,31 @@
     },
     {
       "type": "patchouli:text",
-      "text": "你可以使用$(l:focuses/geomancy/ministrous_focus)小兽聚晶$()召唤它们，手持石头右键小兽就可以治疗它们"
+      "text": "你可以使用$(l:focuses/geomancy/ministrous_focus)小兽聚晶$()召唤这些小家伙。手持石头右击它们便可为其疗伤。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_redstone_ministrosity_thrall"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:redstone_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "身着$(l:crafts/garment/geo_robe)占卜长袍$()施法，或是举行仪式，便可召唤红石小兽。它们比岩石小兽更为强壮，且免疫火焰伤害。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety:thrall/summon_copper_ministrosity_thrall"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goety:copper_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用$(l:crafts/staff/storm_staff)风暴魔杖$()施法，或是举行仪式，便可召唤铜小兽。它们造成的伤害略低于岩石小兽，却能缓缓积蓄电荷。充满电后，它们的移动和攻击速度都会加快，受到的伤害也会增加。若主人身着$(l:crafts/garment/storm_robe)风暴长袍$()，它们便能借助灵魂能量疗伤。喂食铜锭也能使它们恢复生命值。"
     }
   ]
 }

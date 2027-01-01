@@ -994,6 +994,13 @@ public class PotionEvents {
                 event.setCanceled(true);
             }
         }
+        if (player.hasEffect(GoetyEffects.INSIGHT.get())) {
+            MobEffectInstance mobEffectInstance = player.getEffect(GoetyEffects.INSIGHT.get());
+            if (mobEffectInstance != null){
+                int a = (mobEffectInstance.getAmplifier() + 1) * 2;
+                event.setExpToDrop(event.getExpToDrop() * a);
+            }
+        }
     }
 
     @SubscribeEvent

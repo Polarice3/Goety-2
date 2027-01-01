@@ -154,9 +154,9 @@ public class HauntedSkull extends Minion {
     public void explode(){
         boolean loot = false;
         if (this.getTrueOwner() instanceof Player player){
-            if (CuriosFinder.findRing(player).getItem() == ModItems.RING_OF_WANT.get()){
-                if (CuriosFinder.findRing(player).isEnchanted()){
-                    float wanting = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRing(player));
+            if (CuriosFinder.findRingOfWant(player).getItem() == ModItems.RING_OF_WANT.get()){
+                if (CuriosFinder.findRingOfWant(player).isEnchanted()){
+                    float wanting = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRingOfWant(player));
                     if (wanting > 0){
                         loot = true;
                     }

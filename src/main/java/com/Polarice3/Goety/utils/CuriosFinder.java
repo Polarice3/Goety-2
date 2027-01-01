@@ -118,9 +118,9 @@ public class CuriosFinder {
             player = player1;
         }
         if (player != null) {
-            if (CuriosFinder.findRing(player).getItem() == ModItems.RING_OF_WANT.get()){
-                if (CuriosFinder.findRing(player).isEnchanted()){
-                    float wanting = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRing(player));
+            if (CuriosFinder.findRingOfWant(player).getItem() == ModItems.RING_OF_WANT.get()){
+                if (CuriosFinder.findRingOfWant(player).isEnchanted()){
+                    float wanting = EnchantmentHelper.getTagEnchantmentLevel(ModEnchantments.WANTING.get(), CuriosFinder.findRingOfWant(player));
                     return wanting > 0;
                 }
             }
@@ -456,9 +456,14 @@ public class CuriosFinder {
     }
 
     public static ItemStack findRing(Player playerEntity){
+        return findRing(playerEntity, itemStack -> true);
+    }
+
+    public static ItemStack findRing(Player playerEntity, Predicate<ItemStack> filter){
         ItemStack foundStack = ItemStack.EMPTY;
+        Predicate<ItemStack> predicate = itemStack -> isRing(itemStack) && filter.test(itemStack);
         if (CuriosLoaded.CURIOS.isLoaded()) {
-            Optional<SlotResult> slotResult = CuriosApi.getCuriosInventory(playerEntity).map(inv -> inv.findFirstCurio(CuriosFinder::isRing))
+            Optional<SlotResult> slotResult = CuriosApi.getCuriosInventory(playerEntity).map(inv -> inv.findFirstCurio(predicate))
                     .orElse(Optional.empty());
             if (slotResult.isPresent()) {
                 foundStack = slotResult.get().stack();
@@ -466,7 +471,7 @@ public class CuriosFinder {
         } else {
             for (int i = 0; i < playerEntity.getInventory().getContainerSize(); i++) {
                 ItemStack itemStack = playerEntity.getInventory().getItem(i);
-                if (!itemStack.isEmpty() && isRing(itemStack)) {
+                if (!itemStack.isEmpty() && predicate.test(itemStack)) {
                     foundStack = itemStack;
                     break;
                 }
@@ -474,6 +479,15 @@ public class CuriosFinder {
         }
 
         return foundStack;
+    }
+
+    public static ItemStack findRingOfWant(Player playerEntity){
+        ItemStack wanting = findRing(playerEntity, itemStack -> itemStack.is(ModItems.RING_OF_WANT.get())
+                && itemStack.getEnchantmentLevel(ModEnchantments.WANTING.get()) > 0);
+        if (!wanting.isEmpty()) {
+            return wanting;
+        }
+        return findRing(playerEntity, itemStack -> itemStack.is(ModItems.RING_OF_WANT.get()));
     }
 
     public static ItemStack findBrewInBag(Player player){

@@ -1,11 +1,8 @@
 package com.Polarice3.Goety.config;
 
-import com.electronwill.nightconfig.core.file.CommentedFileConfig;
-import com.electronwill.nightconfig.core.io.WritingMode;
 import com.google.common.collect.Lists;
 import net.minecraftforge.common.ForgeConfigSpec;
 
-import java.io.File;
 import java.util.List;
 
 /**

@@ -51,6 +51,10 @@ public class StoneMinistrosity extends RaiderGolemServant {
 
     protected void registerGoals() {
         super.registerGoals();
+        this.attackGoal();
+    }
+
+    public void attackGoal() {
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0D, true){
             protected double getAttackReachSqr(LivingEntity p_33825_) {
                 return 2.0F + p_33825_.getBbWidth();
@@ -213,10 +217,18 @@ public class StoneMinistrosity extends RaiderGolemServant {
     public void swing(InteractionHand p_21007_) {
         super.swing(p_21007_);
         if (!this.level.isClientSide) {
-            this.attackTick = 10;
+            this.attackTick = this.getAttackTime();
             this.setAnimationState(ATTACK);
             this.playSound(SoundEvents.FOX_BITE, this.getSoundVolume(), this.getVoicePitch() * 0.5F);
         }
+    }
+
+    public int getAttackTime() {
+        return 10;
+    }
+
+    public float getAttackSpeed() {
+        return 1.0F;
     }
 
     public InteractionResult mobInteract(Player pPlayer, InteractionHand p_230254_2_) {

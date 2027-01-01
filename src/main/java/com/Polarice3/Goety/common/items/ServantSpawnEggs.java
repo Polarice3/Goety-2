@@ -232,6 +232,9 @@ public class ServantSpawnEggs {
     public static final RegistryObject<ServantSpawnEggItem> STONE_MINISTROSITY_SPAWN_EGG = ITEMS.register("stone_ministrosity_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.STONE_MINISTROSITY, 0xd7b438, 0xdad9d9, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> COPPER_MINISTROSITY_SPAWN_EGG = ITEMS.register("copper_ministrosity_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityType.COPPER_MINISTROSITY, 0xe3826c, 0x4c9484, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> REDSTONE_MINISTROSITY_SPAWN_EGG = ITEMS.register("redstone_ministrosity_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityType.REDSTONE_MINISTROSITY, 0x6c1005, 0xdad9d9, egg()));
 

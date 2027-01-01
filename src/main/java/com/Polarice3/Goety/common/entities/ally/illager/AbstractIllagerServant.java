@@ -476,6 +476,7 @@ public abstract class AbstractIllagerServant extends RaiderServant implements IT
                 && this.breedCool <= 0
                 && this.hurtTime <= 0
                 && this.getTarget() == null
+                && !this.isTraining()
                 && !this.isFollowing()
                 && !this.isCommanded()
                 && !this.isCelebrating()

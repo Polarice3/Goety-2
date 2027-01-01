@@ -210,6 +210,7 @@ public class ModTags {
         public static final TagKey<EntityType<?>> UNWRECKABLE = tag("unwreckable");
         public static final TagKey<EntityType<?>> BANISH_IMMUNE = tag("banish_immune");
         public static final TagKey<EntityType<?>> TELEKINESIS_IMMUNE = tag("telekinesis_immune");
+        public static final TagKey<EntityType<?>> RIFT_IMMUNE = tag("rift_immune");
         public static final TagKey<EntityType<?>> SKELETON_WOLF_BUFF = tag("skeleton_wolf_buff");
         public static final TagKey<EntityType<?>> SERVANT_RIDEABLE = tag("servant_rideable");
         public static final TagKey<EntityType<?>> FRAYED_CONVERT = tag("convert/frayed");

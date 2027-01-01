@@ -1390,6 +1390,11 @@ public class ModEntityType {
                     .sized(0.5F, 1.0F)
                     .clientTrackingRange(10));
 
+    public static final RegistryObject<EntityType<CopperMinistrosity>> COPPER_MINISTROSITY = register("copper_ministrosity",
+            EntityType.Builder.of(CopperMinistrosity::new, MobCategory.MONSTER)
+                    .sized(0.5F, 1.0F)
+                    .clientTrackingRange(10));
+
     public static final RegistryObject<EntityType<RedstoneMinistrosity>> REDSTONE_MINISTROSITY = register("redstone_ministrosity",
             EntityType.Builder.of(RedstoneMinistrosity::new, MobCategory.MONSTER)
                     .fireImmune()

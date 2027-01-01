@@ -60,7 +60,7 @@ public class MinistrosityModel<T extends StoneMinistrosity> extends Hierarchical
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		this.animate(entity.idleAnimationState, MinistrosityAnimations.IDLE, ageInTicks);
 		this.animate(entity.sitAnimationState, MinistrosityAnimations.SIT, ageInTicks);
-		this.animate(entity.attackAnimationState, MinistrosityAnimations.ATTACK, ageInTicks);
+		this.animate(entity.attackAnimationState, MinistrosityAnimations.ATTACK, ageInTicks, entity.getAttackSpeed());
 		this.animateWalk(MinistrosityAnimations.WALK, limbSwing, limbSwingAmount, 1.0F, 2.5F);
 	}
 

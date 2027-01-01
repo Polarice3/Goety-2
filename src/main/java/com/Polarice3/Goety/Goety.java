@@ -720,6 +720,7 @@ public class Goety {
         event.put(ModEntityType.WAVEWHISPERER.get(), Wavewhisperer.setCustomAttributes().build());
         event.put(ModEntityType.LEAPLEAF.get(), Leapleaf.setCustomAttributes().build());
         event.put(ModEntityType.STONE_MINISTROSITY.get(), StoneMinistrosity.setCustomAttributes().build());
+        event.put(ModEntityType.COPPER_MINISTROSITY.get(), CopperMinistrosity.setCustomAttributes().build());
         event.put(ModEntityType.REDSTONE_MINISTROSITY.get(), RedstoneMinistrosity.setCustomAttributes().build());
         event.put(ModEntityType.FLAME_CONSTRUCT.get(), FlameConstruct.setCustomAttributes().build());
         event.put(ModEntityType.MUD_GOLEM.get(), MudGolem.setCustomAttributes().build());

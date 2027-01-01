@@ -811,6 +811,24 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
         return this.antiRegen > 0;
     }
 
+    public boolean isValidTarget(@Nullable LivingEntity target){
+        return target != null
+                && target.isAlive()
+                && !target.isRemoved()
+                && target.level == this.level
+                && MobUtil.NO_CREATIVE_OR_SPECTATOR.test(target)
+                && this.canAttack(target);
+    }
+
+    public void checkValidTarget(){
+        LivingEntity target = this.getTarget();
+        if (target != null && !this.isValidTarget(target)){
+            this.setTarget(null);
+            this.setAggressive(false);
+            this.stopUsingItem();
+        }
+    }
+
     public boolean monolithWeakened(){
         return this.obsidianInvul > 0 || this.monolithCoolDown > MathHelper.secondsToTicks(45);
     }
@@ -1252,6 +1270,7 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
             this.clientShootIndicatorEnd = new Vec3(this.getShootIndicatorEnd());
         }
         if (!this.level.isClientSide){
+            this.checkValidTarget();
             this.addTitleEffect();
             AttributeInstance attributeinstance = this.getAttribute(Attributes.MOVEMENT_SPEED);
             if (attributeinstance != null) {
@@ -2444,11 +2463,11 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
 
         @Override
         public boolean canUse() {
-            return this.mob.getTarget() != null && !this.mob.isCasting() && this.HaveBow() && !this.mob.isSettingUpSecond();
+            return this.mob.isValidTarget(this.mob.getTarget()) && !this.mob.isCasting() && this.HaveBow() && !this.mob.isSettingUpSecond();
         }
 
         public boolean canContinueToUse() {
-            return (this.canUse() || !this.mob.getNavigation().isDone()) && this.HaveBow() && !this.mob.isCasting();
+            return this.mob.isValidTarget(this.mob.getTarget()) && (this.canUse() || !this.mob.getNavigation().isDone()) && this.HaveBow() && !this.mob.isCasting();
         }
 
         public void start() {
@@ -2470,7 +2489,7 @@ public class Apostle extends SpellCastingCultist implements RangedAttackMob, Sho
 
         public void tick() {
             LivingEntity livingentity = this.mob.getTarget();
-            if (livingentity != null) {
+            if (livingentity != null && this.mob.isValidTarget(livingentity)) {
                 double d0 = this.mob.distanceToSqr(livingentity.getX(), livingentity.getY(), livingentity.getZ());
                 boolean canSeeTarget = this.mob.getSensing().hasLineOfSight(livingentity);
                 boolean isSeeing = this.seeTime > 0;
